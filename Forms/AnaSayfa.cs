@@ -1,10 +1,8 @@
-﻿using Krypton.Toolkit;
-using System;
-using System.Drawing;
+﻿using IsTakip.Context;
+using Krypton.Toolkit; 
 using System.Reflection;
-using System.Windows.Forms;
 
-namespace IsTakip   
+namespace IsTakip
 {
     public partial class AnaForm : Form
     {
@@ -56,17 +54,28 @@ namespace IsTakip
 
         public AnaForm()
         {
-            InitializeComponent();
+            try
+            {
+                IAutoMigrate autoMigrate = new AutoMigrate();
+                autoMigrate.DbMigrationAsync(false).Wait();
+                InitializeComponent();
 
-            ConfigureRendering();
-            ConfigureTheme();
-            ConfigureMenuButtons();
+                ConfigureRendering();
+                ConfigureTheme();
+                ConfigureMenuButtons();
+            }
+            catch (Exception ex) 
+            {
+                MessageBox.Show($"Uygulama başlatılırken bir hata oluştu: {ex.Message}", "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);   
+            }
+           
         }
 
         // =========================================================
         // FLICKER REDUCTION
         // =========================================================
 
+       
         private void ConfigureRendering()
         {
             SetStyle(
@@ -181,7 +190,7 @@ namespace IsTakip
                 AccentGreen;
 
             // Logo
-            
+
 
             ConfigureHamburgerButton();
 
@@ -688,7 +697,7 @@ namespace IsTakip
             UpdateSidebarButtonWidths();
         }
         private void SetSidebarCollapsed()
-        {  
+        {
             btnDashboard.Text = "⌂";
             btnGelir.Text = "₺";
             btnGider.Text = "−";
@@ -707,7 +716,7 @@ namespace IsTakip
             ConfigureHamburgerButton();
         }
         private void SetSidebarExpanded()
-        { 
+        {
 
             btnDashboard.Text =
                 "⌂     Ana Sayfa";

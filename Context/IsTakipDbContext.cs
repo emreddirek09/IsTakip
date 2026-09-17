@@ -19,32 +19,38 @@ namespace IsTakip.Context
     public class GelirKategori
     {
         public int Id { get; set; }
-        public string Ad { get; set; }
+
+        public string Ad { get; set; } = string.Empty;
     }
 
     public class Gelir
     {
         public int Id { get; set; }
-        public string Ad { get; set; }
+
+        public string Ad { get; set; } = string.Empty;
+
         public decimal Miktar { get; set; }
+
         public DateTime Tarih { get; set; }
+
         public int GelirKategoriId { get; set; }
-        public GelirKategori GelirKategori { get; set; }
+
+        public GelirKategori GelirKategori { get; set; } = null!;
     }
 
     public class GiderKategori
     {
         public int Id { get; set; }
-        public string Ad { get; set; }
+        public string Ad { get; set; } = string.Empty;
     }
 
     public class Gider
     {
         public int Id { get; set; }
-        public string Ad { get; set; }
+        public string Ad { get; set; } = string.Empty;
         public decimal Miktar { get; set; }
         public DateTime Tarih { get; set; }
         public int GiderKategoriId { get; set; }
-        public GiderKategori GiderKategori { get; set; }
+        public GiderKategori GiderKategori { get; set; } = null!;
     }
 }
