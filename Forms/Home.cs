@@ -1,15 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using IsTakip.Data;
-using Betalgo.Ranul.OpenAI;
-
+﻿ 
 
 namespace IsTakip
 {
@@ -21,8 +10,7 @@ namespace IsTakip
             InitializeComponent();
             grpGelir.Visible = false;
             grpGider.Visible = false;
-        }
-        GelirEkle gelirEkle = new GelirEkle();
+        } 
         private void SetMenuTitle(string title)
         {
             groupBox1.Text = title;
@@ -51,12 +39,7 @@ namespace IsTakip
         private void btnGelirEkle_Click(object sender, EventArgs e)
         {
             try
-            {
-                gelirEkle.GelirTablosuListesi.Add(new GelirGiderTablosu.GelirTablosu
-                {
-                    GelirAdi = txtGelirAdi.Text,
-                    Id = gelirEkle.GelirTablosuListesi.Count + 1
-                });
+            { 
             }
             catch (Exception ex)
             {
@@ -65,13 +48,7 @@ namespace IsTakip
             }
             finally
             {
-                txtGelirAdi.Clear(); 
-                foreach (var gelir in gelirEkle.GelirTablosuListesi)
-                {
-                    comboBox1.DataSource = gelirEkle.GelirTablosuListesi;
-                    comboBox1.DisplayMember = "GelirAdi";
-                    comboBox1.ValueMember = "Id";
-                }
+                txtGelirAdi.Clear();  
             }
 
         }

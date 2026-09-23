@@ -29,258 +29,276 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
-            this.tabControl1 = new System.Windows.Forms.TabControl();
-            this.tabPage1 = new System.Windows.Forms.TabPage();
-            this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.btnLogout = new System.Windows.Forms.Button();
-            this.btnOK = new System.Windows.Forms.Button();
-            this.btnGirisYap = new System.Windows.Forms.Button();
-            this.button2 = new System.Windows.Forms.Button();
-            this.btnDEL = new System.Windows.Forms.Button();
-            this.btnNum9 = new System.Windows.Forms.Button();
-            this.btnNum8 = new System.Windows.Forms.Button();
-            this.btnNum7 = new System.Windows.Forms.Button();
-            this.btnNum6 = new System.Windows.Forms.Button();
-            this.btnNum5 = new System.Windows.Forms.Button();
-            this.btnNum4 = new System.Windows.Forms.Button();
-            this.btnNum3 = new System.Windows.Forms.Button();
-            this.btnNum2 = new System.Windows.Forms.Button();
-            this.btnNum1 = new System.Windows.Forms.Button();
-            this.txtNum = new System.Windows.Forms.TextBox();
-            this.comboBoxUser = new System.Windows.Forms.ComboBox();
-            this.tabControl1.SuspendLayout();
-            this.tabPage1.SuspendLayout();
-            this.groupBox1.SuspendLayout();
-            this.SuspendLayout();
+            tabControl1 = new TabControl();
+            tabPage1 = new TabPage();
+            groupBox1 = new GroupBox();
+            btnLogout = new Button();
+            btnOK = new Button();
+            btnGirisYap = new Button();
+            button2 = new Button();
+            btnDEL = new Button();
+            btnNum9 = new Button();
+            btnNum8 = new Button();
+            btnNum7 = new Button();
+            btnNum6 = new Button();
+            btnNum5 = new Button();
+            btnNum4 = new Button();
+            btnNum3 = new Button();
+            btnNum2 = new Button();
+            btnNum1 = new Button();
+            txtNum = new TextBox();
+            comboBoxUser = new ComboBox();
+            tabControl1.SuspendLayout();
+            tabPage1.SuspendLayout();
+            groupBox1.SuspendLayout();
+            SuspendLayout();
             // 
             // tabControl1
             // 
-            this.tabControl1.Controls.Add(this.tabPage1);
-            this.tabControl1.Font = new System.Drawing.Font("Arial Rounded MT Bold", 16.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.tabControl1.Location = new System.Drawing.Point(2, 2);
-            this.tabControl1.Name = "tabControl1";
-            this.tabControl1.SelectedIndex = 0;
-            this.tabControl1.Size = new System.Drawing.Size(1839, 896);
-            this.tabControl1.TabIndex = 0;
+            tabControl1.Controls.Add(tabPage1);
+            tabControl1.Font = new Font("Arial Rounded MT Bold", 16.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            tabControl1.Location = new Point(2, 2);
+            tabControl1.Margin = new Padding(3, 4, 3, 4);
+            tabControl1.Name = "tabControl1";
+            tabControl1.SelectedIndex = 0;
+            tabControl1.Size = new Size(1839, 1120);
+            tabControl1.TabIndex = 0;
             // 
             // tabPage1
             // 
-            this.tabPage1.BackColor = System.Drawing.Color.Gray;
-            this.tabPage1.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("tabPage1.BackgroundImage")));
-            this.tabPage1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
-            this.tabPage1.Controls.Add(this.groupBox1);
-            this.tabPage1.Cursor = System.Windows.Forms.Cursors.Default;
-            this.tabPage1.Font = new System.Drawing.Font("Times New Roman", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.tabPage1.ForeColor = System.Drawing.Color.Green;
-            this.tabPage1.Location = new System.Drawing.Point(4, 41);
-            this.tabPage1.Name = "tabPage1";
-            this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage1.Size = new System.Drawing.Size(1831, 851);
-            this.tabPage1.TabIndex = 0;
-            this.tabPage1.Text = "Eatzy POS Terminal";
+            tabPage1.BackColor = Color.Gray;
+            tabPage1.BackgroundImage = (Image)resources.GetObject("tabPage1.BackgroundImage");
+            tabPage1.BackgroundImageLayout = ImageLayout.Center;
+            tabPage1.Controls.Add(groupBox1);
+            tabPage1.Font = new Font("Times New Roman", 19.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            tabPage1.ForeColor = Color.Green;
+            tabPage1.Location = new Point(4, 41);
+            tabPage1.Margin = new Padding(3, 4, 3, 4);
+            tabPage1.Name = "tabPage1";
+            tabPage1.Padding = new Padding(3, 4, 3, 4);
+            tabPage1.Size = new Size(1831, 1075);
+            tabPage1.TabIndex = 0;
+            tabPage1.Text = "Eatzy POS Terminal";
             // 
             // groupBox1
             // 
-            this.groupBox1.Controls.Add(this.btnLogout);
-            this.groupBox1.Controls.Add(this.btnOK);
-            this.groupBox1.Controls.Add(this.btnGirisYap);
-            this.groupBox1.Controls.Add(this.button2);
-            this.groupBox1.Controls.Add(this.btnDEL);
-            this.groupBox1.Controls.Add(this.btnNum9);
-            this.groupBox1.Controls.Add(this.btnNum8);
-            this.groupBox1.Controls.Add(this.btnNum7);
-            this.groupBox1.Controls.Add(this.btnNum6);
-            this.groupBox1.Controls.Add(this.btnNum5);
-            this.groupBox1.Controls.Add(this.btnNum4);
-            this.groupBox1.Controls.Add(this.btnNum3);
-            this.groupBox1.Controls.Add(this.btnNum2);
-            this.groupBox1.Controls.Add(this.btnNum1);
-            this.groupBox1.Controls.Add(this.txtNum);
-            this.groupBox1.Controls.Add(this.comboBoxUser);
-            this.groupBox1.Location = new System.Drawing.Point(122, 50);
-            this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(379, 578);
-            this.groupBox1.TabIndex = 5;
-            this.groupBox1.TabStop = false;
+            groupBox1.Controls.Add(btnLogout);
+            groupBox1.Controls.Add(btnOK);
+            groupBox1.Controls.Add(btnGirisYap);
+            groupBox1.Controls.Add(button2);
+            groupBox1.Controls.Add(btnDEL);
+            groupBox1.Controls.Add(btnNum9);
+            groupBox1.Controls.Add(btnNum8);
+            groupBox1.Controls.Add(btnNum7);
+            groupBox1.Controls.Add(btnNum6);
+            groupBox1.Controls.Add(btnNum5);
+            groupBox1.Controls.Add(btnNum4);
+            groupBox1.Controls.Add(btnNum3);
+            groupBox1.Controls.Add(btnNum2);
+            groupBox1.Controls.Add(btnNum1);
+            groupBox1.Controls.Add(txtNum);
+            groupBox1.Controls.Add(comboBoxUser);
+            groupBox1.Location = new Point(122, 62);
+            groupBox1.Margin = new Padding(3, 4, 3, 4);
+            groupBox1.Name = "groupBox1";
+            groupBox1.Padding = new Padding(3, 4, 3, 4);
+            groupBox1.Size = new Size(379, 722);
+            groupBox1.TabIndex = 5;
+            groupBox1.TabStop = false;
             // 
             // btnLogout
             // 
-            this.btnLogout.ForeColor = System.Drawing.Color.Red;
-            this.btnLogout.Location = new System.Drawing.Point(217, 496);
-            this.btnLogout.Name = "btnLogout";
-            this.btnLogout.Size = new System.Drawing.Size(130, 61);
-            this.btnLogout.TabIndex = 14;
-            this.btnLogout.Text = "EXIT";
-            this.btnLogout.UseVisualStyleBackColor = true;
-            this.btnLogout.Click += new System.EventHandler(this.btnLogout_Click);
+            btnLogout.ForeColor = Color.Red;
+            btnLogout.Location = new Point(217, 620);
+            btnLogout.Margin = new Padding(3, 4, 3, 4);
+            btnLogout.Name = "btnLogout";
+            btnLogout.Size = new Size(130, 76);
+            btnLogout.TabIndex = 14;
+            btnLogout.Text = "EXIT";
+            btnLogout.UseVisualStyleBackColor = true;
+            btnLogout.Click += btnLogout_Click;
             // 
             // btnOK
             // 
-            this.btnOK.Location = new System.Drawing.Point(240, 371);
-            this.btnOK.Name = "btnOK";
-            this.btnOK.Size = new System.Drawing.Size(97, 61);
-            this.btnOK.TabIndex = 13;
-            this.btnOK.Text = "CE";
-            this.btnOK.UseVisualStyleBackColor = true;
-            this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
+            btnOK.Location = new Point(240, 464);
+            btnOK.Margin = new Padding(3, 4, 3, 4);
+            btnOK.Name = "btnOK";
+            btnOK.Size = new Size(97, 76);
+            btnOK.TabIndex = 13;
+            btnOK.Text = "CE";
+            btnOK.UseVisualStyleBackColor = true;
+            btnOK.Click += btnOK_Click;
             // 
             // btnGirisYap
             // 
-            this.btnGirisYap.ForeColor = System.Drawing.Color.Black;
-            this.btnGirisYap.Location = new System.Drawing.Point(20, 496);
-            this.btnGirisYap.Name = "btnGirisYap";
-            this.btnGirisYap.Size = new System.Drawing.Size(191, 61);
-            this.btnGirisYap.TabIndex = 4;
-            this.btnGirisYap.Text = "Login";
-            this.btnGirisYap.UseVisualStyleBackColor = true;
-            this.btnGirisYap.Click += new System.EventHandler(this.btnGirisYap_Click);
+            btnGirisYap.ForeColor = Color.Black;
+            btnGirisYap.Location = new Point(20, 620);
+            btnGirisYap.Margin = new Padding(3, 4, 3, 4);
+            btnGirisYap.Name = "btnGirisYap";
+            btnGirisYap.Size = new Size(191, 76);
+            btnGirisYap.TabIndex = 4;
+            btnGirisYap.Text = "Login";
+            btnGirisYap.UseVisualStyleBackColor = true;
+            btnGirisYap.Click += btnGirisYap_Click;
             // 
             // button2
             // 
-            this.button2.Location = new System.Drawing.Point(137, 371);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(97, 61);
-            this.button2.TabIndex = 12;
-            this.button2.Text = "0";
-            this.button2.UseVisualStyleBackColor = true;
-            this.button2.Click += new System.EventHandler(this.btnGirisYapNumber_Click);
+            button2.Location = new Point(137, 464);
+            button2.Margin = new Padding(3, 4, 3, 4);
+            button2.Name = "button2";
+            button2.Size = new Size(97, 76);
+            button2.TabIndex = 12;
+            button2.Text = "0";
+            button2.UseVisualStyleBackColor = true;
+            button2.Click += btnGirisYapNumber_Click;
             // 
             // btnDEL
             // 
-            this.btnDEL.Location = new System.Drawing.Point(34, 371);
-            this.btnDEL.Name = "btnDEL";
-            this.btnDEL.Size = new System.Drawing.Size(97, 61);
-            this.btnDEL.TabIndex = 11;
-            this.btnDEL.Text = "C";
-            this.btnDEL.UseVisualStyleBackColor = true;
-            this.btnDEL.Click += new System.EventHandler(this.btnDEL_Click);
+            btnDEL.Location = new Point(34, 464);
+            btnDEL.Margin = new Padding(3, 4, 3, 4);
+            btnDEL.Name = "btnDEL";
+            btnDEL.Size = new Size(97, 76);
+            btnDEL.TabIndex = 11;
+            btnDEL.Text = "C";
+            btnDEL.UseVisualStyleBackColor = true;
+            btnDEL.Click += btnDEL_Click;
             // 
             // btnNum9
             // 
-            this.btnNum9.Location = new System.Drawing.Point(240, 304);
-            this.btnNum9.Name = "btnNum9";
-            this.btnNum9.Size = new System.Drawing.Size(97, 61);
-            this.btnNum9.TabIndex = 10;
-            this.btnNum9.Text = "9";
-            this.btnNum9.UseVisualStyleBackColor = true;
-            this.btnNum9.Click += new System.EventHandler(this.btnGirisYapNumber_Click);
+            btnNum9.Location = new Point(240, 380);
+            btnNum9.Margin = new Padding(3, 4, 3, 4);
+            btnNum9.Name = "btnNum9";
+            btnNum9.Size = new Size(97, 76);
+            btnNum9.TabIndex = 10;
+            btnNum9.Text = "9";
+            btnNum9.UseVisualStyleBackColor = true;
+            btnNum9.Click += btnGirisYapNumber_Click;
             // 
             // btnNum8
             // 
-            this.btnNum8.Location = new System.Drawing.Point(137, 304);
-            this.btnNum8.Name = "btnNum8";
-            this.btnNum8.Size = new System.Drawing.Size(97, 61);
-            this.btnNum8.TabIndex = 9;
-            this.btnNum8.Text = "8";
-            this.btnNum8.UseVisualStyleBackColor = true;
-            this.btnNum8.Click += new System.EventHandler(this.btnGirisYapNumber_Click);
+            btnNum8.Location = new Point(137, 380);
+            btnNum8.Margin = new Padding(3, 4, 3, 4);
+            btnNum8.Name = "btnNum8";
+            btnNum8.Size = new Size(97, 76);
+            btnNum8.TabIndex = 9;
+            btnNum8.Text = "8";
+            btnNum8.UseVisualStyleBackColor = true;
+            btnNum8.Click += btnGirisYapNumber_Click;
             // 
             // btnNum7
             // 
-            this.btnNum7.Location = new System.Drawing.Point(34, 304);
-            this.btnNum7.Name = "btnNum7";
-            this.btnNum7.Size = new System.Drawing.Size(97, 61);
-            this.btnNum7.TabIndex = 8;
-            this.btnNum7.Text = "7";
-            this.btnNum7.UseVisualStyleBackColor = true;
-            this.btnNum7.Click += new System.EventHandler(this.btnGirisYapNumber_Click);
+            btnNum7.Location = new Point(34, 380);
+            btnNum7.Margin = new Padding(3, 4, 3, 4);
+            btnNum7.Name = "btnNum7";
+            btnNum7.Size = new Size(97, 76);
+            btnNum7.TabIndex = 8;
+            btnNum7.Text = "7";
+            btnNum7.UseVisualStyleBackColor = true;
+            btnNum7.Click += btnGirisYapNumber_Click;
             // 
             // btnNum6
             // 
-            this.btnNum6.Location = new System.Drawing.Point(240, 237);
-            this.btnNum6.Name = "btnNum6";
-            this.btnNum6.Size = new System.Drawing.Size(97, 61);
-            this.btnNum6.TabIndex = 7;
-            this.btnNum6.Text = "6";
-            this.btnNum6.UseVisualStyleBackColor = true;
-            this.btnNum6.Click += new System.EventHandler(this.btnGirisYapNumber_Click);
+            btnNum6.Location = new Point(240, 296);
+            btnNum6.Margin = new Padding(3, 4, 3, 4);
+            btnNum6.Name = "btnNum6";
+            btnNum6.Size = new Size(97, 76);
+            btnNum6.TabIndex = 7;
+            btnNum6.Text = "6";
+            btnNum6.UseVisualStyleBackColor = true;
+            btnNum6.Click += btnGirisYapNumber_Click;
             // 
             // btnNum5
             // 
-            this.btnNum5.Location = new System.Drawing.Point(137, 237);
-            this.btnNum5.Name = "btnNum5";
-            this.btnNum5.Size = new System.Drawing.Size(97, 61);
-            this.btnNum5.TabIndex = 6;
-            this.btnNum5.Text = "5";
-            this.btnNum5.UseVisualStyleBackColor = true;
-            this.btnNum5.Click += new System.EventHandler(this.btnGirisYapNumber_Click);
+            btnNum5.Location = new Point(137, 296);
+            btnNum5.Margin = new Padding(3, 4, 3, 4);
+            btnNum5.Name = "btnNum5";
+            btnNum5.Size = new Size(97, 76);
+            btnNum5.TabIndex = 6;
+            btnNum5.Text = "5";
+            btnNum5.UseVisualStyleBackColor = true;
+            btnNum5.Click += btnGirisYapNumber_Click;
             // 
             // btnNum4
             // 
-            this.btnNum4.Location = new System.Drawing.Point(34, 237);
-            this.btnNum4.Name = "btnNum4";
-            this.btnNum4.Size = new System.Drawing.Size(97, 61);
-            this.btnNum4.TabIndex = 5;
-            this.btnNum4.Text = "4";
-            this.btnNum4.UseVisualStyleBackColor = true;
-            this.btnNum4.Click += new System.EventHandler(this.btnGirisYapNumber_Click);
+            btnNum4.Location = new Point(34, 296);
+            btnNum4.Margin = new Padding(3, 4, 3, 4);
+            btnNum4.Name = "btnNum4";
+            btnNum4.Size = new Size(97, 76);
+            btnNum4.TabIndex = 5;
+            btnNum4.Text = "4";
+            btnNum4.UseVisualStyleBackColor = true;
+            btnNum4.Click += btnGirisYapNumber_Click;
             // 
             // btnNum3
             // 
-            this.btnNum3.Location = new System.Drawing.Point(240, 170);
-            this.btnNum3.Name = "btnNum3";
-            this.btnNum3.Size = new System.Drawing.Size(97, 61);
-            this.btnNum3.TabIndex = 4;
-            this.btnNum3.Text = "3";
-            this.btnNum3.UseVisualStyleBackColor = true;
-            this.btnNum3.Click += new System.EventHandler(this.btnGirisYapNumber_Click);
+            btnNum3.Location = new Point(240, 212);
+            btnNum3.Margin = new Padding(3, 4, 3, 4);
+            btnNum3.Name = "btnNum3";
+            btnNum3.Size = new Size(97, 76);
+            btnNum3.TabIndex = 4;
+            btnNum3.Text = "3";
+            btnNum3.UseVisualStyleBackColor = true;
+            btnNum3.Click += btnGirisYapNumber_Click;
             // 
             // btnNum2
             // 
-            this.btnNum2.Location = new System.Drawing.Point(137, 170);
-            this.btnNum2.Name = "btnNum2";
-            this.btnNum2.Size = new System.Drawing.Size(97, 61);
-            this.btnNum2.TabIndex = 3;
-            this.btnNum2.Text = "2";
-            this.btnNum2.UseVisualStyleBackColor = true;
-            this.btnNum2.Click += new System.EventHandler(this.btnGirisYapNumber_Click);
+            btnNum2.Location = new Point(137, 212);
+            btnNum2.Margin = new Padding(3, 4, 3, 4);
+            btnNum2.Name = "btnNum2";
+            btnNum2.Size = new Size(97, 76);
+            btnNum2.TabIndex = 3;
+            btnNum2.Text = "2";
+            btnNum2.UseVisualStyleBackColor = true;
+            btnNum2.Click += btnGirisYapNumber_Click;
             // 
             // btnNum1
             // 
-            this.btnNum1.Location = new System.Drawing.Point(34, 170);
-            this.btnNum1.Name = "btnNum1";
-            this.btnNum1.Size = new System.Drawing.Size(97, 61);
-            this.btnNum1.TabIndex = 2;
-            this.btnNum1.Text = "1";
-            this.btnNum1.UseVisualStyleBackColor = true;
-            this.btnNum1.Click += new System.EventHandler(this.btnGirisYapNumber_Click);
+            btnNum1.Location = new Point(34, 212);
+            btnNum1.Margin = new Padding(3, 4, 3, 4);
+            btnNum1.Name = "btnNum1";
+            btnNum1.Size = new Size(97, 76);
+            btnNum1.TabIndex = 2;
+            btnNum1.Text = "1";
+            btnNum1.UseVisualStyleBackColor = true;
+            btnNum1.Click += btnGirisYapNumber_Click;
             // 
             // txtNum
             // 
-            this.txtNum.Location = new System.Drawing.Point(61, 108);
-            this.txtNum.Name = "txtNum";
-            this.txtNum.Size = new System.Drawing.Size(251, 45);
-            this.txtNum.TabIndex = 1;
-            this.txtNum.Enter += new System.EventHandler(this.btnOK_Click);
+            txtNum.Location = new Point(61, 135);
+            txtNum.Margin = new Padding(3, 4, 3, 4);
+            txtNum.Name = "txtNum";
+            txtNum.Size = new Size(251, 45);
+            txtNum.TabIndex = 1;
+            txtNum.Enter += btnOK_Click;
+            txtNum.KeyPress += txtNum_KeyPress;
             // 
             // comboBoxUser
             // 
-            this.comboBoxUser.FormattingEnabled = true;
-            this.comboBoxUser.Items.AddRange(new object[] {
-            "Administrator",
-            "Eatzy",
-            "Emre"});
-            this.comboBoxUser.Location = new System.Drawing.Point(61, 44);
-            this.comboBoxUser.Name = "comboBoxUser";
-            this.comboBoxUser.Size = new System.Drawing.Size(251, 45);
-            this.comboBoxUser.TabIndex = 0;
-            this.comboBoxUser.Text = "Emre";
+            comboBoxUser.FormattingEnabled = true;
+            comboBoxUser.Items.AddRange(new object[] { "Administrator", "Eatzy", "Emre" });
+            comboBoxUser.Location = new Point(61, 55);
+            comboBoxUser.Margin = new Padding(3, 4, 3, 4);
+            comboBoxUser.Name = "comboBoxUser";
+            comboBoxUser.Size = new Size(251, 45);
+            comboBoxUser.TabIndex = 0;
+            comboBoxUser.Text = "Emre";
             // 
             // Form1
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1835, 892);
-            this.Controls.Add(this.tabControl1);
-            this.Name = "Form1";
-            this.Text = "ReportApp";
-            this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
-            this.Load += new System.EventHandler(this.Form1_Load);
-            this.tabControl1.ResumeLayout(false);
-            this.tabPage1.ResumeLayout(false);
-            this.groupBox1.ResumeLayout(false);
-            this.groupBox1.PerformLayout();
-            this.ResumeLayout(false);
+            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(1835, 1055);
+            Controls.Add(tabControl1);
+            Margin = new Padding(3, 4, 3, 4);
+            Name = "Form1";
+            Text = "ReportApp";
+            WindowState = FormWindowState.Maximized;
+            Load += Form1_Load;
+            tabControl1.ResumeLayout(false);
+            tabPage1.ResumeLayout(false);
+            groupBox1.ResumeLayout(false);
+            groupBox1.PerformLayout();
+            ResumeLayout(false);
 
         }
 

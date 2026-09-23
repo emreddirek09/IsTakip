@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace IsTakip.Migrations
 {
     [DbContext(typeof(IsTakipDbContext))]
-    [Migration("20260916194138_mig_1")]
-    partial class mig_1
+    [Migration("20260923162148_mig1")]
+    partial class mig1
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -33,22 +33,37 @@ namespace IsTakip.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Ad")
+                    b.Property<string>("AracTürü")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("GelirKategoriId")
-                        .HasColumnType("int");
+                    b.Property<string>("MusteriAdı")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
-                    b.Property<decimal>("Miktar")
-                        .HasColumnType("decimal(18,2)");
+                    b.Property<string>("MusteriHakkinda")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("OdemeYöntemi")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Plaka")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("Tarih")
                         .HasColumnType("datetime2");
 
-                    b.HasKey("Id");
+                    b.Property<decimal>("Tutar")
+                        .HasColumnType("decimal(18,2)");
 
-                    b.HasIndex("GelirKategoriId");
+                    b.Property<string>("YapılanIslem")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
 
                     b.ToTable("Gelirler");
                 });
@@ -82,9 +97,6 @@ namespace IsTakip.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("GiderKategoriId")
-                        .HasColumnType("int");
-
                     b.Property<decimal>("Miktar")
                         .HasColumnType("decimal(18,2)");
 
@@ -92,8 +104,6 @@ namespace IsTakip.Migrations
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("GiderKategoriId");
 
                     b.ToTable("Giderler");
                 });
@@ -113,28 +123,6 @@ namespace IsTakip.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("GiderKategorileri");
-                });
-
-            modelBuilder.Entity("IsTakip.Context.Gelir", b =>
-                {
-                    b.HasOne("IsTakip.Context.GelirKategori", "GelirKategori")
-                        .WithMany()
-                        .HasForeignKey("GelirKategoriId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("GelirKategori");
-                });
-
-            modelBuilder.Entity("IsTakip.Context.Gider", b =>
-                {
-                    b.HasOne("IsTakip.Context.GiderKategori", "GiderKategori")
-                        .WithMany()
-                        .HasForeignKey("GiderKategoriId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("GiderKategori");
                 });
 #pragma warning restore 612, 618
         }

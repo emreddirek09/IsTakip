@@ -10,7 +10,7 @@ namespace IsTakip
         {
            
             ApplicationConfiguration.Initialize();
-            Application.Run(new AnaForm());
+            Application.Run(new Form1());
         }
     }
 }

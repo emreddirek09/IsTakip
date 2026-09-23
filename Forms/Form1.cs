@@ -4,10 +4,10 @@ using System.Windows.Forms;
 namespace IsTakip
 {
     public partial class Form1 : Form
-    {  
+    {
         public Form1()
         {
-            InitializeComponent(); 
+            InitializeComponent();
         }
 
         private void Form1_Load(object sender, EventArgs e)
@@ -26,11 +26,17 @@ namespace IsTakip
         {
             try
             {
+                if (comboBoxUser.SelectedItem == null)
+                {
+                    MessageBox.Show("Lütfen kullanıcı adını seçiniz!", "Hata", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
                 if (comboBoxUser.SelectedItem.ToString() == comboBoxUserName && txtNum.Text == numberPass)
                 {
                     MessageBox.Show("Giriş Başarılı!");
 
-                    new Home().Show(); 
+                    new AnaForm().Show();
                     this.Hide();
                 }
                 else
@@ -42,7 +48,7 @@ namespace IsTakip
             catch (Exception ex)
             {
 
-                MessageBox.Show("Hata: " + ex.Message,"Hata",MessageBoxButtons.OK,MessageBoxIcon.Error);
+                MessageBox.Show("Hata: " + ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             finally
             {
@@ -58,7 +64,7 @@ namespace IsTakip
                     numberCount++;
                     Button button = (Button)sender;
                     txtNum.Text += button.Text;
-                    
+
                 }
             }
             catch (Exception ex)
@@ -66,23 +72,23 @@ namespace IsTakip
 
                 MessageBox.Show("Hata: " + ex.Message);
                 LoginClear();
-            } 
+            }
 
 
 
         }
 
         private void btnDEL_Click(object sender, EventArgs e)
-        {           
-            
+        {
+
             Button button2 = (Button)sender;
             try
             {
-                
+
                 if (numberCount <= 4 && numberCount != 0)
                 {
                     numberCount--;
-                    txtNum.Text = txtNum.Text.Substring(0, txtNum.Text.Length - 1);                    
+                    txtNum.Text = txtNum.Text.Substring(0, txtNum.Text.Length - 1);
                 }
                 else if (numberCount == 0)
                 {
@@ -96,7 +102,7 @@ namespace IsTakip
                 MessageBox.Show("Hata: " + ex.Message);
                 LoginClear();
 
-            } 
+            }
         }
 
         private void btnLogout_Click(object sender, EventArgs e)
@@ -113,6 +119,18 @@ namespace IsTakip
         {
             txtNum.Clear();
             numberCount = 0;
+        }
+
+        private void txtNum_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            numberCount = txtNum.Text.Length;
+
+            if (numberCount == 4)
+            {
+                e.Handled = true;
+                MessageBox.Show("Şifre en fazla 4 haneli olabilir!", "Hata", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                LoginClear();
+            }
         }
     }
 }

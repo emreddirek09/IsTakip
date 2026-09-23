@@ -55,11 +55,8 @@ namespace IsTakip
         public AnaForm()
         {
             try
-            {
-                IAutoMigrate autoMigrate = new AutoMigrate();
-                autoMigrate.DbMigrationAsync(false).Wait();
+            {  
                 InitializeComponent();
-
                 ConfigureRendering();
                 ConfigureTheme();
                 ConfigureMenuButtons();
