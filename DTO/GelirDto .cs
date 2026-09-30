@@ -9,6 +9,7 @@ public class GelirDto : BaseDto
     public string YapılanIslem { get; set; } = string.Empty;
     public string OdemeYöntemi { get; set; } = string.Empty;
     public string MusteriAdı { get; set; } = string.Empty;
+    public long MusteriTelefon { get; set; } = 0;
     public string Plaka { get; set; } = string.Empty;
     public string MusteriHakkinda { get; set; } = string.Empty;
 }

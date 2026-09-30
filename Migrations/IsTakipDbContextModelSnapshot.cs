@@ -22,7 +22,7 @@ namespace IsTakip.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("IsTakip.Context.Gelir", b =>
+            modelBuilder.Entity("IsTakip.Entities.Gelir", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -34,13 +34,8 @@ namespace IsTakip.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("MusteriAdı")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("MusteriHakkinda")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("MusteriId")
+                        .HasColumnType("int");
 
                     b.Property<string>("OdemeYöntemi")
                         .IsRequired()
@@ -62,10 +57,12 @@ namespace IsTakip.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("MusteriId");
+
                     b.ToTable("Gelirler");
                 });
 
-            modelBuilder.Entity("IsTakip.Context.GelirKategori", b =>
+            modelBuilder.Entity("IsTakip.Entities.GelirKategori", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -82,7 +79,7 @@ namespace IsTakip.Migrations
                     b.ToTable("GelirKategorileri");
                 });
 
-            modelBuilder.Entity("IsTakip.Context.Gider", b =>
+            modelBuilder.Entity("IsTakip.Entities.Gider", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -105,7 +102,7 @@ namespace IsTakip.Migrations
                     b.ToTable("Giderler");
                 });
 
-            modelBuilder.Entity("IsTakip.Context.GiderKategori", b =>
+            modelBuilder.Entity("IsTakip.Entities.GiderKategori", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -120,6 +117,82 @@ namespace IsTakip.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("GiderKategorileri");
+                });
+
+            modelBuilder.Entity("IsTakip.Entities.MusteriBilgileri", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("MusteriAdres")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("MusteriAdı")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<long>("MusteriTelefon")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("MusteriBilgileri");
+                });
+
+            modelBuilder.Entity("IsTakip.Entities.MusteriHakkinda", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("MusteriHakkindaBilgi")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("MusteriId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MusteriId")
+                        .IsUnique();
+
+                    b.ToTable("MusteriHakkindalar");
+                });
+
+            modelBuilder.Entity("IsTakip.Entities.Gelir", b =>
+                {
+                    b.HasOne("IsTakip.Entities.MusteriBilgileri", "Musteri")
+                        .WithMany("Gelirler")
+                        .HasForeignKey("MusteriId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Musteri");
+                });
+
+            modelBuilder.Entity("IsTakip.Entities.MusteriHakkinda", b =>
+                {
+                    b.HasOne("IsTakip.Entities.MusteriBilgileri", "Musteri")
+                        .WithOne("MusteriHakkinda")
+                        .HasForeignKey("IsTakip.Entities.MusteriHakkinda", "MusteriId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Musteri");
+                });
+
+            modelBuilder.Entity("IsTakip.Entities.MusteriBilgileri", b =>
+                {
+                    b.Navigation("Gelirler");
+
+                    b.Navigation("MusteriHakkinda");
                 });
 #pragma warning restore 612, 618
         }

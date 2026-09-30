@@ -57,13 +57,19 @@ namespace IsTakip
                     txtTutar.Focus();
                     return;
                 }
-
+                if (!long.TryParse(txtMusteriTelefon.Text, out long musteriTelefon))
+                {
+                    MessageBox.Show("Geçerli bir müşteri telefon numarası giriniz.");
+                    txtMusteriTelefon.Focus();
+                    return;
+                }
                 var result = _gelir.Add(new GelirDto
                 {
                     AracTürü = txtAracTuru.Text.Trim(),
                     YapılanIslem = txtYapilanIslem.Text.Trim(),
                     OdemeYöntemi = txtOdemeYontemi.Text.Trim(),
                     MusteriAdı = txtMüsteriAdi.Text.Trim(),
+                    MusteriTelefon = musteriTelefon,
                     Plaka = txtPlaka.Text.Trim(),
                     MusteriHakkinda = txtMüsteriHakkinda.Text.Trim(),
                     Tutar = tutar,

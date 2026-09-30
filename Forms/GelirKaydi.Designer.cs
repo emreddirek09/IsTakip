@@ -52,6 +52,8 @@
             kryptonLabel2 = new Krypton.Toolkit.KryptonLabel();
             kryptonButton1 = new Krypton.Toolkit.KryptonButton();
             kryptonLabel1 = new Krypton.Toolkit.KryptonLabel();
+            lblMusteriTelefon = new Krypton.Toolkit.KryptonLabel();
+            txtMusteriTelefon = new Krypton.Toolkit.KryptonTextBox();
             ((System.ComponentModel.ISupportInitialize)kryptonPanel1).BeginInit();
             kryptonPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)kryptonPanel3).BeginInit();
@@ -138,6 +140,8 @@
             // 
             // kryptonPanel2
             // 
+            kryptonPanel2.Controls.Add(lblMusteriTelefon);
+            kryptonPanel2.Controls.Add(txtMusteriTelefon);
             kryptonPanel2.Controls.Add(btnGelirKaydi);
             kryptonPanel2.Controls.Add(txtMüsteriHakkinda);
             kryptonPanel2.Controls.Add(kryptonLabel6);
@@ -242,13 +246,13 @@
             txtMüsteriAdi.Location = new Point(45, 389);
             txtMüsteriAdi.Margin = new Padding(4, 5, 4, 5);
             txtMüsteriAdi.Name = "txtMüsteriAdi";
-            txtMüsteriAdi.Size = new Size(469, 27);
+            txtMüsteriAdi.Size = new Size(228, 27);
             txtMüsteriAdi.TabIndex = 12;
             // 
             // kryptonLabel5
             // 
             kryptonLabel5.LabelStyle = Krypton.Toolkit.LabelStyle.NormalControl;
-            kryptonLabel5.Location = new Point(357, 243);
+            kryptonLabel5.Location = new Point(287, 243);
             kryptonLabel5.Margin = new Padding(4, 5, 4, 5);
             kryptonLabel5.Name = "kryptonLabel5";
             kryptonLabel5.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007BlueDarkMode;
@@ -353,6 +357,27 @@
             kryptonLabel1.Size = new Size(90, 25);
             kryptonLabel1.TabIndex = 0;
             // 
+            // lblMusteriTelefon
+            // 
+            lblMusteriTelefon.LabelStyle = Krypton.Toolkit.LabelStyle.NormalControl;
+            lblMusteriTelefon.Location = new Point(287, 338);
+            lblMusteriTelefon.Margin = new Padding(4, 5, 4, 5);
+            lblMusteriTelefon.Name = "lblMusteriTelefon";
+            lblMusteriTelefon.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007BlueDarkMode;
+            lblMusteriTelefon.Size = new Size(144, 27);
+            lblMusteriTelefon.StateCommon.LongText.Font = new Font("Arial", 9F, FontStyle.Bold, GraphicsUnit.Point, 162);
+            lblMusteriTelefon.TabIndex = 21;
+            lblMusteriTelefon.Values.Image = (Image)resources.GetObject("kryptonLabel10.Values.Image");
+            lblMusteriTelefon.Values.Text = "Müşteri Telefon";
+            // 
+            // txtMusteriTelefon
+            // 
+            txtMusteriTelefon.Location = new Point(287, 389);
+            txtMusteriTelefon.Margin = new Padding(4, 5, 4, 5);
+            txtMusteriTelefon.Name = "txtMusteriTelefon";
+            txtMusteriTelefon.Size = new Size(228, 27);
+            txtMusteriTelefon.TabIndex = 20;
+            // 
             // GelirKaydi
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -402,5 +427,7 @@
         private Krypton.Toolkit.KryptonTextBox txtOdemeYontemi;
         private Krypton.Toolkit.KryptonTextBox txtYapilanIslem;
         private Krypton.Toolkit.KryptonTextBox txtAracTuru;
+        private Krypton.Toolkit.KryptonLabel lblMusteriTelefon;
+        private Krypton.Toolkit.KryptonTextBox txtMusteriTelefon;
     }
 }

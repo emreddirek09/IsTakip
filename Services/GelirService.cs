@@ -1,48 +1,73 @@
-﻿
-
-using IsTakip.Context;
-using IsTakip.DTO; 
-using Microsoft.EntityFrameworkCore;
+﻿using IsTakip.Context;
+using IsTakip.DTO;
 using IsTakip.Entities;
+using Microsoft.EntityFrameworkCore;
 
 namespace IsTakip.Repositories;
 
-internal class GelirService
+public class GelirService
 {
-    IsTakipDbContext _context = new();
-    DbSet<Gelir> _gelirler;
+    private readonly IsTakipDbContext _context;
+    private readonly DbSet<MusteriBilgileri> _musteriler;
+    private readonly DbSet<Gelir> _gelirler;
+
     public GelirService()
     {
+        _context = new IsTakipDbContext();
+
+        _musteriler = _context.MusteriBilgileri;
         _gelirler = _context.Gelirler;
     }
+
     public List<Gelir> GetAll()
     {
-       return _gelirler.ToList();         
+        return _gelirler.ToList();
     }
 
-    public Gelir GetById(int id)
+    public async Task<Gelir?> GetById(int id)
     {
-        return _gelirler.FirstOrDefault(g => g.Id == id);
+        return await _gelirler
+            .FirstOrDefaultAsync(g => g.Id == id);
     }
 
-    public async Task<EntityState> Add(GelirDto dto)
+    public async Task<MusteriBilgileri?> GetByMusteri(
+        string musteriadi,
+        long musteriTelefon)
     {
-        _gelirler.Add(new Gelir
+        return await _musteriler.FirstOrDefaultAsync(m =>
+            m.MusteriAdı == musteriadi ||
+            m.MusteriTelefon == musteriTelefon);
+    }
+
+    public async Task<bool> Add(GelirDto dto)
+    {
+        var musteri = new MusteriBilgileri
         {
-            Id = dto.Id,
+            MusteriAdı = dto.MusteriAdı,
+            MusteriTelefon = dto.MusteriTelefon,
+            MusteriAdres = "adres"
+        };
+
+        await _musteriler.AddAsync(musteri);
+
+        await _context.SaveChangesAsync();
+
+        var gelir = new Gelir
+        {
             Tutar = dto.Tutar,
             AracTürü = dto.AracTürü,
-            MusteriAdı = dto.MusteriAdı,
-            MusteriHakkinda = dto.MusteriHakkinda,   
+            MusteriId = musteri.Id,
             OdemeYöntemi = dto.OdemeYöntemi,
             Plaka = dto.Plaka,
             YapılanIslem = dto.YapılanIslem,
             Tarih = dto.OlusturmaTarihi
+        };
 
-        });
-        await _context.SaveChangesAsync();
+        await _gelirler.AddAsync(gelir);
 
-        return _context.Entry(dto).State;
+        var sonuc = await _context.SaveChangesAsync();
+
+        return sonuc > 0;
     }
 
     public void Update(GelirDto dto)
@@ -54,6 +79,4 @@ internal class GelirService
     {
         throw new NotImplementedException();
     }
-
-
 }

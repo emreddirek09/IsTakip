@@ -1,20 +1,56 @@
 ﻿using IsTakip.Entities;
-using Microsoft.EntityFrameworkCore; 
+using Microsoft.EntityFrameworkCore;
 
 namespace IsTakip.Context;
 
-public class IsTakipDbContext:DbContext
+public class IsTakipDbContext : DbContext
 {
-    public DbSet<GelirKategori> GelirKategorileri { get; set; } // repository pattern için DbSet ekledim
+    public DbSet<GelirKategori> GelirKategorileri { get; set; }
     public DbSet<Gelir> Gelirler { get; set; }
+
     public DbSet<GiderKategori> GiderKategorileri { get; set; }
     public DbSet<Gider> Giderler { get; set; }
+
+    public DbSet<MusteriBilgileri> MusteriBilgileri { get; set; }
+    public DbSet<MusteriHakkinda> MusteriHakkindalar { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         optionsBuilder.UseSqlServer("Server=EMRE-EATZY;Database=IsTakipDb;User Id=sa;Password=190719071907;Encrypt=False; TrustServerCertificate=True;");
     }
 
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+
+        // Primary Keys
+        modelBuilder.Entity<Gelir>()
+            .HasKey(g => g.Id);
+
+        modelBuilder.Entity<MusteriBilgileri>()
+            .HasKey(m => m.Id);
+
+        modelBuilder.Entity<MusteriHakkinda>()
+            .HasKey(mh => mh.Id);
+
+
+        // MüsteriBilgileri -> Gelir
+        // 1 müşteri -> N gelir
+        modelBuilder.Entity<Gelir>()
+            .HasOne(g => g.Musteri)
+            .WithMany(m => m.Gelirler)
+            .HasForeignKey(g => g.MusteriId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+
+        // MüsteriBilgileri -> MusteriHakkinda
+        // 1 müşteri -> 1 hakkında bilgisi
+        modelBuilder.Entity<MusteriHakkinda>()
+            .HasOne(mh => mh.Musteri)
+            .WithOne(m => m.MusteriHakkinda)
+            .HasForeignKey<MusteriHakkinda>(mh => mh.MusteriId)
+            .OnDelete(DeleteBehavior.Cascade);
+    }
 }
 
 
