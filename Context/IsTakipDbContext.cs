@@ -13,6 +13,11 @@ public class IsTakipDbContext : DbContext
 
     public DbSet<MusteriBilgileri> MusteriBilgileri { get; set; }
     public DbSet<MusteriHakkinda> MusteriHakkindalar { get; set; }
+    public DbSet<AracTipi> AracTipleri  { get; set; }
+    public DbSet<OdemeTipi> OdemeTipleri  { get; set; }
+
+
+
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {

@@ -1,5 +1,7 @@
 ﻿using IsTakip.DTO;
+using IsTakip.Entities;
 using IsTakip.Repositories;
+using IsTakip.Services;
 using System;
 using System.Linq;
 using System.Windows.Forms;
@@ -12,21 +14,55 @@ namespace IsTakip
         {
             InitializeComponent();
         }
-        GelirService _gelir = new GelirService();
 
-        private void GelirKaydi_Load(object sender, EventArgs e)
+        public GelirKaydi(GelirListeDto kayit)
         {
+            InitializeComponent();
+            _duzenlenecekKayit = kayit;
+        }
+        GelirService _gelir = new GelirService();
+        ParametreService _parametre = new ParametreService();
 
+        private readonly GelirListeDto? _duzenlenecekKayit;
+        private bool DuzenlemeModu => _duzenlenecekKayit != null;
+         
+        private async void GelirKaydi_Load(object sender, EventArgs e)
+        {
+            comboAracTuru.DataSource = await _parametre.GetAllAracTipleri();
+            comboAracTuru.DisplayMember = nameof(AracTipiDto.AracTipiName);
+            comboAracTuru.ValueMember = nameof(AracTipiDto.Id);
+
+            comboOdemeTipi.DataSource = await _parametre.GetAllOdemeTipleri();
+            comboOdemeTipi.DisplayMember = nameof(OdemeTipiDto.OdemeTipiName);
+            comboOdemeTipi.ValueMember = nameof(OdemeTipiDto.Id);
+
+            if (_duzenlenecekKayit == null)
+                return;
+
+            txtMüsteriAdi.Text = _duzenlenecekKayit.MusteriAdi;
+            txtYapilanIslem.Text = _duzenlenecekKayit.YapilanIslem;
+            txtPlaka.Text = _duzenlenecekKayit.Plaka;
+            txtTutar.Text = _duzenlenecekKayit.Tutar.ToString("0.00");
+
+            // Listede görünen isimlere göre ComboBox seçimi
+            comboAracTuru.SelectedIndex =
+                comboAracTuru.Items.Cast<AracTipiDto>()
+                    .ToList()
+                    .FindIndex(x => x.AracTipiName == _duzenlenecekKayit.AracTuru);
+
+            comboOdemeTipi.SelectedIndex =
+                comboOdemeTipi.Items.Cast<OdemeTipiDto>()
+                    .ToList()
+                    .FindIndex(x => x.OdemeTipiName == _duzenlenecekKayit.OdemeYontemi);
         }
         private void btnGelirKaydi_Click(object sender, EventArgs e)
         {
             try
             {
-
-                if (string.IsNullOrWhiteSpace(txtAracTuru.Text))
+                if (comboAracTuru.SelectedItem is not AracTipi arac)
                 {
-                    MessageBox.Show("Araç türünü giriniz.");
-                    txtAracTuru.Focus();
+                    MessageBox.Show("Lütfen araç türünü seçiniz.");
+                    comboAracTuru.Focus();
                     return;
                 }
 
@@ -37,10 +73,10 @@ namespace IsTakip
                     return;
                 }
 
-                if (string.IsNullOrWhiteSpace(txtOdemeYontemi.Text))
+                if (comboOdemeTipi.SelectedItem is not OdemeTipi odeme)
                 {
-                    MessageBox.Show("Ödeme yöntemini giriniz.");
-                    txtOdemeYontemi.Focus();
+                    MessageBox.Show("Lütfen ödeme yöntemini seçiniz.");
+                    comboOdemeTipi.Focus();
                     return;
                 }
 
@@ -57,43 +93,43 @@ namespace IsTakip
                     txtTutar.Focus();
                     return;
                 }
+
                 if (!long.TryParse(txtMusteriTelefon.Text, out long musteriTelefon))
                 {
                     MessageBox.Show("Geçerli bir müşteri telefon numarası giriniz.");
                     txtMusteriTelefon.Focus();
                     return;
                 }
-                var result = _gelir.Add(new GelirDto
+
+                var dto = new GelirDto
                 {
-                    AracTürü = txtAracTuru.Text.Trim(),
+                    AracTürü = arac.Id.ToString(),
+                    OdemeYöntemi = odeme.Id.ToString(),
+
                     YapılanIslem = txtYapilanIslem.Text.Trim(),
-                    OdemeYöntemi = txtOdemeYontemi.Text.Trim(),
                     MusteriAdı = txtMüsteriAdi.Text.Trim(),
                     MusteriTelefon = musteriTelefon,
                     Plaka = txtPlaka.Text.Trim(),
                     MusteriHakkinda = txtMüsteriHakkinda.Text.Trim(),
                     Tutar = tutar,
                     OlusturmaTarihi = DateTime.Now
-                });
-                 
-                //if (result == Microsoft.EntityFrameworkCore.EntityState.Added)
-                //{
-                //    MessageBox.Show("Gelir kaydı başarıyla oluşturuldu.");
-                //    this.Close();
-                //}
-                //else
-                //{
-                //    MessageBox.Show("Gelir kaydı oluşturulamadı.");
-                //}
+                };
 
+                // Add metodun Task<bool> döndürüyorsa:
+                _gelir.Add(dto).GetAwaiter().GetResult();
+
+                MessageBox.Show("Gelir kaydı başarıyla eklendi.");
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Gelir kaydı eklenirken bir hata oluştu: " + ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
-
+                MessageBox.Show(
+                    $"Gelir kaydı eklenirken hata oluştu:\n{ex.Message}",
+                    "Hata",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
             }
-
         }
+
     }
- 
+
 }

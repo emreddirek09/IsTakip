@@ -127,7 +127,8 @@
             kryptonDataGridView1.Name = "kryptonDataGridView1";
             kryptonDataGridView1.RowHeadersWidth = 51;
             kryptonDataGridView1.Size = new Size(1691, 463);
-            kryptonDataGridView1.TabIndex = 0; 
+            kryptonDataGridView1.TabIndex = 0;
+            kryptonDataGridView1.CellContentClick += kryptonDataGridView1_CellContentClick;
             // 
             // gelirKaydet
             // 

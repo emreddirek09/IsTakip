@@ -24,6 +24,101 @@ public class GelirService
         return _gelirler.ToList();
     }
 
+
+    public List<GelirListeDto> GetAllWithDetails()
+    {
+        return _gelirler
+            .AsNoTracking()
+
+            // Müşteri: LEFT JOIN
+            .GroupJoin(
+                _musteriler.AsNoTracking(),
+                gelir => gelir.MusteriId,
+                musteri => musteri.Id,
+                (gelir, musteriler) => new
+                {
+                    Gelir = gelir,
+                    Musteriler = musteriler
+                })
+            .SelectMany(
+                x => x.Musteriler.DefaultIfEmpty(),
+                (x, musteri) => new
+                {
+                    x.Gelir,
+                    Musteri = musteri
+                })
+
+            // Araç tipi: LEFT JOIN
+            .GroupJoin(
+                _context.AracTipleri.AsNoTracking(),
+                x => x.Gelir.Id,
+                arac => arac.Id,
+                (x, araclar) => new
+                {
+                    x.Gelir,
+                    x.Musteri,
+                    Araclar = araclar
+                })
+            .SelectMany(
+                x => x.Araclar.DefaultIfEmpty(),
+                (x, arac) => new
+                {
+                    x.Gelir,
+                    x.Musteri,
+                    Arac = arac
+                })
+
+            // Ödeme tipi: LEFT JOIN
+            .GroupJoin(
+                _context.OdemeTipleri.AsNoTracking(),
+                x => x.Gelir.Id,
+                odeme => odeme.Id,
+                (x, odemeler) => new
+                {
+                    x.Gelir,
+                    x.Musteri,
+                    x.Arac,
+                    Odemeler = odemeler
+                })
+            .SelectMany(
+                x => x.Odemeler.DefaultIfEmpty(),
+                (x, odeme) => new GelirListeDto
+                {
+                    Id = x.Gelir.Id,
+                    Tarih = x.Gelir.Tarih,
+
+                    MusteriAdi = x.Musteri != null
+                        ? x.Musteri.MusteriAdı
+                        : "Müşteri bulunamadı",
+
+                    AracTuru = x.Arac != null
+                        ? x.Arac.AracTipiName
+                        : "Araç tipi bulunamadı",
+
+                    YapilanIslem = x.Gelir.YapılanIslem,
+
+                    OdemeYontemi = odeme != null
+                        ? odeme.OdemeTipiName
+                        : "Ödeme tipi bulunamadı",
+
+                    Plaka = x.Gelir.Plaka,
+                    Tutar = x.Gelir.Tutar
+                })
+
+            .OrderByDescending(x => x.Tarih)
+            .ToList();
+    }
+
+    public void Delete(int id)
+    {
+        var gelir = _gelirler.FirstOrDefault(g => g.Id == id);
+
+        if (gelir == null)
+            return;
+
+        _gelirler.Remove(gelir);
+        _context.SaveChanges();
+    }
     public async Task<Gelir?> GetById(int id)
     {
         return await _gelirler

@@ -35,6 +35,8 @@
             lblYapılanIslem = new Krypton.Toolkit.KryptonLabel();
             kryptonPictureBox1 = new Krypton.Toolkit.KryptonPictureBox();
             kryptonPanel2 = new Krypton.Toolkit.KryptonPanel();
+            lblMusteriTelefon = new Krypton.Toolkit.KryptonLabel();
+            txtMusteriTelefon = new Krypton.Toolkit.KryptonTextBox();
             btnGelirKaydi = new Krypton.Toolkit.KryptonButton();
             txtMüsteriHakkinda = new Krypton.Toolkit.KryptonRichTextBox();
             kryptonLabel6 = new Krypton.Toolkit.KryptonLabel();
@@ -44,16 +46,14 @@
             txtMüsteriAdi = new Krypton.Toolkit.KryptonTextBox();
             kryptonLabel5 = new Krypton.Toolkit.KryptonLabel();
             txtTutar = new Krypton.Toolkit.KryptonTextBox();
-            txtOdemeYontemi = new Krypton.Toolkit.KryptonTextBox();
             kryptonLabel4 = new Krypton.Toolkit.KryptonLabel();
             txtYapilanIslem = new Krypton.Toolkit.KryptonTextBox();
-            txtAracTuru = new Krypton.Toolkit.KryptonTextBox();
             kryptonLabel3 = new Krypton.Toolkit.KryptonLabel();
             kryptonLabel2 = new Krypton.Toolkit.KryptonLabel();
             kryptonButton1 = new Krypton.Toolkit.KryptonButton();
             kryptonLabel1 = new Krypton.Toolkit.KryptonLabel();
-            lblMusteriTelefon = new Krypton.Toolkit.KryptonLabel();
-            txtMusteriTelefon = new Krypton.Toolkit.KryptonTextBox();
+            comboAracTuru = new Krypton.Toolkit.KryptonComboBox();
+            comboOdemeTipi = new Krypton.Toolkit.KryptonComboBox();
             ((System.ComponentModel.ISupportInitialize)kryptonPanel1).BeginInit();
             kryptonPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)kryptonPanel3).BeginInit();
@@ -61,6 +61,8 @@
             ((System.ComponentModel.ISupportInitialize)kryptonPictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)kryptonPanel2).BeginInit();
             kryptonPanel2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)comboAracTuru).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)comboOdemeTipi).BeginInit();
             SuspendLayout();
             // 
             // kryptonPanel1
@@ -140,6 +142,8 @@
             // 
             // kryptonPanel2
             // 
+            kryptonPanel2.Controls.Add(comboOdemeTipi);
+            kryptonPanel2.Controls.Add(comboAracTuru);
             kryptonPanel2.Controls.Add(lblMusteriTelefon);
             kryptonPanel2.Controls.Add(txtMusteriTelefon);
             kryptonPanel2.Controls.Add(btnGelirKaydi);
@@ -151,10 +155,8 @@
             kryptonPanel2.Controls.Add(txtMüsteriAdi);
             kryptonPanel2.Controls.Add(kryptonLabel5);
             kryptonPanel2.Controls.Add(txtTutar);
-            kryptonPanel2.Controls.Add(txtOdemeYontemi);
             kryptonPanel2.Controls.Add(kryptonLabel4);
             kryptonPanel2.Controls.Add(txtYapilanIslem);
-            kryptonPanel2.Controls.Add(txtAracTuru);
             kryptonPanel2.Controls.Add(kryptonLabel3);
             kryptonPanel2.Controls.Add(kryptonLabel2);
             kryptonPanel2.Controls.Add(kryptonButton1);
@@ -164,6 +166,27 @@
             kryptonPanel2.Size = new Size(547, 818);
             kryptonPanel2.StateCommon.Color1 = Color.FromArgb(255, 224, 192);
             kryptonPanel2.TabIndex = 2;
+            // 
+            // lblMusteriTelefon
+            // 
+            lblMusteriTelefon.LabelStyle = Krypton.Toolkit.LabelStyle.NormalControl;
+            lblMusteriTelefon.Location = new Point(287, 338);
+            lblMusteriTelefon.Margin = new Padding(4, 5, 4, 5);
+            lblMusteriTelefon.Name = "lblMusteriTelefon";
+            lblMusteriTelefon.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007BlueDarkMode;
+            lblMusteriTelefon.Size = new Size(144, 27);
+            lblMusteriTelefon.StateCommon.LongText.Font = new Font("Arial", 9F, FontStyle.Bold, GraphicsUnit.Point, 162);
+            lblMusteriTelefon.TabIndex = 21;
+            lblMusteriTelefon.Values.Image = (Image)resources.GetObject("lblMusteriTelefon.Values.Image");
+            lblMusteriTelefon.Values.Text = "Müşteri Telefon";
+            // 
+            // txtMusteriTelefon
+            // 
+            txtMusteriTelefon.Location = new Point(287, 389);
+            txtMusteriTelefon.Margin = new Padding(4, 5, 4, 5);
+            txtMusteriTelefon.Name = "txtMusteriTelefon";
+            txtMusteriTelefon.Size = new Size(228, 27);
+            txtMusteriTelefon.TabIndex = 20;
             // 
             // btnGelirKaydi
             // 
@@ -270,14 +293,6 @@
             txtTutar.Size = new Size(228, 27);
             txtTutar.TabIndex = 9;
             // 
-            // txtOdemeYontemi
-            // 
-            txtOdemeYontemi.Location = new Point(45, 294);
-            txtOdemeYontemi.Margin = new Padding(4, 5, 4, 5);
-            txtOdemeYontemi.Name = "txtOdemeYontemi";
-            txtOdemeYontemi.Size = new Size(228, 27);
-            txtOdemeYontemi.TabIndex = 8;
-            // 
             // kryptonLabel4
             // 
             kryptonLabel4.LabelStyle = Krypton.Toolkit.LabelStyle.NormalControl;
@@ -298,14 +313,6 @@
             txtYapilanIslem.Name = "txtYapilanIslem";
             txtYapilanIslem.Size = new Size(469, 27);
             txtYapilanIslem.TabIndex = 6;
-            // 
-            // txtAracTuru
-            // 
-            txtAracTuru.Location = new Point(45, 103);
-            txtAracTuru.Margin = new Padding(4, 5, 4, 5);
-            txtAracTuru.Name = "txtAracTuru";
-            txtAracTuru.Size = new Size(469, 27);
-            txtAracTuru.TabIndex = 5;
             // 
             // kryptonLabel3
             // 
@@ -357,26 +364,22 @@
             kryptonLabel1.Size = new Size(90, 25);
             kryptonLabel1.TabIndex = 0;
             // 
-            // lblMusteriTelefon
+            // comboAracTuru
             // 
-            lblMusteriTelefon.LabelStyle = Krypton.Toolkit.LabelStyle.NormalControl;
-            lblMusteriTelefon.Location = new Point(287, 338);
-            lblMusteriTelefon.Margin = new Padding(4, 5, 4, 5);
-            lblMusteriTelefon.Name = "lblMusteriTelefon";
-            lblMusteriTelefon.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007BlueDarkMode;
-            lblMusteriTelefon.Size = new Size(144, 27);
-            lblMusteriTelefon.StateCommon.LongText.Font = new Font("Arial", 9F, FontStyle.Bold, GraphicsUnit.Point, 162);
-            lblMusteriTelefon.TabIndex = 21;
-            lblMusteriTelefon.Values.Image = (Image)resources.GetObject("kryptonLabel10.Values.Image");
-            lblMusteriTelefon.Values.Text = "Müşteri Telefon";
+            comboAracTuru.Location = new Point(45, 100);
+            comboAracTuru.Name = "comboAracTuru";
+            comboAracTuru.Size = new Size(470, 26);
+            comboAracTuru.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
+            comboAracTuru.TabIndex = 22;
             // 
-            // txtMusteriTelefon
+            // comboOdemeTipi
             // 
-            txtMusteriTelefon.Location = new Point(287, 389);
-            txtMusteriTelefon.Margin = new Padding(4, 5, 4, 5);
-            txtMusteriTelefon.Name = "txtMusteriTelefon";
-            txtMusteriTelefon.Size = new Size(228, 27);
-            txtMusteriTelefon.TabIndex = 20;
+            comboOdemeTipi.Location = new Point(45, 295);
+            comboOdemeTipi.Name = "comboOdemeTipi";
+            comboOdemeTipi.Size = new Size(228, 26);
+            comboOdemeTipi.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
+            comboOdemeTipi.TabIndex = 23;
+            comboOdemeTipi.UseWaitCursor = true;
             // 
             // GelirKaydi
             // 
@@ -398,6 +401,8 @@
             ((System.ComponentModel.ISupportInitialize)kryptonPanel2).EndInit();
             kryptonPanel2.ResumeLayout(false);
             kryptonPanel2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)comboAracTuru).EndInit();
+            ((System.ComponentModel.ISupportInitialize)comboOdemeTipi).EndInit();
             ResumeLayout(false);
 
         }
@@ -424,10 +429,10 @@
         private Krypton.Toolkit.KryptonLabel kryptonLabel6;
         private Krypton.Toolkit.KryptonButton btnGelirKaydi;
         private Krypton.Toolkit.KryptonTextBox txtTutar;
-        private Krypton.Toolkit.KryptonTextBox txtOdemeYontemi;
         private Krypton.Toolkit.KryptonTextBox txtYapilanIslem;
-        private Krypton.Toolkit.KryptonTextBox txtAracTuru;
         private Krypton.Toolkit.KryptonLabel lblMusteriTelefon;
         private Krypton.Toolkit.KryptonTextBox txtMusteriTelefon;
+        private Krypton.Toolkit.KryptonComboBox comboOdemeTipi;
+        private Krypton.Toolkit.KryptonComboBox comboAracTuru;
     }
 }

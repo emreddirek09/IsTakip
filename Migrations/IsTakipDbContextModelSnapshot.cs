@@ -22,6 +22,23 @@ namespace IsTakip.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("IsTakip.Entities.AracTipi", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AracTipiName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("AracTipleri");
+                });
+
             modelBuilder.Entity("IsTakip.Entities.Gelir", b =>
                 {
                     b.Property<int>("Id")
@@ -164,6 +181,23 @@ namespace IsTakip.Migrations
                         .IsUnique();
 
                     b.ToTable("MusteriHakkindalar");
+                });
+
+            modelBuilder.Entity("IsTakip.Entities.OdemeTipi", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("OdemeTipiName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("OdemeTipleri");
                 });
 
             modelBuilder.Entity("IsTakip.Entities.Gelir", b =>
