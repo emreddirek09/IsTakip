@@ -43,6 +43,7 @@ namespace IsTakip
             txtYapilanIslem.Text = _duzenlenecekKayit.YapilanIslem;
             txtPlaka.Text = _duzenlenecekKayit.Plaka;
             txtTutar.Text = _duzenlenecekKayit.Tutar.ToString("0.00");
+            txtMusteriTelefon.Text = _duzenlenecekKayit.MusteriTelefon.ToString();
 
             // Listede görünen isimlere göre ComboBox seçimi
             comboAracTuru.SelectedIndex =
@@ -59,7 +60,7 @@ namespace IsTakip
         {
             try
             {
-                if (comboAracTuru.SelectedItem is not AracTipi arac)
+                if (comboAracTuru.SelectedItem is not AracTipiDto arac)
                 {
                     MessageBox.Show("Lütfen araç türünü seçiniz.");
                     comboAracTuru.Focus();
@@ -73,7 +74,7 @@ namespace IsTakip
                     return;
                 }
 
-                if (comboOdemeTipi.SelectedItem is not OdemeTipi odeme)
+                if (comboOdemeTipi.SelectedItem is not OdemeTipiDto odeme)
                 {
                     MessageBox.Show("Lütfen ödeme yöntemini seçiniz.");
                     comboOdemeTipi.Focus();
@@ -108,7 +109,7 @@ namespace IsTakip
 
                     YapılanIslem = txtYapilanIslem.Text.Trim(),
                     MusteriAdı = txtMüsteriAdi.Text.Trim(),
-                    MusteriTelefon = musteriTelefon,
+                    MusteriTelefon = musteriTelefon.ToString(),
                     Plaka = txtPlaka.Text.Trim(),
                     MusteriHakkinda = txtMüsteriHakkinda.Text.Trim(),
                     Tutar = tutar,

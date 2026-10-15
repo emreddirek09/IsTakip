@@ -6,7 +6,7 @@ public class MusteriBilgileri
 
     public string MusteriAdı { get; set; } = string.Empty;
 
-    public long  MusteriTelefon { get; set; } = 0;
+    public string MusteriTelefon { get; set; } = string.Empty;
 
     public string MusteriAdres { get; set; } = string.Empty;
 

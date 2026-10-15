@@ -91,6 +91,10 @@ public class GelirService
                         ? x.Musteri.MusteriAdı
                         : "Müşteri bulunamadı",
 
+                    MusteriTelefon = x.Musteri != null
+                        ? x.Musteri.MusteriTelefon
+                        : "Müşteri telefonu bulunamadı",
+
                     AracTuru = x.Arac != null
                         ? x.Arac.AracTipiName
                         : "Araç tipi bulunamadı",
@@ -104,7 +108,6 @@ public class GelirService
                     Plaka = x.Gelir.Plaka,
                     Tutar = x.Gelir.Tutar
                 })
-
             .OrderByDescending(x => x.Tarih)
             .ToList();
     }
@@ -127,7 +130,7 @@ public class GelirService
 
     public async Task<MusteriBilgileri?> GetByMusteri(
         string musteriadi,
-        long musteriTelefon)
+        string musteriTelefon)
     {
         return await _musteriler.FirstOrDefaultAsync(m =>
             m.MusteriAdı == musteriadi ||
@@ -136,33 +139,48 @@ public class GelirService
 
     public async Task<bool> Add(GelirDto dto)
     {
-        var musteri = new MusteriBilgileri
+        try
         {
-            MusteriAdı = dto.MusteriAdı,
-            MusteriTelefon = dto.MusteriTelefon,
-            MusteriAdres = "adres"
-        };
+            var musteri = await GetByMusteri(dto.MusteriAdı, dto.MusteriTelefon);
 
-        await _musteriler.AddAsync(musteri);
+            if (musteri is null)
+            {
+                musteri = new MusteriBilgileri
+                {
+                    MusteriAdı = dto.MusteriAdı,
+                    MusteriTelefon = dto.MusteriTelefon,
+                    MusteriAdres = "adres"
+                };
 
-        await _context.SaveChangesAsync();
+                await _musteriler.AddAsync(musteri);
+                await _context.SaveChangesAsync();
+            }
 
-        var gelir = new Gelir
+            var gelir = new Gelir
+            {
+                Tutar = dto.Tutar,
+                AracTürü = dto.AracTürü,
+                MusteriId = musteri.Id,
+                OdemeYöntemi = dto.OdemeYöntemi,
+                Plaka = dto.Plaka,
+                YapılanIslem = dto.YapılanIslem,
+                Tarih = dto.OlusturmaTarihi
+            };
+
+            await _gelirler.AddAsync(gelir);
+
+            var sonuc = await _context.SaveChangesAsync();
+
+            return sonuc > 0;
+        }
+        catch (Exception ex)
         {
-            Tutar = dto.Tutar,
-            AracTürü = dto.AracTürü,
-            MusteriId = musteri.Id,
-            OdemeYöntemi = dto.OdemeYöntemi,
-            Plaka = dto.Plaka,
-            YapılanIslem = dto.YapılanIslem,
-            Tarih = dto.OlusturmaTarihi
-        };
 
-        await _gelirler.AddAsync(gelir);
+            throw;
+        }
+        
+           
 
-        var sonuc = await _context.SaveChangesAsync();
-
-        return sonuc > 0;
     }
 
     public void Update(GelirDto dto)

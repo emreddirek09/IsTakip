@@ -152,8 +152,9 @@ namespace IsTakip.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<long>("MusteriTelefon")
-                        .HasColumnType("bigint");
+                    b.Property<string>("MusteriTelefon")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 

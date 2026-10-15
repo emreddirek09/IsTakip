@@ -5,6 +5,7 @@ public class GelirListeDto
     public int Id { get; set; }
     public DateTime Tarih { get; set; }
     public string MusteriAdi { get; set; } = string.Empty;
+    public string MusteriTelefon { get; set; } = string.Empty;
     public string AracTuru { get; set; } = string.Empty;
     public string YapilanIslem { get; set; } = string.Empty;
     public string OdemeYontemi { get; set; } = string.Empty;
