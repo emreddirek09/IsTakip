@@ -13,6 +13,7 @@ namespace IsTakip
         public GelirKaydi()
         {
             InitializeComponent();
+            btnGelirKaydiUpdate.Visible = false;
         }
 
         public GelirKaydi(GelirListeDto kayit)
@@ -23,9 +24,11 @@ namespace IsTakip
         GelirService _gelir = new GelirService();
         ParametreService _parametre = new ParametreService();
 
+        MusteriBilgileri _musteriBilgileri = new MusteriBilgileri();
+
         private readonly GelirListeDto? _duzenlenecekKayit;
         private bool DuzenlemeModu => _duzenlenecekKayit != null;
-         
+
         private async void GelirKaydi_Load(object sender, EventArgs e)
         {
             comboAracTuru.DataSource = await _parametre.GetAllAracTipleri();
@@ -38,7 +41,8 @@ namespace IsTakip
 
             if (_duzenlenecekKayit == null)
                 return;
-
+            btnGelirKaydi.Visible = false;
+            btnGelirKaydiUpdate.Visible = true;
             txtMüsteriAdi.Text = _duzenlenecekKayit.MusteriAdi;
             txtYapilanIslem.Text = _duzenlenecekKayit.YapilanIslem;
             txtPlaka.Text = _duzenlenecekKayit.Plaka;
@@ -55,9 +59,36 @@ namespace IsTakip
                 comboOdemeTipi.Items.Cast<OdemeTipiDto>()
                     .ToList()
                     .FindIndex(x => x.OdemeTipiName == _duzenlenecekKayit.OdemeYontemi);
+
+
+            _musteriBilgileri = await _gelir.GetByMusteri(txtMüsteriAdi.Text.Trim(), txtMusteriTelefon.Text);
         }
         private void btnGelirKaydi_Click(object sender, EventArgs e)
         {
+
+            KayitIslemi(DuzenlemeModu);
+
+        }
+
+        private void btnGelirKaydiUpdate_Click(object sender, EventArgs e)
+        {
+            KayitIslemi(!DuzenlemeModu);
+        }
+
+        private void KayıtTemizle()
+        {
+            txtMüsteriAdi.Text = string.Empty;
+            txtMusteriTelefon.Text = string.Empty;
+            txtYapilanIslem.Text = string.Empty;
+            txtPlaka.Text = string.Empty;
+            txtTutar.Text = string.Empty;
+            comboAracTuru.SelectedIndex = -1;
+            comboOdemeTipi.SelectedIndex = -1;
+        }
+
+        private async Task KayitIslemi(bool islem)
+        {
+            bool sonuc = false;
             try
             {
                 if (comboAracTuru.SelectedItem is not AracTipiDto arac)
@@ -101,25 +132,52 @@ namespace IsTakip
                     txtMusteriTelefon.Focus();
                     return;
                 }
+                 
 
                 var dto = new GelirDto
                 {
                     AracTürü = arac.Id.ToString(),
                     OdemeYöntemi = odeme.Id.ToString(),
-
+                    Id = _duzenlenecekKayit?.Id ?? 0,
                     YapılanIslem = txtYapilanIslem.Text.Trim(),
-                    MusteriAdı = txtMüsteriAdi.Text.Trim(),
-                    MusteriTelefon = musteriTelefon.ToString(),
+                    MusteriAdı = txtMüsteriAdi.Text,
+                    MusteriTelefon = txtMusteriTelefon.Text,
                     Plaka = txtPlaka.Text.Trim(),
                     MusteriHakkinda = txtMüsteriHakkinda.Text.Trim(),
                     Tutar = tutar,
+                    MusteriId = _musteriBilgileri?.Id ?? 0,
                     OlusturmaTarihi = DateTime.Now
                 };
 
-                // Add metodun Task<bool> döndürüyorsa:
-                _gelir.Add(dto).GetAwaiter().GetResult();
 
-                MessageBox.Show("Gelir kaydı başarıyla eklendi.");
+                // Add metodun Task<bool> döndürüyorsa:
+                if (islem)
+                {
+                    sonuc= await _gelir.Add(dto);
+                }
+                else
+                {
+                    sonuc = await _gelir.Update(dto);
+                }
+
+                if (sonuc)
+                {
+                    MessageBox.Show(
+                        islem ? "Gelir kaydı başarıyla eklendi." : "Gelir kaydı başarıyla güncellendi.",
+                        "Başarılı",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+                    KayıtTemizle();
+                }
+                else
+                {
+                    MessageBox.Show(
+                        islem ? "Gelir kaydı eklenemedi." : "Gelir kaydı güncellenemedi.",
+                        "Hata",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                }
+
             }
             catch (Exception ex)
             {
@@ -130,7 +188,5 @@ namespace IsTakip
                     MessageBoxIcon.Error);
             }
         }
-
     }
-
 }

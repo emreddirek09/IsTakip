@@ -35,6 +35,8 @@
             lblYapılanIslem = new Krypton.Toolkit.KryptonLabel();
             kryptonPictureBox1 = new Krypton.Toolkit.KryptonPictureBox();
             kryptonPanel2 = new Krypton.Toolkit.KryptonPanel();
+            comboOdemeTipi = new Krypton.Toolkit.KryptonComboBox();
+            comboAracTuru = new Krypton.Toolkit.KryptonComboBox();
             lblMusteriTelefon = new Krypton.Toolkit.KryptonLabel();
             txtMusteriTelefon = new Krypton.Toolkit.KryptonTextBox();
             btnGelirKaydi = new Krypton.Toolkit.KryptonButton();
@@ -52,8 +54,7 @@
             kryptonLabel2 = new Krypton.Toolkit.KryptonLabel();
             kryptonButton1 = new Krypton.Toolkit.KryptonButton();
             kryptonLabel1 = new Krypton.Toolkit.KryptonLabel();
-            comboAracTuru = new Krypton.Toolkit.KryptonComboBox();
-            comboOdemeTipi = new Krypton.Toolkit.KryptonComboBox();
+            btnGelirKaydiUpdate = new Krypton.Toolkit.KryptonButton();
             ((System.ComponentModel.ISupportInitialize)kryptonPanel1).BeginInit();
             kryptonPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)kryptonPanel3).BeginInit();
@@ -61,8 +62,8 @@
             ((System.ComponentModel.ISupportInitialize)kryptonPictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)kryptonPanel2).BeginInit();
             kryptonPanel2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)comboAracTuru).BeginInit();
             ((System.ComponentModel.ISupportInitialize)comboOdemeTipi).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)comboAracTuru).BeginInit();
             SuspendLayout();
             // 
             // kryptonPanel1
@@ -142,6 +143,7 @@
             // 
             // kryptonPanel2
             // 
+            kryptonPanel2.Controls.Add(btnGelirKaydiUpdate);
             kryptonPanel2.Controls.Add(comboOdemeTipi);
             kryptonPanel2.Controls.Add(comboAracTuru);
             kryptonPanel2.Controls.Add(lblMusteriTelefon);
@@ -166,6 +168,23 @@
             kryptonPanel2.Size = new Size(547, 818);
             kryptonPanel2.StateCommon.Color1 = Color.FromArgb(255, 224, 192);
             kryptonPanel2.TabIndex = 2;
+            // 
+            // comboOdemeTipi
+            // 
+            comboOdemeTipi.Location = new Point(45, 295);
+            comboOdemeTipi.Name = "comboOdemeTipi";
+            comboOdemeTipi.Size = new Size(228, 26);
+            comboOdemeTipi.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
+            comboOdemeTipi.TabIndex = 23;
+            comboOdemeTipi.UseWaitCursor = true;
+            // 
+            // comboAracTuru
+            // 
+            comboAracTuru.Location = new Point(45, 100);
+            comboAracTuru.Name = "comboAracTuru";
+            comboAracTuru.Size = new Size(470, 26);
+            comboAracTuru.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
+            comboAracTuru.TabIndex = 22;
             // 
             // lblMusteriTelefon
             // 
@@ -364,22 +383,25 @@
             kryptonLabel1.Size = new Size(90, 25);
             kryptonLabel1.TabIndex = 0;
             // 
-            // comboAracTuru
+            // btnGelirKaydiUpdate
             // 
-            comboAracTuru.Location = new Point(45, 100);
-            comboAracTuru.Name = "comboAracTuru";
-            comboAracTuru.Size = new Size(470, 26);
-            comboAracTuru.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
-            comboAracTuru.TabIndex = 22;
-            // 
-            // comboOdemeTipi
-            // 
-            comboOdemeTipi.Location = new Point(45, 295);
-            comboOdemeTipi.Name = "comboOdemeTipi";
-            comboOdemeTipi.Size = new Size(228, 26);
-            comboOdemeTipi.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
-            comboOdemeTipi.TabIndex = 23;
-            comboOdemeTipi.UseWaitCursor = true;
+            btnGelirKaydiUpdate.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnGelirKaydiUpdate.AutoSize = true;
+            btnGelirKaydiUpdate.ButtonStyle = Krypton.Toolkit.ButtonStyle.Alternate;
+            btnGelirKaydiUpdate.DialogResult = DialogResult.Cancel;
+            btnGelirKaydiUpdate.IsSelectable = false;
+            btnGelirKaydiUpdate.Location = new Point(395, 755);
+            btnGelirKaydiUpdate.Margin = new Padding(4, 5, 4, 5);
+            btnGelirKaydiUpdate.Name = "btnGelirKaydiUpdate";
+            btnGelirKaydiUpdate.PaletteMode = Krypton.Toolkit.PaletteMode.Microsoft365BlueLightMode;
+            btnGelirKaydiUpdate.Size = new Size(90, 26);
+            btnGelirKaydiUpdate.StateDisabled.Border.Color1 = Color.Yellow;
+            btnGelirKaydiUpdate.StateDisabled.Border.Color2 = Color.FromArgb(255, 255, 192);
+            btnGelirKaydiUpdate.StatePressed.Border.Color1 = Color.Red;
+            btnGelirKaydiUpdate.TabIndex = 24;
+            btnGelirKaydiUpdate.Values.DropDownArrowColor = Color.Empty;
+            btnGelirKaydiUpdate.Values.Text = "Update";
+            btnGelirKaydiUpdate.Click += btnGelirKaydiUpdate_Click;
             // 
             // GelirKaydi
             // 
@@ -401,8 +423,8 @@
             ((System.ComponentModel.ISupportInitialize)kryptonPanel2).EndInit();
             kryptonPanel2.ResumeLayout(false);
             kryptonPanel2.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)comboAracTuru).EndInit();
             ((System.ComponentModel.ISupportInitialize)comboOdemeTipi).EndInit();
+            ((System.ComponentModel.ISupportInitialize)comboAracTuru).EndInit();
             ResumeLayout(false);
 
         }
@@ -434,5 +456,6 @@
         private Krypton.Toolkit.KryptonTextBox txtMusteriTelefon;
         private Krypton.Toolkit.KryptonComboBox comboOdemeTipi;
         private Krypton.Toolkit.KryptonComboBox comboAracTuru;
+        private Krypton.Toolkit.KryptonButton btnGelirKaydiUpdate;
     }
 }

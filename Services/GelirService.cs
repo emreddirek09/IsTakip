@@ -121,19 +121,11 @@ public class GelirService
 
         _gelirler.Remove(gelir);
         _context.SaveChanges();
-    }
-    public async Task<Gelir?> GetById(int id)
-    {
-        return await _gelirler
-            .FirstOrDefaultAsync(g => g.Id == id);
-    }
-
-    public async Task<MusteriBilgileri?> GetByMusteri(
-        string musteriadi,
-        string musteriTelefon)
+    } 
+    public async Task<MusteriBilgileri?> GetByMusteri(string musteriadi,string musteriTelefon)
     {
         return await _musteriler.FirstOrDefaultAsync(m =>
-            m.MusteriAdı == musteriadi ||
+            m.MusteriAdı == musteriadi &&
             m.MusteriTelefon == musteriTelefon);
     }
 
@@ -152,8 +144,7 @@ public class GelirService
                     MusteriAdres = "adres"
                 };
 
-                await _musteriler.AddAsync(musteri);
-                await _context.SaveChangesAsync();
+                await _musteriler.AddAsync(musteri); 
             }
 
             var gelir = new Gelir
@@ -177,16 +168,50 @@ public class GelirService
         {
 
             throw;
-        }
-        
+        }       
            
 
     }
 
-    public void Update(GelirDto dto)
+
+    public async Task<bool> Update(GelirDto dto)
     {
-        throw new NotImplementedException();
+        try
+        {  
+             
+            _musteriler.Update(new MusteriBilgileri
+            {
+                Id = dto.Id,
+                MusteriAdı = dto.MusteriAdı,
+                MusteriTelefon = dto.MusteriTelefon,
+                MusteriAdres = dto.MusteriAdres 
+            });
+             
+
+            _gelirler.Update(new Gelir
+            {
+                Id = dto.Id,
+                Tutar = dto.Tutar,
+                AracTürü = dto.AracTürü,
+                MusteriId = dto.MusteriId,
+                OdemeYöntemi = dto.OdemeYöntemi,
+                Plaka = dto.Plaka,
+                YapılanIslem = dto.YapılanIslem,
+                Tarih = dto.OlusturmaTarihi
+            });
+             
+            var sonuc = await _context.SaveChangesAsync();
+
+            return sonuc > 0;
+        }
+        catch (Exception ex)
+        {
+
+            throw;
+        }
+        
     }
+
 
     public void Delete(GelirDto dto)
     {
