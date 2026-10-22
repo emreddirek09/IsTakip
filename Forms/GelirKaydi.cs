@@ -53,7 +53,7 @@ namespace IsTakip
             comboAracTuru.SelectedIndex =
                 comboAracTuru.Items.Cast<AracTipiDto>()
                     .ToList()
-                    .FindIndex(x => x.AracTipiName == _duzenlenecekKayit.AracTuru );
+                    .FindIndex(x => x.AracTipiName == _duzenlenecekKayit.AracTuru);
 
             comboOdemeTipi.SelectedIndex =
                 comboOdemeTipi.Items.Cast<OdemeTipiDto>()
@@ -132,11 +132,11 @@ namespace IsTakip
                     txtMusteriTelefon.Focus();
                     return;
                 }
-                 
+
 
                 var dto = new GelirDto
                 {
-                    
+
                     AracTürüId = arac.Id,
                     OdemeYöntemiId = odeme.Id,
                     Id = _duzenlenecekKayit?.Id ?? 0,
@@ -154,7 +154,7 @@ namespace IsTakip
                 // Add metodun Task<bool> döndürüyorsa:
                 if (!islem)
                 {
-                    sonuc= await _gelir.Add(dto);
+                    sonuc = await _gelir.Add(dto);
                 }
                 else
                 {
@@ -167,7 +167,7 @@ namespace IsTakip
                         islem ? "Gelir kaydı başarıyla eklendi." : "Gelir kaydı başarıyla güncellendi.",
                         "Başarılı",
                         MessageBoxButtons.OK,
-                        MessageBoxIcon.Information);                    
+                        MessageBoxIcon.Information);
                 }
                 else
                 {
@@ -192,4 +192,5 @@ namespace IsTakip
                 KayıtTemizle();
             }
         }
+    }
 }

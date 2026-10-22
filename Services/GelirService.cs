@@ -9,6 +9,7 @@ public class GelirService
 {
     private readonly IsTakipDbContext _context;
     private readonly DbSet<MusteriBilgileri> _musteriler;
+    private readonly DbSet<MusteriHakkinda> _musteriHakkindas;
     private readonly DbSet<Gelir> _gelirler;
 
     public GelirService()
@@ -17,6 +18,7 @@ public class GelirService
 
         _musteriler = _context.MusteriBilgileri;
         _gelirler = _context.Gelirler;
+        _musteriHakkindas = _context.MusteriHakkindalar;
     }
     public List<GelirListeDto> GetAllWithDetails()
     {
@@ -115,15 +117,15 @@ public class GelirService
 
     }
 
-    public void Delete(int id)
+    public async Task Delete(int id)
     {
-        var gelir = _gelirler.FirstOrDefault(g => g.GelirId == id);
+        var gelir = _gelirler.AsNoTracking().FirstOrDefault(g => g.GelirId == id);
 
         if (gelir == null)
             return;
 
         _gelirler.Remove(gelir);
-        _context.SaveChanges();
+        await _context.SaveChangesAsync();
     }
     public async Task<MusteriBilgileri?> GetByMusteri(string musteriadi, string musteriTelefon)
     {
@@ -168,6 +170,12 @@ public class GelirService
 
             await _gelirler.AddAsync(gelir);
 
+            await _musteriHakkindas.AddAsync(new MusteriHakkinda
+            {
+                MusteriId = musteri.MusteriBilgileriId,
+                MusteriHakkindaBilgi = dto.MusteriHakkinda
+            });
+
             var sonuc = await _context.SaveChangesAsync();
 
      
@@ -188,32 +196,28 @@ public class GelirService
     {
         try
         { 
-
-            _musteriler.UpdateRange(new MusteriBilgileri
+            _musteriler.Update(new MusteriBilgileri
             {
                 MusteriBilgileriId = dto.MusteriId,
                 MusteriAdı = dto.MusteriAdı,
                 MusteriTelefon = dto.MusteriTelefon,
-                MusteriAdres = dto.MusteriAdres,
-                Gelirler = new List<Gelir>
-                {
-                    new Gelir
-                    {
-                        GelirId = dto.Id,
-                        Tutar = dto.Tutar,
-                        AracTürüId = dto.AracTürüId,
-                        OdemeYöntemiId = dto.OdemeYöntemiId,
-                        Plaka = dto.Plaka,
-                        YapılanIslem = dto.YapılanIslem,
-                        Tarih = dto.OlusturmaTarihi
-                    }
-                },
-                MusteriHakkinda = new MusteriHakkinda
-                {
-                    MusteriHakkindaId = 0,
-                    MusteriHakkindaBilgi = dto.MusteriHakkinda
-                }
+                MusteriAdres = dto.MusteriAdres
             });
+
+            _gelirler.Update(new Gelir
+            {
+                GelirId = dto.Id,
+                Tutar = dto.Tutar,
+                AracTürüId = dto.AracTürüId,
+                OdemeYöntemiId = dto.OdemeYöntemiId,
+                Plaka = dto.Plaka,
+                YapılanIslem = dto.YapılanIslem,
+                Tarih = dto.OlusturmaTarihi,
+                MusteriId = dto.MusteriId
+            });
+
+             
+            
 
              
 

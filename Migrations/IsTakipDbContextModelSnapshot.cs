@@ -176,8 +176,7 @@ namespace IsTakip.Migrations
 
                     b.HasKey("MusteriHakkindaId");
 
-                    b.HasIndex("MusteriId")
-                        .IsUnique();
+                    b.HasIndex("MusteriId");
 
                     b.ToTable("MusteriHakkindalar");
                 });
@@ -213,8 +212,8 @@ namespace IsTakip.Migrations
             modelBuilder.Entity("IsTakip.Entities.MusteriHakkinda", b =>
                 {
                     b.HasOne("IsTakip.Entities.MusteriBilgileri", "Musteri")
-                        .WithOne("MusteriHakkinda")
-                        .HasForeignKey("IsTakip.Entities.MusteriHakkinda", "MusteriId")
+                        .WithMany("MusteriHakkindalar")
+                        .HasForeignKey("MusteriId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -225,7 +224,7 @@ namespace IsTakip.Migrations
                 {
                     b.Navigation("Gelirler");
 
-                    b.Navigation("MusteriHakkinda");
+                    b.Navigation("MusteriHakkindalar");
                 });
 #pragma warning restore 612, 618
         }

@@ -60,6 +60,8 @@ namespace IsTakip
                 ConfigureRendering();
                 ConfigureTheme();
                 ConfigureMenuButtons();
+                ConfigureHamburgerButton();
+
             }
             catch (Exception ex) 
             {

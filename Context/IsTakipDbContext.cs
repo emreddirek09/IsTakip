@@ -13,8 +13,8 @@ public class IsTakipDbContext : DbContext
 
     public DbSet<MusteriBilgileri> MusteriBilgileri { get; set; }
     public DbSet<MusteriHakkinda> MusteriHakkindalar { get; set; }
-    public DbSet<AracTipi> AracTipleri  { get; set; }
-    public DbSet<OdemeTipi> OdemeTipleri  { get; set; }
+    public DbSet<AracTipi> AracTipleri { get; set; }
+    public DbSet<OdemeTipi> OdemeTipleri { get; set; }
 
 
 
@@ -48,15 +48,16 @@ public class IsTakipDbContext : DbContext
             .OnDelete(DeleteBehavior.Restrict);
 
 
-        // MüsteriBilgileri -> MusteriHakkinda
-        // 1 müşteri -> 1 hakkında bilgisi
+        // MusteriBilgileri -> MusteriHakkinda
+        // 1 müşteri -> birden fazla yorum
+
         modelBuilder.Entity<MusteriHakkinda>()
             .HasOne(mh => mh.Musteri)
-            .WithOne(m => m.MusteriHakkinda)
-            .HasForeignKey<MusteriHakkinda>(mh => mh.MusteriId)
+            .WithMany(m => m.MusteriHakkindalar)
+            .HasForeignKey(mh => mh.MusteriId)
             .OnDelete(DeleteBehavior.Cascade);
     }
+
+
+
 }
-
-
-

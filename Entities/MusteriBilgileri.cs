@@ -13,5 +13,6 @@ public class MusteriBilgileri
     public ICollection<Gelir> Gelirler { get; set; }
         = new List<Gelir>();
 
-    public MusteriHakkinda? MusteriHakkinda { get; set; }
+    public ICollection<MusteriHakkinda> MusteriHakkindalar { get; set; }
+        = new List<MusteriHakkinda>();
 }

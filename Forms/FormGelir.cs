@@ -23,7 +23,6 @@ public partial class FormGelİr : Form
 
     private void gelirKaydet_Click(object sender, EventArgs e)
     {
-
         try
         {
             using (GelirKaydi popup = new GelirKaydi())
@@ -33,19 +32,18 @@ public partial class FormGelİr : Form
                 popup.MaximizeBox = false;
                 popup.MinimizeBox = false;
                 popup.ShowDialog(this);
-
                 popup.Dispose();
-
-
-
-                MessageBox.Show("Gelir kaydı başarıyla oluşturuldu.");
-                GelirleriGetir();
+                  
             }
         }
         catch (Exception ex)
         {
             MessageBox.Show(ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
+        }
+        finally
+        {
+            GelirleriGetir();
         }
 
     }
@@ -65,13 +63,24 @@ public partial class FormGelİr : Form
         kryptonDataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
         kryptonDataGridView1.MultiSelect = false;
         kryptonDataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+        kryptonDataGridView1.ScrollBars = ScrollBars.Both;
+        kryptonDataGridView1.Dock = DockStyle.Fill;
 
+
+        kryptonDataGridView1.Columns.Add(new DataGridViewButtonColumn
+        {
+            Name = "colSil",
+            HeaderText = "Sil",
+            Text = "Sil",
+            UseColumnTextForButtonValue = true,
+            FillWeight = 20
+        });
         kryptonDataGridView1.Columns.Add(new DataGridViewTextBoxColumn
         {
             Name = "colId",
             HeaderText = "ID",
             DataPropertyName = "Id",
-            FillWeight = 40
+            Visible = false
         });
 
         kryptonDataGridView1.Columns.Add(new DataGridViewTextBoxColumn
@@ -79,8 +88,7 @@ public partial class FormGelİr : Form
             Name = "colTarih",
             HeaderText = "Tarih",
             DataPropertyName = "Tarih",
-            DefaultCellStyle = { Format = "dd.MM.yyyy HH:mm" },
-            FillWeight = 90
+            DefaultCellStyle = { Format = "dd.MM.yyyy HH:mm" }
         });
 
         kryptonDataGridView1.Columns.Add(new DataGridViewTextBoxColumn
@@ -130,7 +138,8 @@ public partial class FormGelİr : Form
             Name = "colTutar",
             HeaderText = "Tutar",
             DataPropertyName = "Tutar",
-            DefaultCellStyle = { Format = "N2" }
+            DefaultCellStyle = { Format = "N2" },
+            FillWeight = 50
         });
 
         kryptonDataGridView1.Columns.Add(new DataGridViewButtonColumn
@@ -139,17 +148,9 @@ public partial class FormGelİr : Form
             HeaderText = "İşlem",
             Text = "Düzenle",
             UseColumnTextForButtonValue = true,
-            FillWeight = 60
-        });
-
-        kryptonDataGridView1.Columns.Add(new DataGridViewButtonColumn
-        {
-            Name = "colSil",
-            HeaderText = "Sil",
-            Text = "Sil",
-            UseColumnTextForButtonValue = true,
             FillWeight = 40
         });
+
     }
      
 
@@ -182,21 +183,34 @@ public partial class FormGelİr : Form
         }
         else if (sutunAdi == "colDuzenle")
         {
-            var kayit = GelirRepository.GetAllWithDetails()
+            try
+            {
+                var kayit = GelirRepository.GetAllWithDetails()
                 .FirstOrDefault(x => x.Id == gelirId);
 
-            if (kayit == null)
-            {
-                MessageBox.Show("Kayıt bulunamadı.");
-                return;
-            }
+                if (kayit == null)
+                {
+                    MessageBox.Show("Kayıt bulunamadı.");
+                    return;
+                }
 
-            using var form = new GelirKaydi(kayit);
+                using var form = new GelirKaydi(kayit);
 
-            if (form.ShowDialog() == DialogResult.OK)
-            {
-                GelirleriGetir();
+                if (form.ShowDialog() == DialogResult.OK)
+                {
+                  
+                }
             }
+            catch (Exception ex)
+            {
+
+                throw;
+            }
+            finally
+            {
+                  GelirleriGetir();
+            }
+            
         }
     }
 }

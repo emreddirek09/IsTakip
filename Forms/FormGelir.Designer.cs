@@ -335,6 +335,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            AutoScroll = true;
             BackgroundImageLayout = ImageLayout.Center;
             ClientSize = new Size(1885, 929);
             Controls.Add(kryptonPanel1);
