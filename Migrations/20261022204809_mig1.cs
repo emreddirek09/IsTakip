@@ -12,36 +12,49 @@ namespace IsTakip.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
+                name: "AracTipleri",
+                columns: table => new
+                {
+                    AracTipiId = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    AracTipiName = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_AracTipleri", x => x.AracTipiId);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "GelirKategorileri",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
+                    GelirKategoriId = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Ad = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_GelirKategorileri", x => x.Id);
+                    table.PrimaryKey("PK_GelirKategorileri", x => x.GelirKategoriId);
                 });
 
             migrationBuilder.CreateTable(
                 name: "GiderKategorileri",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
+                    GiderKategoriId = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Ad = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_GiderKategorileri", x => x.Id);
+                    table.PrimaryKey("PK_GiderKategorileri", x => x.GiderKategoriId);
                 });
 
             migrationBuilder.CreateTable(
                 name: "Giderler",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
+                    GiderId = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Ad = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Miktar = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
@@ -49,46 +62,59 @@ namespace IsTakip.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Giderler", x => x.Id);
+                    table.PrimaryKey("PK_Giderler", x => x.GiderId);
                 });
 
             migrationBuilder.CreateTable(
                 name: "MusteriBilgileri",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
+                    MusteriBilgileriId = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     MusteriAdı = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    MusteriTelefon = table.Column<long>(type: "bigint", nullable: false),
+                    MusteriTelefon = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     MusteriAdres = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_MusteriBilgileri", x => x.Id);
+                    table.PrimaryKey("PK_MusteriBilgileri", x => x.MusteriBilgileriId);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "OdemeTipleri",
+                columns: table => new
+                {
+                    OdemeTipiId = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    OdemeTipiName = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_OdemeTipleri", x => x.OdemeTipiId);
                 });
 
             migrationBuilder.CreateTable(
                 name: "Gelirler",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
+                    GelirId = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Tutar = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
-                    AracTürü = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    AracTürüId = table.Column<int>(type: "int", nullable: false),
                     YapılanIslem = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    OdemeYöntemi = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    OdemeYöntemiId = table.Column<int>(type: "int", nullable: false),
                     Plaka = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Tarih = table.Column<DateTime>(type: "datetime2", nullable: false),
                     MusteriId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Gelirler", x => x.Id);
+                    table.PrimaryKey("PK_Gelirler", x => x.GelirId);
                     table.ForeignKey(
                         name: "FK_Gelirler_MusteriBilgileri_MusteriId",
                         column: x => x.MusteriId,
                         principalTable: "MusteriBilgileri",
-                        principalColumn: "Id",
+                        principalColumn: "MusteriBilgileriId",
                         onDelete: ReferentialAction.Restrict);
                 });
 
@@ -96,19 +122,19 @@ namespace IsTakip.Migrations
                 name: "MusteriHakkindalar",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
+                    MusteriHakkindaId = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     MusteriHakkindaBilgi = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     MusteriId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_MusteriHakkindalar", x => x.Id);
+                    table.PrimaryKey("PK_MusteriHakkindalar", x => x.MusteriHakkindaId);
                     table.ForeignKey(
                         name: "FK_MusteriHakkindalar_MusteriBilgileri_MusteriId",
                         column: x => x.MusteriId,
                         principalTable: "MusteriBilgileri",
-                        principalColumn: "Id",
+                        principalColumn: "MusteriBilgileriId",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -128,6 +154,9 @@ namespace IsTakip.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
+                name: "AracTipleri");
+
+            migrationBuilder.DropTable(
                 name: "GelirKategorileri");
 
             migrationBuilder.DropTable(
@@ -141,6 +170,9 @@ namespace IsTakip.Migrations
 
             migrationBuilder.DropTable(
                 name: "MusteriHakkindalar");
+
+            migrationBuilder.DropTable(
+                name: "OdemeTipleri");
 
             migrationBuilder.DropTable(
                 name: "MusteriBilgileri");

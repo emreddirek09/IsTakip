@@ -25,7 +25,7 @@ public class ParametreService
 
         return await _aracTipleri.Select(at => new AracTipiDto
         {
-            Id = at.Id,
+            Id = at.AracTipiId,
             AracTipiName = at.AracTipiName
         }).ToListAsync  ();
     }
@@ -34,7 +34,7 @@ public class ParametreService
     {
         return await _odemeTipleri.Select(ot => new OdemeTipiDto
         {
-            Id = ot.Id,
+            Id = ot.OdemeTipiId,
             OdemeTipiName = ot.OdemeTipiName
         }).ToListAsync();
     }

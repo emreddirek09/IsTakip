@@ -6,6 +6,6 @@ namespace IsTakip.Entities;
 
 public class AracTipi
 {
-    public int Id { get; set; }
+    public int AracTipiId { get; set; }
     public string AracTipiName { get; set; } = string.Empty;
 }

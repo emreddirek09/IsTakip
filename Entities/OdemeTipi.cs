@@ -6,6 +6,6 @@ namespace IsTakip.Entities;
 
 public class OdemeTipi
 {
-    public int Id { get; set; }
+    public int OdemeTipiId { get; set; }
     public string OdemeTipiName { get; set; } = string.Empty;
 }

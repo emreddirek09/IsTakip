@@ -30,13 +30,13 @@ public class IsTakipDbContext : DbContext
 
         // Primary Keys
         modelBuilder.Entity<Gelir>()
-            .HasKey(g => g.Id);
+            .HasKey(g => g.GelirId);
 
         modelBuilder.Entity<MusteriBilgileri>()
-            .HasKey(m => m.Id);
+            .HasKey(m => m.MusteriBilgileriId);
 
         modelBuilder.Entity<MusteriHakkinda>()
-            .HasKey(mh => mh.Id);
+            .HasKey(mh => mh.MusteriHakkindaId);
 
 
         // MüsteriBilgileri -> Gelir

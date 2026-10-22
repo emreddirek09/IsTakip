@@ -18,6 +18,7 @@ public partial class FormGelİr : Form
     {
         this.ControlBox = false;
         GelirleriGetir();
+        GridViewAyarla();
     }
 
     private void gelirKaydet_Click(object sender, EventArgs e)
@@ -51,8 +52,6 @@ public partial class FormGelİr : Form
 
     private void GelirleriGetir()
     {
-        GridViewAyarla();
-
         kryptonDataGridView1.DataSource = GelirRepository.GetAllWithDetails();
     }
     private void GridViewAyarla()

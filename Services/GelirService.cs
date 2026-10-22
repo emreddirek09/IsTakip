@@ -18,23 +18,18 @@ public class GelirService
         _musteriler = _context.MusteriBilgileri;
         _gelirler = _context.Gelirler;
     }
-
-    public List<Gelir> GetAll()
-    {
-        return _gelirler.ToList();
-    }
-
-
     public List<GelirListeDto> GetAllWithDetails()
     {
-        return _gelirler
+        try
+        {
+            return _gelirler
             .AsNoTracking()
 
-            // Müşteri: LEFT JOIN
+            // Müşteri LEFT JOIN
             .GroupJoin(
                 _musteriler.AsNoTracking(),
                 gelir => gelir.MusteriId,
-                musteri => musteri.Id,
+                musteri => musteri.MusteriBilgileriId,
                 (gelir, musteriler) => new
                 {
                     Gelir = gelir,
@@ -48,11 +43,11 @@ public class GelirService
                     Musteri = musteri
                 })
 
-            // Araç tipi: LEFT JOIN
+            // Araç tipi ID üzerinden LEFT JOIN
             .GroupJoin(
                 _context.AracTipleri.AsNoTracking(),
-                x => x.Gelir.Id,
-                arac => arac.Id,
+                x => x.Gelir.AracTürüId,
+                arac => arac.AracTipiId,
                 (x, araclar) => new
                 {
                     x.Gelir,
@@ -68,11 +63,11 @@ public class GelirService
                     Arac = arac
                 })
 
-            // Ödeme tipi: LEFT JOIN
+            // Ödeme yöntemi ID üzerinden LEFT JOIN
             .GroupJoin(
                 _context.OdemeTipleri.AsNoTracking(),
-                x => x.Gelir.Id,
-                odeme => odeme.Id,
+                x => x.Gelir.OdemeYöntemiId,
+                odeme => odeme.OdemeTipiId,
                 (x, odemeler) => new
                 {
                     x.Gelir,
@@ -84,7 +79,7 @@ public class GelirService
                 x => x.Odemeler.DefaultIfEmpty(),
                 (x, odeme) => new GelirListeDto
                 {
-                    Id = x.Gelir.Id,
+                    Id = x.Gelir.GelirId,
                     Tarih = x.Gelir.Tarih,
 
                     MusteriAdi = x.Musteri != null
@@ -92,7 +87,7 @@ public class GelirService
                         : "Müşteri bulunamadı",
 
                     MusteriTelefon = x.Musteri != null
-                        ? x.Musteri.MusteriTelefon
+                        ? x.Musteri.MusteriTelefon.ToString()
                         : "Müşteri telefonu bulunamadı",
 
                     AracTuru = x.Arac != null
@@ -110,21 +105,32 @@ public class GelirService
                 })
             .OrderByDescending(x => x.Tarih)
             .ToList();
+        }
+        catch (Exception ex)
+        {
+
+            throw;
+        }
+        
+
     }
 
     public void Delete(int id)
     {
-        var gelir = _gelirler.FirstOrDefault(g => g.Id == id);
+        var gelir = _gelirler.FirstOrDefault(g => g.GelirId == id);
 
         if (gelir == null)
             return;
 
         _gelirler.Remove(gelir);
         _context.SaveChanges();
-    } 
-    public async Task<MusteriBilgileri?> GetByMusteri(string musteriadi,string musteriTelefon)
+    }
+    public async Task<MusteriBilgileri?> GetByMusteri(string musteriadi, string musteriTelefon)
     {
-        return await _musteriler.FirstOrDefaultAsync(m =>
+        return await 
+            _musteriler
+            .AsNoTracking()
+            .FirstOrDefaultAsync(m =>
             m.MusteriAdı == musteriadi &&
             m.MusteriTelefon == musteriTelefon);
     }
@@ -133,7 +139,7 @@ public class GelirService
     {
         try
         {
-            var musteri = await GetByMusteri(dto.MusteriAdı, dto.MusteriTelefon);
+            var musteri = await GetByMusteri(dto.MusteriAdı, dto.MusteriTelefon); //burada sorgulama sırasında musteri bilgileri yoksa yeni müşteri ekleniyor. Eğer müşteri bilgileri varsa mevcut müşteri kullanılıyor. AsNoTracking yapıyoruz
 
             if (musteri is null)
             {
@@ -144,15 +150,17 @@ public class GelirService
                     MusteriAdres = "adres"
                 };
 
-                await _musteriler.AddAsync(musteri); 
+                var res = await _musteriler.AddAsync(musteri);
+
+                await _context.SaveChangesAsync(); // Müşteri Id yi almak için yapılması zorunlu
             }
 
             var gelir = new Gelir
             {
                 Tutar = dto.Tutar,
-                AracTürü = dto.AracTürü,
-                MusteriId = musteri.Id,
-                OdemeYöntemi = dto.OdemeYöntemi,
+                AracTürüId = dto.AracTürüId,
+                MusteriId = musteri.MusteriBilgileriId,
+                OdemeYöntemiId = dto.OdemeYöntemiId,
                 Plaka = dto.Plaka,
                 YapılanIslem = dto.YapılanIslem,
                 Tarih = dto.OlusturmaTarihi
@@ -162,14 +170,16 @@ public class GelirService
 
             var sonuc = await _context.SaveChangesAsync();
 
+     
+
             return sonuc > 0;
         }
         catch (Exception ex)
         {
 
             throw;
-        }       
-           
+        }
+
 
     }
 
@@ -177,29 +187,36 @@ public class GelirService
     public async Task<bool> Update(GelirDto dto)
     {
         try
-        {  
-             
-            _musteriler.Update(new MusteriBilgileri
+        { 
+
+            _musteriler.UpdateRange(new MusteriBilgileri
             {
-                Id = dto.Id,
+                MusteriBilgileriId = dto.MusteriId,
                 MusteriAdı = dto.MusteriAdı,
                 MusteriTelefon = dto.MusteriTelefon,
-                MusteriAdres = dto.MusteriAdres 
+                MusteriAdres = dto.MusteriAdres,
+                Gelirler = new List<Gelir>
+                {
+                    new Gelir
+                    {
+                        GelirId = dto.Id,
+                        Tutar = dto.Tutar,
+                        AracTürüId = dto.AracTürüId,
+                        OdemeYöntemiId = dto.OdemeYöntemiId,
+                        Plaka = dto.Plaka,
+                        YapılanIslem = dto.YapılanIslem,
+                        Tarih = dto.OlusturmaTarihi
+                    }
+                },
+                MusteriHakkinda = new MusteriHakkinda
+                {
+                    MusteriHakkindaId = 0,
+                    MusteriHakkindaBilgi = dto.MusteriHakkinda
+                }
             });
+
              
 
-            _gelirler.Update(new Gelir
-            {
-                Id = dto.Id,
-                Tutar = dto.Tutar,
-                AracTürü = dto.AracTürü,
-                MusteriId = dto.MusteriId,
-                OdemeYöntemi = dto.OdemeYöntemi,
-                Plaka = dto.Plaka,
-                YapılanIslem = dto.YapılanIslem,
-                Tarih = dto.OlusturmaTarihi
-            });
-             
             var sonuc = await _context.SaveChangesAsync();
 
             return sonuc > 0;
@@ -209,12 +226,7 @@ public class GelirService
 
             throw;
         }
-        
-    }
 
-
-    public void Delete(GelirDto dto)
-    {
-        throw new NotImplementedException();
     }
+     
 }

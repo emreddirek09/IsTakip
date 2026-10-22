@@ -53,7 +53,7 @@ namespace IsTakip
             comboAracTuru.SelectedIndex =
                 comboAracTuru.Items.Cast<AracTipiDto>()
                     .ToList()
-                    .FindIndex(x => x.AracTipiName == _duzenlenecekKayit.AracTuru);
+                    .FindIndex(x => x.AracTipiName == _duzenlenecekKayit.AracTuru );
 
             comboOdemeTipi.SelectedIndex =
                 comboOdemeTipi.Items.Cast<OdemeTipiDto>()
@@ -72,7 +72,7 @@ namespace IsTakip
 
         private void btnGelirKaydiUpdate_Click(object sender, EventArgs e)
         {
-            KayitIslemi(!DuzenlemeModu);
+            KayitIslemi(DuzenlemeModu);
         }
 
         private void KayıtTemizle()
@@ -136,8 +136,9 @@ namespace IsTakip
 
                 var dto = new GelirDto
                 {
-                    AracTürü = arac.Id.ToString(),
-                    OdemeYöntemi = odeme.Id.ToString(),
+                    
+                    AracTürüId = arac.Id,
+                    OdemeYöntemiId = odeme.Id,
                     Id = _duzenlenecekKayit?.Id ?? 0,
                     YapılanIslem = txtYapilanIslem.Text.Trim(),
                     MusteriAdı = txtMüsteriAdi.Text,
@@ -145,13 +146,13 @@ namespace IsTakip
                     Plaka = txtPlaka.Text.Trim(),
                     MusteriHakkinda = txtMüsteriHakkinda.Text.Trim(),
                     Tutar = tutar,
-                    MusteriId = _musteriBilgileri?.Id ?? 0,
+                    MusteriId = _musteriBilgileri?.MusteriBilgileriId ?? 0,
                     OlusturmaTarihi = DateTime.Now
                 };
 
 
                 // Add metodun Task<bool> döndürüyorsa:
-                if (islem)
+                if (!islem)
                 {
                     sonuc= await _gelir.Add(dto);
                 }
@@ -166,8 +167,7 @@ namespace IsTakip
                         islem ? "Gelir kaydı başarıyla eklendi." : "Gelir kaydı başarıyla güncellendi.",
                         "Başarılı",
                         MessageBoxButtons.OK,
-                        MessageBoxIcon.Information);
-                    KayıtTemizle();
+                        MessageBoxIcon.Information);                    
                 }
                 else
                 {
@@ -187,6 +187,9 @@ namespace IsTakip
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             }
+            finally
+            {
+                KayıtTemizle();
+            }
         }
-    }
 }

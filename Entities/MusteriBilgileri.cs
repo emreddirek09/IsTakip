@@ -2,7 +2,7 @@
 
 public class MusteriBilgileri
 {
-    public int Id { get; set; }
+    public int MusteriBilgileriId { get; set; }
 
     public string MusteriAdı { get; set; } = string.Empty;
 

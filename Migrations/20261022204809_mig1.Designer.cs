@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace IsTakip.Migrations
 {
     [DbContext(typeof(IsTakipDbContext))]
-    [Migration("20261013095750_mig2")]
-    partial class mig2
+    [Migration("20261022204809_mig1")]
+    partial class mig1
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -27,39 +27,37 @@ namespace IsTakip.Migrations
 
             modelBuilder.Entity("IsTakip.Entities.AracTipi", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<int>("AracTipiId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("AracTipiId"));
 
                     b.Property<string>("AracTipiName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("Id");
+                    b.HasKey("AracTipiId");
 
                     b.ToTable("AracTipleri");
                 });
 
             modelBuilder.Entity("IsTakip.Entities.Gelir", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<int>("GelirId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("GelirId"));
 
-                    b.Property<string>("AracTürü")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("AracTürüId")
+                        .HasColumnType("int");
 
                     b.Property<int>("MusteriId")
                         .HasColumnType("int");
 
-                    b.Property<string>("OdemeYöntemi")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("OdemeYöntemiId")
+                        .HasColumnType("int");
 
                     b.Property<string>("Plaka")
                         .IsRequired()
@@ -75,7 +73,7 @@ namespace IsTakip.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("Id");
+                    b.HasKey("GelirId");
 
                     b.HasIndex("MusteriId");
 
@@ -84,28 +82,28 @@ namespace IsTakip.Migrations
 
             modelBuilder.Entity("IsTakip.Entities.GelirKategori", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<int>("GelirKategoriId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("GelirKategoriId"));
 
                     b.Property<string>("Ad")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("Id");
+                    b.HasKey("GelirKategoriId");
 
                     b.ToTable("GelirKategorileri");
                 });
 
             modelBuilder.Entity("IsTakip.Entities.Gider", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<int>("GiderId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("GiderId"));
 
                     b.Property<string>("Ad")
                         .IsRequired()
@@ -117,35 +115,35 @@ namespace IsTakip.Migrations
                     b.Property<DateTime>("Tarih")
                         .HasColumnType("datetime2");
 
-                    b.HasKey("Id");
+                    b.HasKey("GiderId");
 
                     b.ToTable("Giderler");
                 });
 
             modelBuilder.Entity("IsTakip.Entities.GiderKategori", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<int>("GiderKategoriId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("GiderKategoriId"));
 
                     b.Property<string>("Ad")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("Id");
+                    b.HasKey("GiderKategoriId");
 
                     b.ToTable("GiderKategorileri");
                 });
 
             modelBuilder.Entity("IsTakip.Entities.MusteriBilgileri", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<int>("MusteriBilgileriId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MusteriBilgileriId"));
 
                     b.Property<string>("MusteriAdres")
                         .IsRequired()
@@ -155,21 +153,22 @@ namespace IsTakip.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<long>("MusteriTelefon")
-                        .HasColumnType("bigint");
+                    b.Property<string>("MusteriTelefon")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("Id");
+                    b.HasKey("MusteriBilgileriId");
 
                     b.ToTable("MusteriBilgileri");
                 });
 
             modelBuilder.Entity("IsTakip.Entities.MusteriHakkinda", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<int>("MusteriHakkindaId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MusteriHakkindaId"));
 
                     b.Property<string>("MusteriHakkindaBilgi")
                         .IsRequired()
@@ -178,7 +177,7 @@ namespace IsTakip.Migrations
                     b.Property<int>("MusteriId")
                         .HasColumnType("int");
 
-                    b.HasKey("Id");
+                    b.HasKey("MusteriHakkindaId");
 
                     b.HasIndex("MusteriId")
                         .IsUnique();
@@ -188,17 +187,17 @@ namespace IsTakip.Migrations
 
             modelBuilder.Entity("IsTakip.Entities.OdemeTipi", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<int>("OdemeTipiId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("OdemeTipiId"));
 
                     b.Property<string>("OdemeTipiName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("Id");
+                    b.HasKey("OdemeTipiId");
 
                     b.ToTable("OdemeTipleri");
                 });

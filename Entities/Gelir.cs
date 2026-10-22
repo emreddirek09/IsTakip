@@ -2,15 +2,15 @@
 
 public class Gelir
 {
-    public int Id { get; set; }
+    public int GelirId { get; set; }
 
     public decimal Tutar { get; set; }
 
-    public string AracTürü { get; set; } = string.Empty;
+    public int AracTürüId { get; set; } = 0;
 
     public string YapılanIslem { get; set; } = string.Empty;
 
-    public string OdemeYöntemi { get; set; } = string.Empty;
+    public int OdemeYöntemiId { get; set; } = 0;
 
     public string Plaka { get; set; } = string.Empty;
 
