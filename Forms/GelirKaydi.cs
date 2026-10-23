@@ -190,6 +190,7 @@ namespace IsTakip
             finally
             {
                 KayıtTemizle();
+                
             }
         }
     }

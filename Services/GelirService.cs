@@ -113,7 +113,7 @@ public class GelirService
 
             throw;
         }
-        
+
 
     }
 
@@ -129,7 +129,7 @@ public class GelirService
     }
     public async Task<MusteriBilgileri?> GetByMusteri(string musteriadi, string musteriTelefon)
     {
-        return await 
+        return await
             _musteriler
             .AsNoTracking()
             .FirstOrDefaultAsync(m =>
@@ -178,7 +178,7 @@ public class GelirService
 
             var sonuc = await _context.SaveChangesAsync();
 
-     
+
 
             return sonuc > 0;
         }
@@ -195,7 +195,7 @@ public class GelirService
     public async Task<bool> Update(GelirDto dto)
     {
         try
-        { 
+        {
             _musteriler.Update(new MusteriBilgileri
             {
                 MusteriBilgileriId = dto.MusteriId,
@@ -216,10 +216,10 @@ public class GelirService
                 MusteriId = dto.MusteriId
             });
 
-             
-            
 
-             
+
+
+
 
             var sonuc = await _context.SaveChangesAsync();
 
@@ -232,5 +232,24 @@ public class GelirService
         }
 
     }
-     
+
+
+    public async Task<decimal> TumGelir()
+    {
+        decimal toplamTutar = await _context.Gelirler
+         .SumAsync(g => (decimal?)g.Tutar) ?? 0m;
+        return toplamTutar;
+    }
+    public async Task<decimal> NakitGelir()
+    {
+        decimal NakitTutar = await _context.Gelirler.Where(g => g.OdemeYöntemiId == 2) // Assuming 2 is the ID for cash payments
+            .SumAsync(g => (decimal?)g.Tutar) ?? 0m;
+        return NakitTutar;
+    }
+    public async Task<decimal> KartGelir()
+    {
+        decimal KartTutar = await _context.Gelirler.Where(g => g.OdemeYöntemiId == 3) // Assuming 3 is the ID for card payments
+            .SumAsync(g => (decimal?)g.Tutar) ?? 0m;
+        return KartTutar;
+    }
 }

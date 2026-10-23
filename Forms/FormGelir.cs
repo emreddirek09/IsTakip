@@ -1,7 +1,7 @@
 ﻿using IsTakip.Entities;
 using IsTakip.Repositories;
 using Microsoft.EntityFrameworkCore;
-using System; 
+using System;
 
 namespace IsTakip;
 
@@ -11,14 +11,42 @@ public partial class FormGelİr : Form
     {
         InitializeComponent();
     }
-    GelirService GelirRepository = new GelirService();
+    private GelirService GelirRepository = new GelirService();
+    private readonly GelirService _gelirService = new GelirService();
     private readonly DbSet<Gelir> _gelirler;
-    private int? _duzenlenenGelirId = null; 
+    private int? _duzenlenenGelirId = null;
     private void FormGelir_Load(object sender, EventArgs e)
     {
-        this.ControlBox = false;
-        GelirleriGetir();
+        this.ControlBox = false; 
         GridViewAyarla();
+        GetGelirOzetleri();
+    }
+    private async Task GetGelirOzetleri()
+    {
+        try
+        {
+            // Gelir listesini yenile
+            kryptonDataGridView1.DataSource = 
+                _gelirService.GetAllWithDetails();
+
+            // Toplam gelir
+            lblTumGelir.Text =
+                $"{await _gelirService.TumGelir():N2} ₺";
+
+            // Nakit gelir
+            lblNakitGelir.Text =
+                $"{await _gelirService.NakitGelir():N2} ₺";
+
+            // Kart gelir
+            lblKartGelir.Text =
+                $"{await _gelirService.KartGelir():N2} ₺";
+        }
+        catch (Exception ex)
+        {
+
+            throw;
+        }
+
     }
 
     private void gelirKaydet_Click(object sender, EventArgs e)
@@ -33,7 +61,7 @@ public partial class FormGelİr : Form
                 popup.MinimizeBox = false;
                 popup.ShowDialog(this);
                 popup.Dispose();
-                  
+
             }
         }
         catch (Exception ex)
@@ -48,7 +76,7 @@ public partial class FormGelİr : Form
 
     }
 
-    private void GelirleriGetir()
+    private void  GelirleriGetir()
     {
         kryptonDataGridView1.DataSource = GelirRepository.GetAllWithDetails();
     }
@@ -152,7 +180,7 @@ public partial class FormGelİr : Form
         });
 
     }
-     
+
 
     private void kryptonDataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
     {
@@ -185,8 +213,9 @@ public partial class FormGelİr : Form
         {
             try
             {
-                var kayit = GelirRepository.GetAllWithDetails()
-                .FirstOrDefault(x => x.Id == gelirId);
+                var kayitlar = GelirRepository.GetAllWithDetails();
+
+                var kayit = kayitlar.FirstOrDefault(x => x.Id == gelirId);
 
                 if (kayit == null)
                 {
@@ -198,8 +227,8 @@ public partial class FormGelİr : Form
 
                 if (form.ShowDialog() == DialogResult.OK)
                 {
-                  
-                }
+                   GelirleriGetir();
+                } 
             }
             catch (Exception ex)
             {
@@ -208,9 +237,9 @@ public partial class FormGelİr : Form
             }
             finally
             {
-                  GelirleriGetir();
+                GelirleriGetir();
             }
-            
+
         }
     }
 }
