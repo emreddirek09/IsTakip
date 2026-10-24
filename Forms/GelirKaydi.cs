@@ -63,16 +63,16 @@ namespace IsTakip
 
             _musteriBilgileri = await _gelir.GetByMusteri(txtMüsteriAdi.Text.Trim(), txtMusteriTelefon.Text);
         }
-        private void btnGelirKaydi_Click(object sender, EventArgs e)
+        private async void btnGelirKaydi_Click(object sender, EventArgs e)
         {
 
-            KayitIslemi(DuzenlemeModu);
+            await KayitIslemi(DuzenlemeModu);
 
-        }
+        } 
 
-        private void btnGelirKaydiUpdate_Click(object sender, EventArgs e)
+        private async void btnGelirKaydiUpdate_Click(object sender, EventArgs e)
         {
-            KayitIslemi(DuzenlemeModu);
+            await KayitIslemi(DuzenlemeModu);
         }
 
         private void KayıtTemizle()
@@ -151,7 +151,6 @@ namespace IsTakip
                 };
 
 
-                // Add metodun Task<bool> döndürüyorsa:
                 if (!islem)
                 {
                     sonuc = await _gelir.Add(dto);
@@ -164,20 +163,20 @@ namespace IsTakip
                 if (sonuc)
                 {
                     MessageBox.Show(
-                        islem ? "Gelir kaydı başarıyla eklendi." : "Gelir kaydı başarıyla güncellendi.",
+                        islem ? "Gelir kaydı başarıyla güncellendi." : "Gelir kaydı başarıyla eklendi.",
                         "Başarılı",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Information);
+                     
                 }
                 else
                 {
                     MessageBox.Show(
-                        islem ? "Gelir kaydı eklenemedi." : "Gelir kaydı güncellenemedi.",
+                        islem ? "Gelir kaydı güncellenemedi." : "Gelir kaydı eklenemedi.",
                         "Hata",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Error);
                 }
-
             }
             catch (Exception ex)
             {
@@ -190,8 +189,13 @@ namespace IsTakip
             finally
             {
                 KayıtTemizle();
-                
             }
+        }
+
+        private void kryptonButton1_Click(object sender, EventArgs e)
+        {
+            KayıtTemizle();
+            this.Close();
         }
     }
 }

@@ -20,11 +20,9 @@ public class GelirService
         _gelirler = _context.Gelirler;
         _musteriHakkindas = _context.MusteriHakkindalar;
     }
-    public List<GelirListeDto> GetAllWithDetails()
+    public async Task<List<GelirListeDto>> GetAllWithDetails()
     {
-        try
-        {
-            return _gelirler
+        return await _gelirler
             .AsNoTracking()
 
             // Müşteri LEFT JOIN
@@ -106,15 +104,7 @@ public class GelirService
                     Tutar = x.Gelir.Tutar
                 })
             .OrderByDescending(x => x.Tarih)
-            .ToList();
-        }
-        catch (Exception ex)
-        {
-
-            throw;
-        }
-
-
+            .ToListAsync();
     }
 
     public async Task Delete(int id)
@@ -139,97 +129,71 @@ public class GelirService
 
     public async Task<bool> Add(GelirDto dto)
     {
-        try
+        var musteri = await GetByMusteri(dto.MusteriAdı, dto.MusteriTelefon); //burada sorgulama sırasında musteri bilgileri yoksa yeni müşteri ekleniyor. Eğer müşteri bilgileri varsa mevcut müşteri kullanılıyor. AsNoTracking yapıyoruz
+
+        if (musteri is null)
         {
-            var musteri = await GetByMusteri(dto.MusteriAdı, dto.MusteriTelefon); //burada sorgulama sırasında musteri bilgileri yoksa yeni müşteri ekleniyor. Eğer müşteri bilgileri varsa mevcut müşteri kullanılıyor. AsNoTracking yapıyoruz
-
-            if (musteri is null)
+            musteri = new MusteriBilgileri
             {
-                musteri = new MusteriBilgileri
-                {
-                    MusteriAdı = dto.MusteriAdı,
-                    MusteriTelefon = dto.MusteriTelefon,
-                    MusteriAdres = "adres"
-                };
-
-                var res = await _musteriler.AddAsync(musteri);
-
-                await _context.SaveChangesAsync(); // Müşteri Id yi almak için yapılması zorunlu
-            }
-
-            var gelir = new Gelir
-            {
-                Tutar = dto.Tutar,
-                AracTürüId = dto.AracTürüId,
-                MusteriId = musteri.MusteriBilgileriId,
-                OdemeYöntemiId = dto.OdemeYöntemiId,
-                Plaka = dto.Plaka,
-                YapılanIslem = dto.YapılanIslem,
-                Tarih = dto.OlusturmaTarihi
+                MusteriAdı = dto.MusteriAdı,
+                MusteriTelefon = dto.MusteriTelefon,
+                MusteriAdres = "adres"
             };
 
-            await _gelirler.AddAsync(gelir);
+            var res = await _musteriler.AddAsync(musteri);
 
-            await _musteriHakkindas.AddAsync(new MusteriHakkinda
-            {
-                MusteriId = musteri.MusteriBilgileriId,
-                MusteriHakkindaBilgi = dto.MusteriHakkinda
-            });
-
-            var sonuc = await _context.SaveChangesAsync();
-
-
-
-            return sonuc > 0;
+            await _context.SaveChangesAsync(); // Müşteri Id yi almak için yapılması zorunlu
         }
-        catch (Exception ex)
+
+        var gelir = new Gelir
         {
+            Tutar = dto.Tutar,
+            AracTürüId = dto.AracTürüId,
+            MusteriId = musteri.MusteriBilgileriId,
+            OdemeYöntemiId = dto.OdemeYöntemiId,
+            Plaka = dto.Plaka,
+            YapılanIslem = dto.YapılanIslem,
+            Tarih = dto.OlusturmaTarihi
+        };
 
-            throw;
-        }
+        await _gelirler.AddAsync(gelir);
 
+        await _musteriHakkindas.AddAsync(new MusteriHakkinda
+        {
+            MusteriId = musteri.MusteriBilgileriId,
+            MusteriHakkindaBilgi = dto.MusteriHakkinda
+        });
 
+        var sonuc = await _context.SaveChangesAsync();
+        return sonuc > 0;
     }
 
 
     public async Task<bool> Update(GelirDto dto)
     {
-        try
+        _musteriler.Update(new MusteriBilgileri
         {
-            _musteriler.Update(new MusteriBilgileri
-            {
-                MusteriBilgileriId = dto.MusteriId,
-                MusteriAdı = dto.MusteriAdı,
-                MusteriTelefon = dto.MusteriTelefon,
-                MusteriAdres = dto.MusteriAdres
-            });
+            MusteriBilgileriId = dto.MusteriId,
+            MusteriAdı = dto.MusteriAdı,
+            MusteriTelefon = dto.MusteriTelefon,
+            MusteriAdres = dto.MusteriAdres
+        });
 
-            _gelirler.Update(new Gelir
-            {
-                GelirId = dto.Id,
-                Tutar = dto.Tutar,
-                AracTürüId = dto.AracTürüId,
-                OdemeYöntemiId = dto.OdemeYöntemiId,
-                Plaka = dto.Plaka,
-                YapılanIslem = dto.YapılanIslem,
-                Tarih = dto.OlusturmaTarihi,
-                MusteriId = dto.MusteriId
-            });
-
-
-
-
-
-
-            var sonuc = await _context.SaveChangesAsync();
-
-            return sonuc > 0;
-        }
-        catch (Exception ex)
+        _gelirler.Update(new Gelir
         {
+            GelirId = dto.Id,
+            Tutar = dto.Tutar,
+            AracTürüId = dto.AracTürüId,
+            OdemeYöntemiId = dto.OdemeYöntemiId,
+            Plaka = dto.Plaka,
+            YapılanIslem = dto.YapılanIslem,
+            Tarih = dto.OlusturmaTarihi,
+            MusteriId = dto.MusteriId
+        });
 
-            throw;
-        }
+        var sonuc = await _context.SaveChangesAsync();
+
+        return sonuc > 0;
 
     }
 
@@ -242,13 +206,13 @@ public class GelirService
     }
     public async Task<decimal> NakitGelir()
     {
-        decimal NakitTutar = await _context.Gelirler.Where(g => g.OdemeYöntemiId == 2) // Assuming 2 is the ID for cash payments
+        decimal NakitTutar = await _context.Gelirler.Where(g => g.OdemeYöntemiId == 2) 
             .SumAsync(g => (decimal?)g.Tutar) ?? 0m;
         return NakitTutar;
     }
     public async Task<decimal> KartGelir()
     {
-        decimal KartTutar = await _context.Gelirler.Where(g => g.OdemeYöntemiId == 3) // Assuming 3 is the ID for card payments
+        decimal KartTutar = await _context.Gelirler.Where(g => g.OdemeYöntemiId == 3)  
             .SumAsync(g => (decimal?)g.Tutar) ?? 0m;
         return KartTutar;
     }

@@ -35,6 +35,7 @@
             lblYapılanIslem = new Krypton.Toolkit.KryptonLabel();
             kryptonPictureBox1 = new Krypton.Toolkit.KryptonPictureBox();
             kryptonPanel2 = new Krypton.Toolkit.KryptonPanel();
+            btnGelirKaydiUpdate = new Krypton.Toolkit.KryptonButton();
             comboOdemeTipi = new Krypton.Toolkit.KryptonComboBox();
             comboAracTuru = new Krypton.Toolkit.KryptonComboBox();
             lblMusteriTelefon = new Krypton.Toolkit.KryptonLabel();
@@ -54,7 +55,6 @@
             kryptonLabel2 = new Krypton.Toolkit.KryptonLabel();
             kryptonButton1 = new Krypton.Toolkit.KryptonButton();
             kryptonLabel1 = new Krypton.Toolkit.KryptonLabel();
-            btnGelirKaydiUpdate = new Krypton.Toolkit.KryptonButton();
             ((System.ComponentModel.ISupportInitialize)kryptonPanel1).BeginInit();
             kryptonPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)kryptonPanel3).BeginInit();
@@ -168,6 +168,26 @@
             kryptonPanel2.Size = new Size(547, 818);
             kryptonPanel2.StateCommon.Color1 = Color.FromArgb(255, 224, 192);
             kryptonPanel2.TabIndex = 2;
+            // 
+            // btnGelirKaydiUpdate
+            // 
+            btnGelirKaydiUpdate.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnGelirKaydiUpdate.AutoSize = true;
+            btnGelirKaydiUpdate.ButtonStyle = Krypton.Toolkit.ButtonStyle.Alternate;
+            btnGelirKaydiUpdate.DialogResult = DialogResult.Cancel;
+            btnGelirKaydiUpdate.IsSelectable = false;
+            btnGelirKaydiUpdate.Location = new Point(395, 755);
+            btnGelirKaydiUpdate.Margin = new Padding(4, 5, 4, 5);
+            btnGelirKaydiUpdate.Name = "btnGelirKaydiUpdate";
+            btnGelirKaydiUpdate.PaletteMode = Krypton.Toolkit.PaletteMode.Microsoft365BlueLightMode;
+            btnGelirKaydiUpdate.Size = new Size(90, 26);
+            btnGelirKaydiUpdate.StateDisabled.Border.Color1 = Color.Yellow;
+            btnGelirKaydiUpdate.StateDisabled.Border.Color2 = Color.FromArgb(255, 255, 192);
+            btnGelirKaydiUpdate.StatePressed.Border.Color1 = Color.Red;
+            btnGelirKaydiUpdate.TabIndex = 24;
+            btnGelirKaydiUpdate.Values.DropDownArrowColor = Color.Empty;
+            btnGelirKaydiUpdate.Values.Text = "Güncelle";
+            btnGelirKaydiUpdate.Click += btnGelirKaydiUpdate_Click;
             // 
             // comboOdemeTipi
             // 
@@ -375,6 +395,7 @@
             kryptonButton1.TabIndex = 2;
             kryptonButton1.Values.DropDownArrowColor = Color.Empty;
             kryptonButton1.Values.Text = "İptal";
+            kryptonButton1.Click += kryptonButton1_Click;
             // 
             // kryptonLabel1
             // 
@@ -382,26 +403,6 @@
             kryptonLabel1.Name = "kryptonLabel1";
             kryptonLabel1.Size = new Size(90, 25);
             kryptonLabel1.TabIndex = 0;
-            // 
-            // btnGelirKaydiUpdate
-            // 
-            btnGelirKaydiUpdate.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            btnGelirKaydiUpdate.AutoSize = true;
-            btnGelirKaydiUpdate.ButtonStyle = Krypton.Toolkit.ButtonStyle.Alternate;
-            btnGelirKaydiUpdate.DialogResult = DialogResult.Cancel;
-            btnGelirKaydiUpdate.IsSelectable = false;
-            btnGelirKaydiUpdate.Location = new Point(395, 755);
-            btnGelirKaydiUpdate.Margin = new Padding(4, 5, 4, 5);
-            btnGelirKaydiUpdate.Name = "btnGelirKaydiUpdate";
-            btnGelirKaydiUpdate.PaletteMode = Krypton.Toolkit.PaletteMode.Microsoft365BlueLightMode;
-            btnGelirKaydiUpdate.Size = new Size(90, 26);
-            btnGelirKaydiUpdate.StateDisabled.Border.Color1 = Color.Yellow;
-            btnGelirKaydiUpdate.StateDisabled.Border.Color2 = Color.FromArgb(255, 255, 192);
-            btnGelirKaydiUpdate.StatePressed.Border.Color1 = Color.Red;
-            btnGelirKaydiUpdate.TabIndex = 24;
-            btnGelirKaydiUpdate.Values.DropDownArrowColor = Color.Empty;
-            btnGelirKaydiUpdate.Values.Text = "Update";
-            btnGelirKaydiUpdate.Click += btnGelirKaydiUpdate_Click;
             // 
             // GelirKaydi
             // 

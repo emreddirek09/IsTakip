@@ -4,5 +4,5 @@ namespace IsTakip.Entities;
 public class GiderKategori
 {
     public int GiderKategoriId { get; set; }
-    public string Ad { get; set; } = string.Empty;
+    public string GiderTuru { get; set; } = string.Empty;
 }

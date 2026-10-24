@@ -4,8 +4,7 @@ using Microsoft.EntityFrameworkCore;
 namespace IsTakip.Context;
 
 public class IsTakipDbContext : DbContext
-{
-    public DbSet<GelirKategori> GelirKategorileri { get; set; }
+{ 
     public DbSet<Gelir> Gelirler { get; set; }
 
     public DbSet<GiderKategori> GiderKategorileri { get; set; }

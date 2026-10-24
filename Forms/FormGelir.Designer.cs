@@ -98,7 +98,7 @@
             kryptonPanel1.Location = new Point(1, 5);
             kryptonPanel1.Margin = new Padding(4, 5, 4, 5);
             kryptonPanel1.Name = "kryptonPanel1";
-            kryptonPanel1.Size = new Size(1731, 888);
+            kryptonPanel1.Size = new Size(1645, 888);
             kryptonPanel1.TabIndex = 0;
             // 
             // kryptonPanel6
@@ -107,7 +107,7 @@
             kryptonPanel6.Location = new Point(24, 357);
             kryptonPanel6.Margin = new Padding(4, 5, 4, 5);
             kryptonPanel6.Name = "kryptonPanel6";
-            kryptonPanel6.Size = new Size(1699, 472);
+            kryptonPanel6.Size = new Size(1570, 472);
             kryptonPanel6.StateNormal.Color1 = Color.MintCream;
             kryptonPanel6.TabIndex = 3;
             // 
@@ -119,7 +119,7 @@
             kryptonDataGridView1.Margin = new Padding(4, 5, 4, 5);
             kryptonDataGridView1.Name = "kryptonDataGridView1";
             kryptonDataGridView1.RowHeadersWidth = 51;
-            kryptonDataGridView1.Size = new Size(1691, 463);
+            kryptonDataGridView1.Size = new Size(1562, 463);
             kryptonDataGridView1.TabIndex = 0;
             kryptonDataGridView1.CellContentClick += kryptonDataGridView1_CellContentClick;
             // 
@@ -142,7 +142,7 @@
             dashPanelHeader.Dock = DockStyle.Top;
             dashPanelHeader.Location = new Point(0, 0);
             dashPanelHeader.Name = "dashPanelHeader";
-            dashPanelHeader.Size = new Size(1731, 171);
+            dashPanelHeader.Size = new Size(1645, 171);
             dashPanelHeader.StateCommon.Color1 = Color.FromArgb(224, 224, 224);
             dashPanelHeader.StateNormal.Color1 = SystemColors.ButtonFace;
             dashPanelHeader.TabIndex = 1;
@@ -152,10 +152,10 @@
             kryptonPanel4.Controls.Add(lblKartGelir);
             kryptonPanel4.Controls.Add(kryptonLabel6);
             kryptonPanel4.Controls.Add(kryptonPictureBox3);
-            kryptonPanel4.Location = new Point(1177, 17);
+            kryptonPanel4.Location = new Point(1105, 17);
             kryptonPanel4.Name = "kryptonPanel4";
             kryptonPanel4.PanelBackStyle = Krypton.Toolkit.PaletteBackStyle.GridHeaderColumnCustom1;
-            kryptonPanel4.Size = new Size(554, 137);
+            kryptonPanel4.Size = new Size(461, 137);
             kryptonPanel4.StateCommon.Color1 = Color.FromArgb(237, 229, 217);
             kryptonPanel4.TabIndex = 2;
             // 
@@ -195,10 +195,10 @@
             kryptonPanel2.Controls.Add(lblNakitGelir);
             kryptonPanel2.Controls.Add(kryptonLabel4);
             kryptonPanel2.Controls.Add(kryptonPictureBox2);
-            kryptonPanel2.Location = new Point(599, 17);
+            kryptonPanel2.Location = new Point(572, 17);
             kryptonPanel2.Name = "kryptonPanel2";
             kryptonPanel2.PanelBackStyle = Krypton.Toolkit.PaletteBackStyle.FormCustom3;
-            kryptonPanel2.Size = new Size(558, 137);
+            kryptonPanel2.Size = new Size(465, 137);
             kryptonPanel2.StateCommon.Color1 = Color.FromArgb(217, 227, 243);
             kryptonPanel2.TabIndex = 1;
             // 
@@ -238,10 +238,10 @@
             kryptonPanel5.Controls.Add(lblTumGelir);
             kryptonPanel5.Controls.Add(kryptonLabel1);
             kryptonPanel5.Controls.Add(kryptonPictureBox1);
-            kryptonPanel5.Location = new Point(24, 17);
+            kryptonPanel5.Location = new Point(46, 14);
             kryptonPanel5.Name = "kryptonPanel5";
             kryptonPanel5.PanelBackStyle = Krypton.Toolkit.PaletteBackStyle.GridHeaderRowCustom3;
-            kryptonPanel5.Size = new Size(558, 137);
+            kryptonPanel5.Size = new Size(465, 137);
             kryptonPanel5.StateCommon.Color1 = Color.FromArgb(209, 226, 215);
             kryptonPanel5.StateCommon.Color2 = Color.FromArgb(255, 224, 192);
             kryptonPanel5.StateCommon.ColorAlign = Krypton.Toolkit.PaletteRectangleAlign.Control;
@@ -286,7 +286,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             AutoScroll = true;
             BackgroundImageLayout = ImageLayout.Center;
-            ClientSize = new Size(1885, 929);
+            ClientSize = new Size(1653, 929);
             Controls.Add(kryptonPanel1);
             Name = "FormGelİr";
             Text = "FormGelir";

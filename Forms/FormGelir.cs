@@ -15,53 +15,36 @@ public partial class FormGelİr : Form
     private readonly GelirService _gelirService = new GelirService();
     private readonly DbSet<Gelir> _gelirler;
     private int? _duzenlenenGelirId = null;
-    private void FormGelir_Load(object sender, EventArgs e)
+    private async void FormGelir_Load(object sender, EventArgs e)
     {
-        this.ControlBox = false; 
+        this.ControlBox = false;
         GridViewAyarla();
-        GetGelirOzetleri();
+        await GetGelirOzetleri();
     }
     private async Task GetGelirOzetleri()
     {
-        try
-        {
-            // Gelir listesini yenile
-            kryptonDataGridView1.DataSource = 
-                _gelirService.GetAllWithDetails();
+        kryptonDataGridView1.DataSource =
+           await _gelirService.GetAllWithDetails();
 
-            // Toplam gelir
-            lblTumGelir.Text =
-                $"{await _gelirService.TumGelir():N2} ₺";
+        lblTumGelir.Text =
+            $"{await _gelirService.TumGelir():0} ₺";
 
-            // Nakit gelir
-            lblNakitGelir.Text =
-                $"{await _gelirService.NakitGelir():N2} ₺";
+        lblNakitGelir.Text =
+            $"{await _gelirService.NakitGelir():0} ₺";
 
-            // Kart gelir
-            lblKartGelir.Text =
-                $"{await _gelirService.KartGelir():N2} ₺";
-        }
-        catch (Exception ex)
-        {
-
-            throw;
-        }
+        lblKartGelir.Text =
+            $"{await _gelirService.KartGelir():0} ₺";
 
     }
 
-    private void gelirKaydet_Click(object sender, EventArgs e)
+    private async void gelirKaydet_Click(object sender, EventArgs e)
     {
         try
         {
-            using (GelirKaydi popup = new GelirKaydi())
-
+            using var popup = new GelirKaydi(); 
+            if (popup.ShowDialog() == DialogResult.OK)
             {
-                popup.StartPosition = FormStartPosition.CenterParent;
-                popup.MaximizeBox = false;
-                popup.MinimizeBox = false;
-                popup.ShowDialog(this);
-                popup.Dispose();
-
+                await GetGelirOzetleri();
             }
         }
         catch (Exception ex)
@@ -69,37 +52,26 @@ public partial class FormGelİr : Form
             MessageBox.Show(ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
         }
-        finally
-        {
-            GelirleriGetir();
-        }
 
     }
 
-    private void  GelirleriGetir()
-    {
-        kryptonDataGridView1.DataSource = GelirRepository.GetAllWithDetails();
-    }
     private void GridViewAyarla()
     {
         kryptonDataGridView1.AutoGenerateColumns = false;
         kryptonDataGridView1.Columns.Clear();
-
         kryptonDataGridView1.AllowUserToAddRows = false;
         kryptonDataGridView1.AllowUserToDeleteRows = false;
         kryptonDataGridView1.ReadOnly = true;
         kryptonDataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
         kryptonDataGridView1.MultiSelect = false;
         kryptonDataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-        kryptonDataGridView1.ScrollBars = ScrollBars.Both;
-        kryptonDataGridView1.Dock = DockStyle.Fill;
 
 
         kryptonDataGridView1.Columns.Add(new DataGridViewButtonColumn
         {
             Name = "colSil",
             HeaderText = "Sil",
-            Text = "Sil",
+            Text = "Sil",            
             UseColumnTextForButtonValue = true,
             FillWeight = 20
         });
@@ -182,7 +154,7 @@ public partial class FormGelİr : Form
     }
 
 
-    private void kryptonDataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
+    private async void kryptonDataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
     {
         if (e.RowIndex < 0)
             return;
@@ -203,43 +175,32 @@ public partial class FormGelİr : Form
             if (cevap != DialogResult.Yes)
                 return;
 
-            GelirRepository.Delete(gelirId);
+            await GelirRepository.Delete(gelirId);
 
-            GelirleriGetir();
+            await GetGelirOzetleri();
 
             MessageBox.Show("Kayıt silindi.");
         }
         else if (sutunAdi == "colDuzenle")
         {
-            try
+
+            var kayitlar = await GelirRepository.GetAllWithDetails();
+
+            var kayit = kayitlar.FirstOrDefault(x => x.Id == gelirId);
+
+            if (kayit == null)
             {
-                var kayitlar = GelirRepository.GetAllWithDetails();
-
-                var kayit = kayitlar.FirstOrDefault(x => x.Id == gelirId);
-
-                if (kayit == null)
-                {
-                    MessageBox.Show("Kayıt bulunamadı.");
-                    return;
-                }
-
-                using var form = new GelirKaydi(kayit);
-
-                if (form.ShowDialog() == DialogResult.OK)
-                {
-                   GelirleriGetir();
-                } 
-            }
-            catch (Exception ex)
-            {
-
-                throw;
-            }
-            finally
-            {
-                GelirleriGetir();
+                MessageBox.Show("Kayıt bulunamadı.");
+                return;
             }
 
+            using var form = new GelirKaydi(kayit);
+
+            if (form.ShowDialog() == DialogResult.OK)
+            {
+            }
+
+            await GetGelirOzetleri();
         }
     }
 }
