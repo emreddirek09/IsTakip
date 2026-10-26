@@ -85,6 +85,64 @@ public class GiderService
             .OrderByDescending(x => x.OlusturmaTarihi)
             .ToListAsync();
     }
+
+
+    public async Task<List<GiderDto>> GetAllWithDetailsPage()
+    {
+        return await _giderler
+            .AsNoTracking()
+
+            // Gider Kategorisi: LEFT JOIN
+            .GroupJoin(
+                _context.GiderKategorileri.AsNoTracking(),
+                gider => gider.GiderKategoriId,
+                kategori => kategori.GiderKategoriId,
+                (gider, kategoriler) => new
+                {
+                    Gider = gider,
+                    Kategoriler = kategoriler
+                })
+            .SelectMany(
+                x => x.Kategoriler.DefaultIfEmpty(),
+                (x, kategori) => new
+                {
+                    x.Gider,
+                    Kategori = kategori
+                })
+
+            // Ödeme Tipi: LEFT JOIN
+            .GroupJoin(
+                _context.OdemeTipleri.AsNoTracking(),
+                x => x.Gider.OdemeTipiId,
+                odeme => odeme.OdemeTipiId,
+                (x, odemeler) => new
+                {
+                    x.Gider,
+                    x.Kategori,
+                    Odemeler = odemeler
+                })
+            .SelectMany(
+                x => x.Odemeler.DefaultIfEmpty(),
+                (x, odeme) => new GiderDto
+                {
+                    Id = x.Gider.GiderId,
+                    OlusturmaTarihi = x.Gider.Tarih,
+
+                    GiderKategoriName = x.Kategori != null
+                        ? x.Kategori.GiderTuru
+                        : "Kategori bulunamadı",
+
+                    Aciklama = x.Gider.GiderAciklama,
+
+                    OdemeYöntemiName = odeme != null
+                        ? odeme.OdemeTipiName
+                        : "Ödeme tipi bulunamadı",
+
+                    Tutar = x.Gider.Miktar
+                })
+            .OrderByDescending(x => x.OlusturmaTarihi)
+            .ToListAsync();
+    }
     public async Task<bool> GiderEkle(GiderDto dto)
     {
         var gider = new Gider
@@ -114,17 +172,18 @@ public class GiderService
     }
     public async Task<bool> GiderGuncelle(GiderDto dto)
     {
-        try
+        _giderler.Update(new Gider
         {
-            var sonuc = await _context.SaveChangesAsync();
+            GiderId = dto.Id,
+            GiderKategoriId = dto.GiderKategoriId,
+            GiderAciklama = dto.Aciklama,
+            Miktar = dto.Tutar,
+            OdemeTipiId = dto.OdemeYöntemiId,
+            Tarih = dto.OlusturmaTarihi
+        });
+        var sonuc = await _context.SaveChangesAsync();
 
-            return sonuc > 0;
-        }
-        catch (Exception ex)
-        {
-
-            throw;
-        }
+        return sonuc > 0;
 
     }
 }

@@ -13,8 +13,10 @@ public partial class FormGelİr : Form
     }
     private GelirService GelirRepository = new GelirService();
     private readonly GelirService _gelirService = new GelirService();
-    private readonly DbSet<Gelir> _gelirler;
-    private int? _duzenlenenGelirId = null;
+    private readonly DbSet<Gelir> _gelirler; 
+    private int AktifSayfa = 1;
+    private int _SayfaBasinaGosterim = 10;
+    private int toplamSayfa = 1;
     private async void FormGelir_Load(object sender, EventArgs e)
     {
         this.ControlBox = false;
@@ -23,8 +25,12 @@ public partial class FormGelİr : Form
     }
     private async Task GetGelirOzetleri()
     {
-        kryptonDataGridView1.DataSource =
-           await _gelirService.GetAllWithDetails();
+        var sonuc = await _gelirService.GetSayfaliGelirler(AktifSayfa, _SayfaBasinaGosterim);         
+        kryptonDataGridView1.DataSource = sonuc.Kayitlar; 
+        toplamSayfa = (int)Math.Ceiling((double)sonuc.ToplamKayitSayisi / _SayfaBasinaGosterim);
+        if (toplamSayfa == 0) toplamSayfa = 1;
+
+        lblToplamKayit.Text = sonuc.ToplamKayitSayisi.ToString();
 
         lblTumGelir.Text =
             $"{await _gelirService.TumGelir():0} ₺";
@@ -41,7 +47,7 @@ public partial class FormGelİr : Form
     {
         try
         {
-            using var popup = new GelirKaydi(); 
+            using var popup = new GelirKaydi();
             if (popup.ShowDialog() == DialogResult.OK)
             {
                 await GetGelirOzetleri();
@@ -66,12 +72,19 @@ public partial class FormGelİr : Form
         kryptonDataGridView1.MultiSelect = false;
         kryptonDataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
 
+        kryptonDataGridView1.Columns.Add(new DataGridViewTextBoxColumn
+        {
+            Name = "colCount",
+            HeaderText = "ID",
+            DataPropertyName = "ToplamKayitSayisi",
+            Visible = false
+        });
 
         kryptonDataGridView1.Columns.Add(new DataGridViewButtonColumn
         {
             Name = "colSil",
             HeaderText = "Sil",
-            Text = "Sil",            
+            Text = "Sil",
             UseColumnTextForButtonValue = true,
             FillWeight = 20
         });
@@ -200,6 +213,25 @@ public partial class FormGelİr : Form
             {
             }
 
+            await GetGelirOzetleri();
+        }
+    }
+
+    private async void btnOncekiSayfa_Click(object sender, EventArgs e)
+    {
+        if (AktifSayfa > 1)
+        {
+            AktifSayfa--;
+            await GetGelirOzetleri();
+        }
+
+    }
+
+    private async void btnSonrakiSayfa_Click(object sender, EventArgs e)
+    {
+        if (AktifSayfa < toplamSayfa)
+        {
+            AktifSayfa++;
             await GetGelirOzetleri();
         }
     }

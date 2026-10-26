@@ -106,7 +106,97 @@ public class GelirService
             .OrderByDescending(x => x.Tarih)
             .ToListAsync();
     }
+    public async Task<(List<GelirListeDto> Kayitlar, int ToplamKayitSayisi)> GetSayfaliGelirler(int sayfaNumarasi, int sayfaBasinaKayit)
+    { 
+        int toplamKayitSayisi = await _gelirler.CountAsync(); 
+        int skipMiktari = (sayfaNumarasi - 1) * sayfaBasinaKayit; 
+        var kayitlar = await _gelirler
+            .AsNoTracking()
+            // Müşteri LEFT JOIN
+            .GroupJoin(
+                _musteriler.AsNoTracking(),
+                gelir => gelir.MusteriId,
+                musteri => musteri.MusteriBilgileriId,
+                (gelir, musteriler) => new
+                {
+                    Gelir = gelir,
+                    Musteriler = musteriler
+                })
+            .SelectMany(
+                x => x.Musteriler.DefaultIfEmpty(),
+                (x, musteri) => new
+                {
+                    x.Gelir,
+                    Musteri = musteri
+                })
 
+            // Araç tipi ID üzerinden LEFT JOIN
+            .GroupJoin(
+                _context.AracTipleri.AsNoTracking(),
+                x => x.Gelir.AracTürüId,
+                arac => arac.AracTipiId,
+                (x, araclar) => new
+                {
+                    x.Gelir,
+                    x.Musteri,
+                    Araclar = araclar
+                })
+            .SelectMany(
+                x => x.Araclar.DefaultIfEmpty(),
+                (x, arac) => new
+                {
+                    x.Gelir,
+                    x.Musteri,
+                    Arac = arac
+                })
+
+            // Ödeme yöntemi ID üzerinden LEFT JOIN
+            .GroupJoin(
+                _context.OdemeTipleri.AsNoTracking(),
+                x => x.Gelir.OdemeYöntemiId,
+                odeme => odeme.OdemeTipiId,
+                (x, odemeler) => new
+                {
+                    x.Gelir,
+                    x.Musteri,
+                    x.Arac,
+                    Odemeler = odemeler
+                })
+            .SelectMany(
+                x => x.Odemeler.DefaultIfEmpty(),
+                (x, odeme) => new GelirListeDto
+                {
+                    Id = x.Gelir.GelirId,
+                    Tarih = x.Gelir.Tarih,
+
+                    MusteriAdi = x.Musteri != null
+                        ? x.Musteri.MusteriAdı
+                        : "Müşteri bulunamadı",
+
+                    MusteriTelefon = x.Musteri != null
+                        ? x.Musteri.MusteriTelefon.ToString()
+                        : "Müşteri telefonu bulunamadı",
+
+                    AracTuru = x.Arac != null
+                        ? x.Arac.AracTipiName
+                        : "Araç tipi bulunamadı",
+
+                    YapilanIslem = x.Gelir.YapılanIslem,
+
+                    OdemeYontemi = odeme != null
+                        ? odeme.OdemeTipiName
+                        : "Ödeme tipi bulunamadı",
+
+                    Plaka = x.Gelir.Plaka,
+                    Tutar = x.Gelir.Tutar
+                })
+            .OrderByDescending(x => x.Tarih)
+            .Skip(skipMiktari)
+            .Take(sayfaBasinaKayit)
+            .ToListAsync();
+
+        return (kayitlar, toplamKayitSayisi);
+    }
     public async Task Delete(int id)
     {
         var gelir = _gelirler.AsNoTracking().FirstOrDefault(g => g.GelirId == id);

@@ -45,7 +45,7 @@ namespace IsTakip.Forms
             btnGiderGuncelle.Visible = true;
             txtGiderAciklama.Text = _duzenlenecekKayit.Aciklama;
             txtTutar.Text = _duzenlenecekKayit.Tutar.ToString("0.00");
-             
+
             comboGiderTuru.SelectedIndex =
                 comboGiderTuru.Items.Cast<GiderKategoriDto>()
                     .ToList()
@@ -63,7 +63,7 @@ namespace IsTakip.Forms
 
         private void txtGiderGuncelle_Click(object sender, EventArgs e)
         {
-
+            KayitIslemi(false);
         }
         private async Task KayitIslemi(bool islem)
         {

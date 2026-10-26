@@ -33,6 +33,8 @@
             object_c89ac789_0459_49d4_9579_936fac272db2 = new Panel();
             object_efaba7ed_5f2f_4b09_96bf_b3b6e4d53aad = new Panel();
             kryptonPanel1 = new Krypton.Toolkit.KryptonPanel();
+            btnSonrakiSayfa = new Krypton.Toolkit.KryptonButton();
+            btnOncekiSayfa = new Krypton.Toolkit.KryptonButton();
             kryptonPanel6 = new Krypton.Toolkit.KryptonPanel();
             kryptonDataGridView1 = new Krypton.Toolkit.KryptonDataGridView();
             gelirKaydet = new Krypton.Toolkit.KryptonButton();
@@ -49,6 +51,7 @@
             lblTumGelir = new Krypton.Toolkit.KryptonLabel();
             kryptonLabel1 = new Krypton.Toolkit.KryptonLabel();
             kryptonPictureBox1 = new Krypton.Toolkit.KryptonPictureBox();
+            lblToplamKayit = new Krypton.Toolkit.KryptonLabel();
             ((System.ComponentModel.ISupportInitialize)kryptonPanel1).BeginInit();
             kryptonPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)kryptonPanel6).BeginInit();
@@ -92,6 +95,9 @@
             // 
             // kryptonPanel1
             // 
+            kryptonPanel1.Controls.Add(lblToplamKayit);
+            kryptonPanel1.Controls.Add(btnSonrakiSayfa);
+            kryptonPanel1.Controls.Add(btnOncekiSayfa);
             kryptonPanel1.Controls.Add(kryptonPanel6);
             kryptonPanel1.Controls.Add(gelirKaydet);
             kryptonPanel1.Controls.Add(dashPanelHeader);
@@ -101,10 +107,30 @@
             kryptonPanel1.Size = new Size(1645, 888);
             kryptonPanel1.TabIndex = 0;
             // 
+            // btnSonrakiSayfa
+            // 
+            btnSonrakiSayfa.Location = new Point(1422, 805);
+            btnSonrakiSayfa.Name = "btnSonrakiSayfa";
+            btnSonrakiSayfa.Size = new Size(112, 31);
+            btnSonrakiSayfa.TabIndex = 5;
+            btnSonrakiSayfa.Values.DropDownArrowColor = Color.Empty;
+            btnSonrakiSayfa.Values.Text = "Sonraki";
+            btnSonrakiSayfa.Click += btnSonrakiSayfa_Click;
+            // 
+            // btnOncekiSayfa
+            // 
+            btnOncekiSayfa.Location = new Point(1304, 805);
+            btnOncekiSayfa.Name = "btnOncekiSayfa";
+            btnOncekiSayfa.Size = new Size(112, 31);
+            btnOncekiSayfa.TabIndex = 4;
+            btnOncekiSayfa.Values.DropDownArrowColor = Color.Empty;
+            btnOncekiSayfa.Values.Text = "Önceki";
+            btnOncekiSayfa.Click += btnOncekiSayfa_Click;
+            // 
             // kryptonPanel6
             // 
             kryptonPanel6.Controls.Add(kryptonDataGridView1);
-            kryptonPanel6.Location = new Point(24, 357);
+            kryptonPanel6.Location = new Point(25, 325);
             kryptonPanel6.Margin = new Padding(4, 5, 4, 5);
             kryptonPanel6.Name = "kryptonPanel6";
             kryptonPanel6.Size = new Size(1570, 472);
@@ -280,6 +306,14 @@
             kryptonPictureBox1.TabIndex = 0;
             kryptonPictureBox1.TabStop = false;
             // 
+            // lblToplamKayit
+            // 
+            lblToplamKayit.Location = new Point(1540, 812);
+            lblToplamKayit.Name = "lblToplamKayit";
+            lblToplamKayit.Size = new Size(6, 2);
+            lblToplamKayit.TabIndex = 6;
+            lblToplamKayit.Values.Text = "";
+            // 
             // FormGelİr
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -294,6 +328,7 @@
             Load += FormGelir_Load;
             ((System.ComponentModel.ISupportInitialize)kryptonPanel1).EndInit();
             kryptonPanel1.ResumeLayout(false);
+            kryptonPanel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)kryptonPanel6).EndInit();
             kryptonPanel6.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)kryptonDataGridView1).EndInit();
@@ -336,5 +371,8 @@
         private Krypton.Toolkit.KryptonButton gelirKaydet;
         private Krypton.Toolkit.KryptonPanel kryptonPanel6;
         private Krypton.Toolkit.KryptonDataGridView kryptonDataGridView1;
+        private Krypton.Toolkit.KryptonButton btnOncekiSayfa;
+        private Krypton.Toolkit.KryptonButton btnSonrakiSayfa;
+        private Krypton.Toolkit.KryptonLabel lblToplamKayit;
     }
 }
