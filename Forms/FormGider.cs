@@ -1,4 +1,6 @@
-﻿using IsTakip.Forms;
+﻿using IsTakip.DTO;
+using IsTakip.Entities;
+using IsTakip.Forms;
 using IsTakip.Repositories;
 using System;
 using System.Collections.Generic;
@@ -23,10 +25,37 @@ namespace IsTakip
         {
             this.ControlBox = false;
             GridViewAyarla();
-            await GiderleriGetir();
+            await GetGiderOzetleri();
         }
 
         private GiderService GiderRepository = new GiderService();
+        private int AktifSayfa = 1;
+        private int _SayfaBasinaGosterim = 10;
+        private int toplamSayfa = 1;
+
+        private async Task GetGiderOzetleri()
+        {
+            var sonuc = await GiderRepository.GetAllWithDetails(AktifSayfa, _SayfaBasinaGosterim);
+            kryptonDataGridView1.DataSource = sonuc.Kayitlar;
+            toplamSayfa = (int)Math.Ceiling((double)sonuc.ToplamKayitSayisi / _SayfaBasinaGosterim);
+            if (toplamSayfa == 0) toplamSayfa = 1;
+            lblToplamKayit.Text = sonuc.ToplamKayitSayisi.ToString();
+
+            lblToplamGider.Text =
+                $"{await GiderRepository.GetTotalGider():0} ₺";
+
+            lblNakitGider.Text =
+                $"{await GiderRepository.GetNakitGider():0} ₺";
+
+            lblKartGider.Text =
+               $"{await GiderRepository.GetKartGider():0} ₺";
+
+            lblGunlukGider.Text =
+                $"{await GiderRepository.GetTotalGiderByDateRange():0} ₺";
+
+
+        }
+
         private async void gelirKaydet_Click(object sender, EventArgs e)
         {
 
@@ -41,7 +70,7 @@ namespace IsTakip
                     popup.ShowDialog(this);
                     popup.Dispose();
 
-                    await GiderleriGetir();
+                    await GetGiderOzetleri();
                 }
             }
             catch (Exception ex)
@@ -134,10 +163,6 @@ namespace IsTakip
 
         }
 
-        public async Task GiderleriGetir()
-        {
-            kryptonDataGridView1.DataSource = await GiderRepository.GetAllWithDetails();
-        }
 
         private async void kryptonDataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
@@ -162,15 +187,19 @@ namespace IsTakip
 
                 await GiderRepository.Delete(giderId);
 
-                await GiderleriGetir();
+                GetGiderOzetleri();
 
                 MessageBox.Show("Kayıt silindi.");
             }
             else if (sutunAdi == "colDuzenle")
             {
-                var kayitlar = await GiderRepository.GetAllWithDetails();
 
-                var kayit = kayitlar.FirstOrDefault(x => x.Id == giderId);
+                var response = await GiderRepository.GetAllWithDetails(AktifSayfa, _SayfaBasinaGosterim);
+
+
+                List<GiderDto> aa = response.Kayitlar;
+
+                var kayit = aa.FirstOrDefault(x => x.Id == giderId);
 
                 if (kayit == null)
                 {
@@ -182,9 +211,28 @@ namespace IsTakip
 
                 if (form.ShowDialog() == DialogResult.OK)
                 {
-                    await GiderleriGetir();
+                    await GetGiderOzetleri();
                 }
 
+            }
+        }
+
+        private async void btnOncekiSayfa_Click(object sender, EventArgs e)
+        {
+            if (AktifSayfa > 1)
+            {
+                AktifSayfa--;
+                await GetGiderOzetleri();
+            }
+
+        }
+
+        private async void btnSonrakiSayfa_Click(object sender, EventArgs e)
+        {
+            if (AktifSayfa < toplamSayfa)
+            {
+                AktifSayfa++;
+                await GetGiderOzetleri();
             }
         }
     }

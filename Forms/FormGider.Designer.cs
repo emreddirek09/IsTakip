@@ -30,27 +30,30 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormGilder));
             kryptonPanel5 = new Krypton.Toolkit.KryptonPanel();
-            kryptonLabel2 = new Krypton.Toolkit.KryptonLabel();
+            lblToplamGider = new Krypton.Toolkit.KryptonLabel();
             kryptonLabel1 = new Krypton.Toolkit.KryptonLabel();
             kryptonPictureBox1 = new Krypton.Toolkit.KryptonPictureBox();
-            kryptonLabel3 = new Krypton.Toolkit.KryptonLabel();
+            lblNakitGider = new Krypton.Toolkit.KryptonLabel();
             gelirKaydet = new Krypton.Toolkit.KryptonButton();
             kryptonLabel4 = new Krypton.Toolkit.KryptonLabel();
             kryptonPictureBox2 = new Krypton.Toolkit.KryptonPictureBox();
             kryptonPanel2 = new Krypton.Toolkit.KryptonPanel();
-            kryptonLabel5 = new Krypton.Toolkit.KryptonLabel();
             kryptonLabel6 = new Krypton.Toolkit.KryptonLabel();
             kryptonPictureBox3 = new Krypton.Toolkit.KryptonPictureBox();
             kryptonPanel4 = new Krypton.Toolkit.KryptonPanel();
-            kryptonLabel7 = new Krypton.Toolkit.KryptonLabel();
+            lblGunlukGider = new Krypton.Toolkit.KryptonLabel();
             kryptonLabel8 = new Krypton.Toolkit.KryptonLabel();
             kryptonPictureBox4 = new Krypton.Toolkit.KryptonPictureBox();
             kryptonPanel3 = new Krypton.Toolkit.KryptonPanel();
             kryptonPanel1 = new Krypton.Toolkit.KryptonPanel();
+            lblToplamKayit = new Krypton.Toolkit.KryptonLabel();
+            btnSonrakiSayfa = new Krypton.Toolkit.KryptonButton();
+            btnOncekiSayfa = new Krypton.Toolkit.KryptonButton();
             kryptonDataGridView1 = new Krypton.Toolkit.KryptonDataGridView();
             dashPanelHeader = new Krypton.Toolkit.KryptonPanel();
             object_efaba7ed_5f2f_4b09_96bf_b3b6e4d53aad = new Panel();
             object_c89ac789_0459_49d4_9579_936fac272db2 = new Panel();
+            lblKartGider = new Krypton.Toolkit.KryptonLabel();
             ((System.ComponentModel.ISupportInitialize)kryptonPanel5).BeginInit();
             kryptonPanel5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)kryptonPictureBox1).BeginInit();
@@ -72,7 +75,7 @@
             // 
             // kryptonPanel5
             // 
-            kryptonPanel5.Controls.Add(kryptonLabel2);
+            kryptonPanel5.Controls.Add(lblToplamGider);
             kryptonPanel5.Controls.Add(kryptonLabel1);
             kryptonPanel5.Controls.Add(kryptonPictureBox1);
             kryptonPanel5.Location = new Point(24, 17);
@@ -86,16 +89,16 @@
             kryptonPanel5.StateDisabled.Image = (Image)resources.GetObject("kryptonPanel5.StateDisabled.Image");
             kryptonPanel5.TabIndex = 0;
             // 
-            // kryptonLabel2
+            // lblToplamGider
             // 
-            kryptonLabel2.LabelStyle = Krypton.Toolkit.LabelStyle.NormalControl;
-            kryptonLabel2.Location = new Point(123, 57);
-            kryptonLabel2.Name = "kryptonLabel2";
-            kryptonLabel2.Size = new Size(99, 36);
-            kryptonLabel2.StateCommon.LongText.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold | FontStyle.Italic);
-            kryptonLabel2.StateCommon.ShortText.Font = new Font("Segoe UI Black", 13.8F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 162);
-            kryptonLabel2.TabIndex = 0;
-            kryptonLabel2.Values.Text = "₺ 2.600";
+            lblToplamGider.LabelStyle = Krypton.Toolkit.LabelStyle.NormalControl;
+            lblToplamGider.Location = new Point(123, 57);
+            lblToplamGider.Name = "lblToplamGider";
+            lblToplamGider.Size = new Size(6, 2);
+            lblToplamGider.StateCommon.LongText.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold | FontStyle.Italic);
+            lblToplamGider.StateCommon.ShortText.Font = new Font("Segoe UI Black", 13.8F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 162);
+            lblToplamGider.TabIndex = 0;
+            lblToplamGider.Values.Text = "";
             // 
             // kryptonLabel1
             // 
@@ -117,16 +120,16 @@
             kryptonPictureBox1.TabIndex = 0;
             kryptonPictureBox1.TabStop = false;
             // 
-            // kryptonLabel3
+            // lblNakitGider
             // 
-            kryptonLabel3.LabelStyle = Krypton.Toolkit.LabelStyle.NormalControl;
-            kryptonLabel3.Location = new Point(135, 71);
-            kryptonLabel3.Name = "kryptonLabel3";
-            kryptonLabel3.Size = new Size(42, 36);
-            kryptonLabel3.StateCommon.LongText.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold | FontStyle.Italic);
-            kryptonLabel3.StateCommon.ShortText.Font = new Font("Segoe UI Black", 13.8F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 162);
-            kryptonLabel3.TabIndex = 2;
-            kryptonLabel3.Values.Text = "50";
+            lblNakitGider.LabelStyle = Krypton.Toolkit.LabelStyle.NormalControl;
+            lblNakitGider.Location = new Point(135, 71);
+            lblNakitGider.Name = "lblNakitGider";
+            lblNakitGider.Size = new Size(6, 2);
+            lblNakitGider.StateCommon.LongText.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold | FontStyle.Italic);
+            lblNakitGider.StateCommon.ShortText.Font = new Font("Segoe UI Black", 13.8F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 162);
+            lblNakitGider.TabIndex = 2;
+            lblNakitGider.Values.Text = "";
             // 
             // gelirKaydet
             // 
@@ -144,10 +147,10 @@
             kryptonLabel4.LabelStyle = Krypton.Toolkit.LabelStyle.BoldControl;
             kryptonLabel4.Location = new Point(135, 18);
             kryptonLabel4.Name = "kryptonLabel4";
-            kryptonLabel4.Size = new Size(172, 36);
+            kryptonLabel4.Size = new Size(178, 36);
             kryptonLabel4.StateCommon.ShortText.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             kryptonLabel4.TabIndex = 4;
-            kryptonLabel4.Values.Text = "Ürün Giderleri";
+            kryptonLabel4.Values.Text = "Nakit Giderleri";
             // 
             // kryptonPictureBox2
             // 
@@ -161,7 +164,7 @@
             // 
             // kryptonPanel2
             // 
-            kryptonPanel2.Controls.Add(kryptonLabel3);
+            kryptonPanel2.Controls.Add(lblNakitGider);
             kryptonPanel2.Controls.Add(kryptonLabel4);
             kryptonPanel2.Controls.Add(kryptonPictureBox2);
             kryptonPanel2.Location = new Point(409, 17);
@@ -171,26 +174,15 @@
             kryptonPanel2.StateCommon.Color1 = Color.FromArgb(217, 227, 243);
             kryptonPanel2.TabIndex = 1;
             // 
-            // kryptonLabel5
-            // 
-            kryptonLabel5.LabelStyle = Krypton.Toolkit.LabelStyle.NormalControl;
-            kryptonLabel5.Location = new Point(133, 71);
-            kryptonLabel5.Name = "kryptonLabel5";
-            kryptonLabel5.Size = new Size(40, 36);
-            kryptonLabel5.StateCommon.LongText.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold | FontStyle.Italic);
-            kryptonLabel5.StateCommon.ShortText.Font = new Font("Segoe UI Black", 13.8F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 162);
-            kryptonLabel5.TabIndex = 2;
-            kryptonLabel5.Values.Text = "41";
-            // 
             // kryptonLabel6
             // 
             kryptonLabel6.LabelStyle = Krypton.Toolkit.LabelStyle.BoldControl;
             kryptonLabel6.Location = new Point(133, 18);
             kryptonLabel6.Name = "kryptonLabel6";
-            kryptonLabel6.Size = new Size(138, 36);
+            kryptonLabel6.Size = new Size(128, 36);
             kryptonLabel6.StateCommon.ShortText.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             kryptonLabel6.TabIndex = 4;
-            kryptonLabel6.Values.Text = "Sabit Gider";
+            kryptonLabel6.Values.Text = "Kart Gider";
             // 
             // kryptonPictureBox3
             // 
@@ -204,7 +196,7 @@
             // 
             // kryptonPanel4
             // 
-            kryptonPanel4.Controls.Add(kryptonLabel5);
+            kryptonPanel4.Controls.Add(lblKartGider);
             kryptonPanel4.Controls.Add(kryptonLabel6);
             kryptonPanel4.Controls.Add(kryptonPictureBox3);
             kryptonPanel4.Location = new Point(828, 17);
@@ -214,26 +206,26 @@
             kryptonPanel4.StateCommon.Color1 = Color.FromArgb(237, 229, 217);
             kryptonPanel4.TabIndex = 2;
             // 
-            // kryptonLabel7
+            // lblGunlukGider
             // 
-            kryptonLabel7.LabelStyle = Krypton.Toolkit.LabelStyle.NormalControl;
-            kryptonLabel7.Location = new Point(133, 71);
-            kryptonLabel7.Name = "kryptonLabel7";
-            kryptonLabel7.Size = new Size(27, 36);
-            kryptonLabel7.StateCommon.LongText.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold | FontStyle.Italic);
-            kryptonLabel7.StateCommon.ShortText.Font = new Font("Segoe UI Black", 13.8F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 162);
-            kryptonLabel7.TabIndex = 2;
-            kryptonLabel7.Values.Text = "5";
+            lblGunlukGider.LabelStyle = Krypton.Toolkit.LabelStyle.NormalControl;
+            lblGunlukGider.Location = new Point(133, 71);
+            lblGunlukGider.Name = "lblGunlukGider";
+            lblGunlukGider.Size = new Size(6, 2);
+            lblGunlukGider.StateCommon.LongText.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold | FontStyle.Italic);
+            lblGunlukGider.StateCommon.ShortText.Font = new Font("Segoe UI Black", 13.8F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 162);
+            lblGunlukGider.TabIndex = 2;
+            lblGunlukGider.Values.Text = "";
             // 
             // kryptonLabel8
             // 
             kryptonLabel8.LabelStyle = Krypton.Toolkit.LabelStyle.BoldControl;
             kryptonLabel8.Location = new Point(133, 18);
             kryptonLabel8.Name = "kryptonLabel8";
-            kryptonLabel8.Size = new Size(138, 36);
+            kryptonLabel8.Size = new Size(161, 36);
             kryptonLabel8.StateCommon.ShortText.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             kryptonLabel8.TabIndex = 4;
-            kryptonLabel8.Values.Text = "Sabit Gider";
+            kryptonLabel8.Values.Text = "Günlük Gider";
             // 
             // kryptonPictureBox4
             // 
@@ -247,7 +239,7 @@
             // 
             // kryptonPanel3
             // 
-            kryptonPanel3.Controls.Add(kryptonLabel7);
+            kryptonPanel3.Controls.Add(lblGunlukGider);
             kryptonPanel3.Controls.Add(kryptonLabel8);
             kryptonPanel3.Controls.Add(kryptonPictureBox4);
             kryptonPanel3.Location = new Point(1255, 20);
@@ -259,6 +251,9 @@
             // 
             // kryptonPanel1
             // 
+            kryptonPanel1.Controls.Add(lblToplamKayit);
+            kryptonPanel1.Controls.Add(btnSonrakiSayfa);
+            kryptonPanel1.Controls.Add(btnOncekiSayfa);
             kryptonPanel1.Controls.Add(kryptonDataGridView1);
             kryptonPanel1.Controls.Add(gelirKaydet);
             kryptonPanel1.Controls.Add(dashPanelHeader);
@@ -268,15 +263,43 @@
             kryptonPanel1.Size = new Size(1597, 968);
             kryptonPanel1.TabIndex = 2;
             // 
+            // lblToplamKayit
+            // 
+            lblToplamKayit.Location = new Point(1547, 829);
+            lblToplamKayit.Name = "lblToplamKayit";
+            lblToplamKayit.Size = new Size(6, 2);
+            lblToplamKayit.TabIndex = 9;
+            lblToplamKayit.Values.Text = "";
+            // 
+            // btnSonrakiSayfa
+            // 
+            btnSonrakiSayfa.Location = new Point(1429, 822);
+            btnSonrakiSayfa.Name = "btnSonrakiSayfa";
+            btnSonrakiSayfa.Size = new Size(112, 31);
+            btnSonrakiSayfa.TabIndex = 8;
+            btnSonrakiSayfa.Values.DropDownArrowColor = Color.Empty;
+            btnSonrakiSayfa.Values.Text = "Sonraki";
+            btnSonrakiSayfa.Click += btnSonrakiSayfa_Click;
+            // 
+            // btnOncekiSayfa
+            // 
+            btnOncekiSayfa.Location = new Point(1311, 822);
+            btnOncekiSayfa.Name = "btnOncekiSayfa";
+            btnOncekiSayfa.Size = new Size(112, 31);
+            btnOncekiSayfa.TabIndex = 7;
+            btnOncekiSayfa.Values.DropDownArrowColor = Color.Empty;
+            btnOncekiSayfa.Values.Text = "Önceki";
+            btnOncekiSayfa.Click += btnOncekiSayfa_Click;
+            // 
             // kryptonDataGridView1
             // 
             kryptonDataGridView1.BorderStyle = BorderStyle.None;
             kryptonDataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            kryptonDataGridView1.Location = new Point(0, 368);
+            kryptonDataGridView1.Location = new Point(4, 325);
             kryptonDataGridView1.Margin = new Padding(4, 5, 4, 5);
             kryptonDataGridView1.Name = "kryptonDataGridView1";
             kryptonDataGridView1.RowHeadersWidth = 100;
-            kryptonDataGridView1.Size = new Size(1563, 600);
+            kryptonDataGridView1.Size = new Size(1563, 460);
             kryptonDataGridView1.TabIndex = 0;
             kryptonDataGridView1.CellContentClick += kryptonDataGridView1_CellContentClick;
             // 
@@ -312,6 +335,17 @@
             object_c89ac789_0459_49d4_9579_936fac272db2.TabIndex = 5;
             object_c89ac789_0459_49d4_9579_936fac272db2.Visible = false;
             // 
+            // lblKartGider
+            // 
+            lblKartGider.LabelStyle = Krypton.Toolkit.LabelStyle.NormalControl;
+            lblKartGider.Location = new Point(158, 67);
+            lblKartGider.Name = "lblKartGider";
+            lblKartGider.Size = new Size(6, 2);
+            lblKartGider.StateCommon.LongText.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold | FontStyle.Italic);
+            lblKartGider.StateCommon.ShortText.Font = new Font("Segoe UI Black", 13.8F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 162);
+            lblKartGider.TabIndex = 5;
+            lblKartGider.Values.Text = "";
+            // 
             // FormGilder
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -340,6 +374,7 @@
             kryptonPanel3.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)kryptonPanel1).EndInit();
             kryptonPanel1.ResumeLayout(false);
+            kryptonPanel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)kryptonDataGridView1).EndInit();
             ((System.ComponentModel.ISupportInitialize)dashPanelHeader).EndInit();
             dashPanelHeader.ResumeLayout(false);
@@ -350,19 +385,18 @@
         #endregion
 
         private Krypton.Toolkit.KryptonPanel kryptonPanel5;
-        private Krypton.Toolkit.KryptonLabel kryptonLabel2;
+        private Krypton.Toolkit.KryptonLabel lblToplamGider;
         private Krypton.Toolkit.KryptonLabel kryptonLabel1;
         private Krypton.Toolkit.KryptonPictureBox kryptonPictureBox1;
-        private Krypton.Toolkit.KryptonLabel kryptonLabel3;
+        private Krypton.Toolkit.KryptonLabel lblNakitGider;
         private Krypton.Toolkit.KryptonButton gelirKaydet;
         private Krypton.Toolkit.KryptonLabel kryptonLabel4;
         private Krypton.Toolkit.KryptonPictureBox kryptonPictureBox2;
-        private Krypton.Toolkit.KryptonPanel kryptonPanel2;
-        private Krypton.Toolkit.KryptonLabel kryptonLabel5;
+        private Krypton.Toolkit.KryptonPanel kryptonPanel2; 
         private Krypton.Toolkit.KryptonLabel kryptonLabel6;
         private Krypton.Toolkit.KryptonPictureBox kryptonPictureBox3;
         private Krypton.Toolkit.KryptonPanel kryptonPanel4;
-        private Krypton.Toolkit.KryptonLabel kryptonLabel7;
+        private Krypton.Toolkit.KryptonLabel lblGunlukGider;
         private Krypton.Toolkit.KryptonLabel kryptonLabel8;
         private Krypton.Toolkit.KryptonPictureBox kryptonPictureBox4;
         private Krypton.Toolkit.KryptonPanel kryptonPanel3;
@@ -371,5 +405,9 @@
         private System.Windows.Forms.Panel object_efaba7ed_5f2f_4b09_96bf_b3b6e4d53aad;
         private System.Windows.Forms.Panel object_c89ac789_0459_49d4_9579_936fac272db2;
         private Krypton.Toolkit.KryptonDataGridView kryptonDataGridView1;
+        private Krypton.Toolkit.KryptonLabel lblToplamKayit;
+        private Krypton.Toolkit.KryptonButton btnSonrakiSayfa;
+        private Krypton.Toolkit.KryptonButton btnOncekiSayfa;
+        private Krypton.Toolkit.KryptonLabel lblKartGider;
     }
 }

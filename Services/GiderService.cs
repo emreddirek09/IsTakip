@@ -29,9 +29,13 @@ public class GiderService
         }).ToListAsync();
     }
 
-    public async Task<List<GiderDto>> GetAllWithDetails()
+    public async Task<(List<GiderDto> Kayitlar, int ToplamKayitSayisi)> GetAllWithDetails(int sayfaNumarasi, int sayfaBasinaKayit)
     {
-        return await _giderler
+        var skipMiktari = (sayfaNumarasi - 1) * sayfaBasinaKayit;
+
+        int toplamKayitSayisi = await _giderler.CountAsync();
+
+        var kayitlar = await _giderler
             .AsNoTracking()
 
             // Gider Kategorisi: LEFT JOIN
@@ -83,66 +87,13 @@ public class GiderService
                     Tutar = x.Gider.Miktar
                 })
             .OrderByDescending(x => x.OlusturmaTarihi)
+            .Skip(skipMiktari)
+            .Take(sayfaBasinaKayit)
             .ToListAsync();
+
+        return (kayitlar, toplamKayitSayisi);
     }
 
-
-    public async Task<List<GiderDto>> GetAllWithDetailsPage()
-    {
-        return await _giderler
-            .AsNoTracking()
-
-            // Gider Kategorisi: LEFT JOIN
-            .GroupJoin(
-                _context.GiderKategorileri.AsNoTracking(),
-                gider => gider.GiderKategoriId,
-                kategori => kategori.GiderKategoriId,
-                (gider, kategoriler) => new
-                {
-                    Gider = gider,
-                    Kategoriler = kategoriler
-                })
-            .SelectMany(
-                x => x.Kategoriler.DefaultIfEmpty(),
-                (x, kategori) => new
-                {
-                    x.Gider,
-                    Kategori = kategori
-                })
-
-            // Ödeme Tipi: LEFT JOIN
-            .GroupJoin(
-                _context.OdemeTipleri.AsNoTracking(),
-                x => x.Gider.OdemeTipiId,
-                odeme => odeme.OdemeTipiId,
-                (x, odemeler) => new
-                {
-                    x.Gider,
-                    x.Kategori,
-                    Odemeler = odemeler
-                })
-            .SelectMany(
-                x => x.Odemeler.DefaultIfEmpty(),
-                (x, odeme) => new GiderDto
-                {
-                    Id = x.Gider.GiderId,
-                    OlusturmaTarihi = x.Gider.Tarih,
-
-                    GiderKategoriName = x.Kategori != null
-                        ? x.Kategori.GiderTuru
-                        : "Kategori bulunamadı",
-
-                    Aciklama = x.Gider.GiderAciklama,
-
-                    OdemeYöntemiName = odeme != null
-                        ? odeme.OdemeTipiName
-                        : "Ödeme tipi bulunamadı",
-
-                    Tutar = x.Gider.Miktar
-                })
-            .OrderByDescending(x => x.OlusturmaTarihi)
-            .ToListAsync();
-    }
     public async Task<bool> GiderEkle(GiderDto dto)
     {
         var gider = new Gider
@@ -185,5 +136,34 @@ public class GiderService
 
         return sonuc > 0;
 
+    }
+
+    public async Task<Decimal> GetTotalGider()
+    {
+        return await _giderler.SumAsync(g => g.Miktar);
+    }
+    public async Task<decimal> GetTotalGiderByDateRange(DateTime? startDate = null, DateTime? endDate = null)
+    { 
+        DateTime baslangic = startDate ?? DateTime.Today;  
+        DateTime bitis = endDate ?? DateTime.Today.AddDays(1).AddTicks(-1); 
+
+        return await _giderler
+            .Where(g => g.Tarih >= baslangic && g.Tarih <= bitis)
+            .SumAsync(g => g.Miktar);
+    }
+
+    public async Task<decimal> GetNakitGider()
+    {
+        return await _giderler
+            .Where(g => g.OdemeTipiId == 2)
+            .SumAsync(g => g.Miktar);
+    }
+    public async Task<decimal> GetKartGider()
+    { 
+            return await _giderler
+          .Where(g => g.OdemeTipiId == 3)
+          .SumAsync(g => g.Miktar);
+        
+      
     }
 }

@@ -48,8 +48,6 @@ namespace IsTakip
             txtPlaka.Text = _duzenlenecekKayit.Plaka;
             txtTutar.Text = _duzenlenecekKayit.Tutar.ToString("0.00");
             txtMusteriTelefon.Text = _duzenlenecekKayit.MusteriTelefon.ToString();
-
-            // Listede görünen isimlere göre ComboBox seçimi
             comboAracTuru.SelectedIndex =
                 comboAracTuru.Items.Cast<AracTipiDto>()
                     .ToList()
@@ -59,8 +57,6 @@ namespace IsTakip
                 comboOdemeTipi.Items.Cast<OdemeTipiDto>()
                     .ToList()
                     .FindIndex(x => x.OdemeTipiName == _duzenlenecekKayit.OdemeYontemi);
-
-
             _musteriBilgileri = await _gelir.GetByMusteri(txtMüsteriAdi.Text.Trim(), txtMusteriTelefon.Text);
         }
         private async void btnGelirKaydi_Click(object sender, EventArgs e)
@@ -68,7 +64,7 @@ namespace IsTakip
 
             await KayitIslemi(DuzenlemeModu);
 
-        } 
+        }
 
         private async void btnGelirKaydiUpdate_Click(object sender, EventArgs e)
         {
@@ -167,7 +163,7 @@ namespace IsTakip
                         "Başarılı",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Information);
-                     
+
                 }
                 else
                 {

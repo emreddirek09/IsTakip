@@ -1,4 +1,5 @@
-﻿using IsTakip.Entities;
+﻿using IsTakip.DTO;
+using IsTakip.Entities;
 using IsTakip.Repositories;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -197,9 +198,12 @@ public partial class FormGelİr : Form
         else if (sutunAdi == "colDuzenle")
         {
 
-            var kayitlar = await GelirRepository.GetAllWithDetails();
+            var response = await GelirRepository.GetSayfaliGelirler(AktifSayfa, _SayfaBasinaGosterim);
 
-            var kayit = kayitlar.FirstOrDefault(x => x.Id == gelirId);
+
+            List<GelirListeDto> aa = response.Kayitlar;
+
+            var kayit = aa.FirstOrDefault(x => x.Id == gelirId);
 
             if (kayit == null)
             {

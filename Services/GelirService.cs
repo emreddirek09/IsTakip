@@ -20,92 +20,7 @@ public class GelirService
         _gelirler = _context.Gelirler;
         _musteriHakkindas = _context.MusteriHakkindalar;
     }
-    public async Task<List<GelirListeDto>> GetAllWithDetails()
-    {
-        return await _gelirler
-            .AsNoTracking()
-
-            // Müşteri LEFT JOIN
-            .GroupJoin(
-                _musteriler.AsNoTracking(),
-                gelir => gelir.MusteriId,
-                musteri => musteri.MusteriBilgileriId,
-                (gelir, musteriler) => new
-                {
-                    Gelir = gelir,
-                    Musteriler = musteriler
-                })
-            .SelectMany(
-                x => x.Musteriler.DefaultIfEmpty(),
-                (x, musteri) => new
-                {
-                    x.Gelir,
-                    Musteri = musteri
-                })
-
-            // Araç tipi ID üzerinden LEFT JOIN
-            .GroupJoin(
-                _context.AracTipleri.AsNoTracking(),
-                x => x.Gelir.AracTürüId,
-                arac => arac.AracTipiId,
-                (x, araclar) => new
-                {
-                    x.Gelir,
-                    x.Musteri,
-                    Araclar = araclar
-                })
-            .SelectMany(
-                x => x.Araclar.DefaultIfEmpty(),
-                (x, arac) => new
-                {
-                    x.Gelir,
-                    x.Musteri,
-                    Arac = arac
-                })
-
-            // Ödeme yöntemi ID üzerinden LEFT JOIN
-            .GroupJoin(
-                _context.OdemeTipleri.AsNoTracking(),
-                x => x.Gelir.OdemeYöntemiId,
-                odeme => odeme.OdemeTipiId,
-                (x, odemeler) => new
-                {
-                    x.Gelir,
-                    x.Musteri,
-                    x.Arac,
-                    Odemeler = odemeler
-                })
-            .SelectMany(
-                x => x.Odemeler.DefaultIfEmpty(),
-                (x, odeme) => new GelirListeDto
-                {
-                    Id = x.Gelir.GelirId,
-                    Tarih = x.Gelir.Tarih,
-
-                    MusteriAdi = x.Musteri != null
-                        ? x.Musteri.MusteriAdı
-                        : "Müşteri bulunamadı",
-
-                    MusteriTelefon = x.Musteri != null
-                        ? x.Musteri.MusteriTelefon.ToString()
-                        : "Müşteri telefonu bulunamadı",
-
-                    AracTuru = x.Arac != null
-                        ? x.Arac.AracTipiName
-                        : "Araç tipi bulunamadı",
-
-                    YapilanIslem = x.Gelir.YapılanIslem,
-
-                    OdemeYontemi = odeme != null
-                        ? odeme.OdemeTipiName
-                        : "Ödeme tipi bulunamadı",
-
-                    Plaka = x.Gelir.Plaka,
-                    Tutar = x.Gelir.Tutar
-                })
-            .OrderByDescending(x => x.Tarih)
-            .ToListAsync();
-    }
+    
     public async Task<(List<GelirListeDto> Kayitlar, int ToplamKayitSayisi)> GetSayfaliGelirler(int sayfaNumarasi, int sayfaBasinaKayit)
     { 
         int toplamKayitSayisi = await _gelirler.CountAsync(); 
@@ -290,19 +205,19 @@ public class GelirService
 
     public async Task<decimal> TumGelir()
     {
-        decimal toplamTutar = await _context.Gelirler
+        decimal toplamTutar = await _gelirler
          .SumAsync(g => (decimal?)g.Tutar) ?? 0m;
         return toplamTutar;
     }
     public async Task<decimal> NakitGelir()
     {
-        decimal NakitTutar = await _context.Gelirler.Where(g => g.OdemeYöntemiId == 2) 
+        decimal NakitTutar = await _gelirler.Where(g => g.OdemeYöntemiId == 2) 
             .SumAsync(g => (decimal?)g.Tutar) ?? 0m;
         return NakitTutar;
     }
     public async Task<decimal> KartGelir()
     {
-        decimal KartTutar = await _context.Gelirler.Where(g => g.OdemeYöntemiId == 3)  
+        decimal KartTutar = await _gelirler.Where(g => g.OdemeYöntemiId == 3)  
             .SumAsync(g => (decimal?)g.Tutar) ?? 0m;
         return KartTutar;
     }
