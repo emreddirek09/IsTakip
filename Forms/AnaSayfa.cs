@@ -1,4 +1,5 @@
 ﻿using IsTakip.Context;
+using IsTakip.Forms;
 using Krypton.Toolkit; 
 using System.Reflection;
 
@@ -1009,7 +1010,7 @@ namespace IsTakip
             );
 
             OpenChildForm(
-                new RaptorForm()
+                new FormRapor()
             );
         }
 
