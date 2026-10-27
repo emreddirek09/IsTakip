@@ -14,7 +14,7 @@ public partial class FormGelİr : Form
     }
     private GelirService GelirRepository = new GelirService();
     private readonly GelirService _gelirService = new GelirService();
-    private readonly DbSet<Gelir> _gelirler; 
+    private readonly DbSet<Gelir> _gelirler;
     private int AktifSayfa = 1;
     private int _SayfaBasinaGosterim = 10;
     private int toplamSayfa = 1;
@@ -26,8 +26,8 @@ public partial class FormGelİr : Form
     }
     private async Task GetGelirOzetleri()
     {
-        var sonuc = await _gelirService.GetSayfaliGelirler(AktifSayfa, _SayfaBasinaGosterim);         
-        kryptonDataGridView1.DataSource = sonuc.Kayitlar; 
+        var sonuc = await _gelirService.GetSayfaliGelirler(AktifSayfa, _SayfaBasinaGosterim);
+        kryptonDataGridView1.DataSource = sonuc.Kayitlar;
         toplamSayfa = (int)Math.Ceiling((double)sonuc.ToplamKayitSayisi / _SayfaBasinaGosterim);
         if (toplamSayfa == 0) toplamSayfa = 1;
 
@@ -49,10 +49,8 @@ public partial class FormGelİr : Form
         try
         {
             using var popup = new GelirKaydi();
-            if (popup.ShowDialog() == DialogResult.OK)
-            {
-                await GetGelirOzetleri();
-            }
+            popup.ShowDialog();
+            await GetGelirOzetleri();
         }
         catch (Exception ex)
         {
@@ -212,10 +210,12 @@ public partial class FormGelİr : Form
             }
 
             using var form = new GelirKaydi(kayit);
+            form.ShowDialog();
 
-            if (form.ShowDialog() == DialogResult.OK)
-            {
-            }
+            // if (form.ShowDialog() == DialogResult.OK)
+            //{
+            //}
+            //}
 
             await GetGelirOzetleri();
         }

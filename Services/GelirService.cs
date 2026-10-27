@@ -124,12 +124,21 @@ public class GelirService
     }
     public async Task<MusteriBilgileri?> GetByMusteri(string musteriadi, string musteriTelefon)
     {
+        try
+        {
         return await
             _musteriler
             .AsNoTracking()
             .FirstOrDefaultAsync(m =>
             m.MusteriAdı == musteriadi &&
             m.MusteriTelefon == musteriTelefon);
+
+        }
+        catch (Exception)
+        {
+
+            throw;
+        }
     }
 
     public async Task<bool> Add(GelirDto dto)
