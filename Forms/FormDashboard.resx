@@ -118,6 +118,37 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="kryptonPictureBox4.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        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
+        PY7lPyJVmBMthhoMAAAAAElFTkSuQmCC
+</value>
+  </data>
   <data name="kryptonPictureBox3.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
@@ -240,19 +271,4 @@
         IdQZkxBCAwMD3fMv5hgcPIX5ViQAAAAASUVORK5CYII=
 </value>
   </data>
-  <metadata name="id.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="plaka.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="Pname.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="tarih.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="tutar.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
 </root>
