@@ -32,6 +32,9 @@
             System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
             System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
             System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea2 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend2 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series2 = new System.Windows.Forms.DataVisualization.Charting.Series();
             dashPanelHeader = new Krypton.Toolkit.KryptonPanel();
             kryptonPanel3 = new Krypton.Toolkit.KryptonPanel();
             lblGunlukGider = new Krypton.Toolkit.KryptonLabel();
@@ -54,8 +57,8 @@
             chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
             kryptonLabel9 = new Krypton.Toolkit.KryptonLabel();
             kryptonPanel6 = new Krypton.Toolkit.KryptonPanel();
+            chart2HaftalikGiderIslemleri = new System.Windows.Forms.DataVisualization.Charting.Chart();
             kryptonLabel10 = new Krypton.Toolkit.KryptonLabel();
-            kryptonDataGridView1 = new Krypton.Toolkit.KryptonDataGridView();
             kryptonPanel9 = new Krypton.Toolkit.KryptonPanel();
             ((System.ComponentModel.ISupportInitialize)dashPanelHeader).BeginInit();
             dashPanelHeader.SuspendLayout();
@@ -77,7 +80,7 @@
             ((System.ComponentModel.ISupportInitialize)chart1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)kryptonPanel6).BeginInit();
             kryptonPanel6.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)kryptonDataGridView1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)chart2HaftalikGiderIslemleri).BeginInit();
             ((System.ComponentModel.ISupportInitialize)kryptonPanel9).BeginInit();
             SuspendLayout();
             // 
@@ -94,7 +97,7 @@
             dashPanelHeader.StateCommon.Color1 = Color.FromArgb(224, 224, 224);
             dashPanelHeader.StateNormal.Color1 = SystemColors.ButtonFace;
             dashPanelHeader.TabIndex = 0;
-             // 
+            // 
             // kryptonPanel3
             // 
             kryptonPanel3.Controls.Add(lblGunlukGider);
@@ -149,7 +152,7 @@
             kryptonPanel4.Size = new Size(347, 137);
             kryptonPanel4.StateCommon.Color1 = Color.FromArgb(237, 229, 217);
             kryptonPanel4.TabIndex = 2;
-             // 
+            // 
             // lblHaftalikGelir
             // 
             lblHaftalikGelir.LabelStyle = Krypton.Toolkit.LabelStyle.NormalControl;
@@ -159,18 +162,18 @@
             lblHaftalikGelir.StateCommon.LongText.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold | FontStyle.Italic);
             lblHaftalikGelir.StateCommon.ShortText.Font = new Font("Segoe UI Black", 13.8F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 162);
             lblHaftalikGelir.TabIndex = 2;
-            lblHaftalikGelir.Values.Text = ""; 
+            lblHaftalikGelir.Values.Text = "";
             // 
             // kryptonLabel6
             // 
             kryptonLabel6.LabelStyle = Krypton.Toolkit.LabelStyle.BoldControl;
-            kryptonLabel6.Location = new Point(111, 3);
+            kryptonLabel6.Location = new Point(93, 0);
             kryptonLabel6.Name = "kryptonLabel6";
-            kryptonLabel6.Size = new Size(169, 36);
+            kryptonLabel6.Size = new Size(251, 36);
             kryptonLabel6.StateCommon.ShortText.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             kryptonLabel6.TabIndex = 4;
-            kryptonLabel6.Values.Text = "Haftalık İşlem";
-             // 
+            kryptonLabel6.Values.Text = "Haftalık İşlem Kalemi";
+            // 
             // kryptonPictureBox3
             // 
             kryptonPictureBox3.Image = (Image)resources.GetObject("kryptonPictureBox3.Image");
@@ -180,7 +183,7 @@
             kryptonPictureBox3.SizeMode = PictureBoxSizeMode.Zoom;
             kryptonPictureBox3.TabIndex = 3;
             kryptonPictureBox3.TabStop = false;
-             // 
+            // 
             // kryptonPanel2
             // 
             kryptonPanel2.Controls.Add(lblAylikOrtalamaGelir);
@@ -192,7 +195,7 @@
             kryptonPanel2.Size = new Size(351, 137);
             kryptonPanel2.StateCommon.Color1 = Color.FromArgb(217, 227, 243);
             kryptonPanel2.TabIndex = 1;
-             // 
+            // 
             // lblAylikOrtalamaGelir
             // 
             lblAylikOrtalamaGelir.LabelStyle = Krypton.Toolkit.LabelStyle.NormalControl;
@@ -203,17 +206,17 @@
             lblAylikOrtalamaGelir.StateCommon.ShortText.Font = new Font("Segoe UI Black", 13.8F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 162);
             lblAylikOrtalamaGelir.TabIndex = 2;
             lblAylikOrtalamaGelir.Values.Text = "";
-             // 
+            // 
             // kryptonLabel4
             // 
             kryptonLabel4.LabelStyle = Krypton.Toolkit.LabelStyle.BoldControl;
             kryptonLabel4.Location = new Point(109, 3);
             kryptonLabel4.Name = "kryptonLabel4";
-            kryptonLabel4.Size = new Size(136, 36);
+            kryptonLabel4.Size = new Size(219, 36);
             kryptonLabel4.StateCommon.ShortText.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             kryptonLabel4.TabIndex = 4;
-            kryptonLabel4.Values.Text = "Aylık İşlem";
-             // 
+            kryptonLabel4.Values.Text = "Aylık İşlem Kalemi";
+            // 
             // kryptonPictureBox2
             // 
             kryptonPictureBox2.Image = (Image)resources.GetObject("kryptonPictureBox2.Image");
@@ -223,7 +226,7 @@
             kryptonPictureBox2.SizeMode = PictureBoxSizeMode.Zoom;
             kryptonPictureBox2.TabIndex = 3;
             kryptonPictureBox2.TabStop = false;
-             // 
+            // 
             // kryptonPanel1
             // 
             kryptonPanel1.Controls.Add(lblGunlukGelir);
@@ -239,7 +242,7 @@
             kryptonPanel1.StateDisabled.Color1 = Color.White;
             kryptonPanel1.StateDisabled.Image = (Image)resources.GetObject("kryptonPanel1.StateDisabled.Image");
             kryptonPanel1.TabIndex = 0;
-             // 
+            // 
             // lblGunlukGelir
             // 
             lblGunlukGelir.LabelStyle = Krypton.Toolkit.LabelStyle.NormalControl;
@@ -250,7 +253,7 @@
             lblGunlukGelir.StateCommon.ShortText.Font = new Font("Segoe UI Black", 13.8F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 162);
             lblGunlukGelir.TabIndex = 0;
             lblGunlukGelir.Values.Text = "";
-             // 
+            // 
             // kryptonLabel1
             // 
             kryptonLabel1.LabelStyle = Krypton.Toolkit.LabelStyle.BoldControl;
@@ -260,7 +263,7 @@
             kryptonLabel1.StateCommon.ShortText.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             kryptonLabel1.TabIndex = 1;
             kryptonLabel1.Values.Text = "Günlük Gelir";
-             // 
+            // 
             // kryptonPictureBox1
             // 
             kryptonPictureBox1.Image = (Image)resources.GetObject("kryptonPictureBox1.Image");
@@ -270,7 +273,7 @@
             kryptonPictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
             kryptonPictureBox1.TabIndex = 0;
             kryptonPictureBox1.TabStop = false;
-             // 
+            // 
             // object_4e2cf785_fa24_483a_b7db_fddbda4788da
             // 
             object_4e2cf785_fa24_483a_b7db_fddbda4788da.Dock = DockStyle.Top;
@@ -279,7 +282,7 @@
             object_4e2cf785_fa24_483a_b7db_fddbda4788da.Size = new Size(1744, 100);
             object_4e2cf785_fa24_483a_b7db_fddbda4788da.TabIndex = 0;
             object_4e2cf785_fa24_483a_b7db_fddbda4788da.Visible = false;
-             // 
+            // 
             // kryptonPanel5
             // 
             kryptonPanel5.Controls.Add(chart1);
@@ -311,40 +314,46 @@
             kryptonLabel9.LabelStyle = Krypton.Toolkit.LabelStyle.AlternateControl;
             kryptonLabel9.Location = new Point(25, 3);
             kryptonLabel9.Name = "kryptonLabel9";
-            kryptonLabel9.Size = new Size(197, 36);
+            kryptonLabel9.Size = new Size(263, 36);
             kryptonLabel9.StateCommon.ShortText.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             kryptonLabel9.TabIndex = 2;
-            kryptonLabel9.Values.Text = "Haftalık İşlemler";
+            kryptonLabel9.Values.Text = "Haftalık Gelir İşlemleri";
             // 
             // kryptonPanel6
             // 
+            kryptonPanel6.Controls.Add(chart2HaftalikGiderIslemleri);
             kryptonPanel6.Controls.Add(kryptonLabel10);
-            kryptonPanel6.Controls.Add(kryptonDataGridView1);
             kryptonPanel6.Location = new Point(851, 258);
             kryptonPanel6.Name = "kryptonPanel6";
             kryptonPanel6.Size = new Size(747, 466);
             kryptonPanel6.TabIndex = 3;
+            // 
+            // chart2HaftalikGiderIslemleri
+            // 
+            chartArea2.Name = "ChartArea1";
+            chart2HaftalikGiderIslemleri.ChartAreas.Add(chartArea2);
+            legend2.Name = "Legend1";
+            chart2HaftalikGiderIslemleri.Legends.Add(legend2);
+            chart2HaftalikGiderIslemleri.Location = new Point(13, 68);
+            chart2HaftalikGiderIslemleri.Name = "chart2HaftalikGiderIslemleri";
+            series2.ChartArea = "ChartArea1";
+            series2.Legend = "Legend1";
+            series2.Name = "Series1";
+            chart2HaftalikGiderIslemleri.Series.Add(series2);
+            chart2HaftalikGiderIslemleri.Size = new Size(716, 375);
+            chart2HaftalikGiderIslemleri.TabIndex = 4;
+            chart2HaftalikGiderIslemleri.Text = "chart2";
+            chart2HaftalikGiderIslemleri.Click += chart2HaftalikGiderIslemleri_Click;
             // 
             // kryptonLabel10
             // 
             kryptonLabel10.LabelStyle = Krypton.Toolkit.LabelStyle.AlternateControl;
             kryptonLabel10.Location = new Point(4, 3);
             kryptonLabel10.Name = "kryptonLabel10";
-            kryptonLabel10.Size = new Size(240, 36);
+            kryptonLabel10.Size = new Size(271, 36);
             kryptonLabel10.StateCommon.ShortText.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             kryptonLabel10.TabIndex = 3;
-            kryptonLabel10.Values.Text = "Son Yapılan İşlemler";
-            // 
-            // kryptonDataGridView1
-            // 
-            kryptonDataGridView1.BorderStyle = BorderStyle.None;
-            kryptonDataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            kryptonDataGridView1.Location = new Point(4, 78);
-            kryptonDataGridView1.Margin = new Padding(4, 5, 4, 5);
-            kryptonDataGridView1.Name = "kryptonDataGridView1";
-            kryptonDataGridView1.RowHeadersWidth = 51;
-            kryptonDataGridView1.Size = new Size(729, 388);
-            kryptonDataGridView1.TabIndex = 0; 
+            kryptonLabel10.Values.Text = "Haftalık Gider İşlemleri";
             // 
             // kryptonPanel9
             // 
@@ -396,7 +405,7 @@
             ((System.ComponentModel.ISupportInitialize)kryptonPanel6).EndInit();
             kryptonPanel6.ResumeLayout(false);
             kryptonPanel6.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)kryptonDataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)chart2HaftalikGiderIslemleri).EndInit();
             ((System.ComponentModel.ISupportInitialize)kryptonPanel9).EndInit();
             ResumeLayout(false);
 
@@ -421,12 +430,12 @@
         private Krypton.Toolkit.KryptonPanel kryptonPanel6;
         private Krypton.Toolkit.KryptonPanel kryptonPanel9;
         private Krypton.Toolkit.KryptonLabel kryptonLabel9;
-        private Krypton.Toolkit.KryptonDataGridView kryptonDataGridView1;
         private Krypton.Toolkit.KryptonLabel kryptonLabel10;
         private Krypton.Toolkit.KryptonPanel kryptonPanel3;
         private Krypton.Toolkit.KryptonLabel lblGunlukGider;
         private Krypton.Toolkit.KryptonLabel kryptonLabel8;
         private Krypton.Toolkit.KryptonPictureBox kryptonPictureBox4;
         private System.Windows.Forms.DataVisualization.Charting.Chart chart1;
+        private System.Windows.Forms.DataVisualization.Charting.Chart chart2HaftalikGiderIslemleri;
     }
 }
