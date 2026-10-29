@@ -20,63 +20,37 @@ public class GelirService
         _gelirler = _context.Gelirler;
         _musteriHakkindas = _context.MusteriHakkindalar;
     }
-    
-    public async Task<(List<GelirListeDto> Kayitlar, int ToplamKayitSayisi)> GetSayfaliGelirler(int sayfaNumarasi, int sayfaBasinaKayit)
-    { 
-        int toplamKayitSayisi = await _gelirler.CountAsync(); 
-        int skipMiktari = (sayfaNumarasi - 1) * sayfaBasinaKayit; 
-        var kayitlar = await _gelirler
+ 
+     public async Task<(List<GelirListeDto> Kayitlar, int ToplamKayitSayisi)> GetSayfaliGelirler(GelirFiltreDto filtreDto)
+    {
+        var query = _gelirler
             .AsNoTracking()
             // Müşteri LEFT JOIN
             .GroupJoin(
                 _musteriler.AsNoTracking(),
                 gelir => gelir.MusteriId,
                 musteri => musteri.MusteriBilgileriId,
-                (gelir, musteriler) => new
-                {
-                    Gelir = gelir,
-                    Musteriler = musteriler
-                })
+                (gelir, musteriler) => new { Gelir = gelir, Musteriler = musteriler })
             .SelectMany(
                 x => x.Musteriler.DefaultIfEmpty(),
-                (x, musteri) => new
-                {
-                    x.Gelir,
-                    Musteri = musteri
-                })
+                (x, musteri) => new { x.Gelir, Musteri = musteri })
 
             // Araç tipi ID üzerinden LEFT JOIN
             .GroupJoin(
                 _context.AracTipleri.AsNoTracking(),
                 x => x.Gelir.AracTürüId,
                 arac => arac.AracTipiId,
-                (x, araclar) => new
-                {
-                    x.Gelir,
-                    x.Musteri,
-                    Araclar = araclar
-                })
+                (x, araclar) => new { x.Gelir, x.Musteri, Araclar = araclar })
             .SelectMany(
                 x => x.Araclar.DefaultIfEmpty(),
-                (x, arac) => new
-                {
-                    x.Gelir,
-                    x.Musteri,
-                    Arac = arac
-                })
+                (x, arac) => new { x.Gelir, x.Musteri, Arac = arac })
 
             // Ödeme yöntemi ID üzerinden LEFT JOIN
             .GroupJoin(
                 _context.OdemeTipleri.AsNoTracking(),
                 x => x.Gelir.OdemeYöntemiId,
                 odeme => odeme.OdemeTipiId,
-                (x, odemeler) => new
-                {
-                    x.Gelir,
-                    x.Musteri,
-                    x.Arac,
-                    Odemeler = odemeler
-                })
+                (x, odemeler) => new { x.Gelir, x.Musteri, x.Arac, Odemeler = odemeler })
             .SelectMany(
                 x => x.Odemeler.DefaultIfEmpty(),
                 (x, odeme) => new GelirListeDto
@@ -84,34 +58,63 @@ public class GelirService
                     Id = x.Gelir.GelirId,
                     Tarih = x.Gelir.Tarih,
 
-                    MusteriAdi = x.Musteri != null
-                        ? x.Musteri.MusteriAdı
-                        : "Müşteri bulunamadı",
+                    // Filtreleme yapabilmek için ID'leri de DTO'ya taşıyoruz (GelirListeDto'ya bu property'leri eklemelisiniz)
+                    AracTuruId = x.Gelir.AracTürüId,
+                    OdemeYontemiId = x.Gelir.OdemeYöntemiId,
 
-                    MusteriTelefon = x.Musteri != null
-                        ? x.Musteri.MusteriTelefon.ToString()
-                        : "Müşteri telefonu bulunamadı",
-
-                    AracTuru = x.Arac != null
-                        ? x.Arac.AracTipiName
-                        : "Araç tipi bulunamadı",
-
+                    MusteriAdi = x.Musteri != null ? x.Musteri.MusteriAdı : "Müşteri bulunamadı",
+                    MusteriTelefon = x.Musteri != null ? x.Musteri.MusteriTelefon.ToString() : "Müşteri telefonu bulunamadı",
+                    AracTuru = x.Arac != null ? x.Arac.AracTipiName : "Araç tipi bulunamadı",
                     YapilanIslem = x.Gelir.YapılanIslem,
-
-                    OdemeYontemi = odeme != null
-                        ? odeme.OdemeTipiName
-                        : "Ödeme tipi bulunamadı",
-
+                    OdemeYontemi = odeme != null ? odeme.OdemeTipiName : "Ödeme tipi bulunamadı",
                     Plaka = x.Gelir.Plaka,
                     Tutar = x.Gelir.Tutar
-                })
+                });
+
+        // 2. Dinamik Filtreleri Ekle (ID'ler üzerinden tam eşleşme kontrolü)
+        if (!string.IsNullOrEmpty(filtreDto.MusteriAdi))
+        {
+            query = query.Where(x => x.MusteriAdi.Contains(filtreDto.MusteriAdi));
+        }
+
+        // ARTIK METİN DEĞİL, DOĞRUDAN ID KARŞILAŞTIRIYORUZ
+        if (filtreDto.AracTuru.HasValue && filtreDto.AracTuru != 1)
+        {
+            query = query.Where(x => x.AracTuruId == filtreDto.AracTuru.Value);
+        }
+
+        // ARTIK METİN DEĞİL, DOĞRUDAN ID KARŞILAŞTIRIYORUZ
+        if (filtreDto.OdemeYontemi.HasValue && filtreDto.OdemeYontemi != 1)
+        {
+            query = query.Where(x => x.OdemeYontemiId == filtreDto.OdemeYontemi.Value);
+        }
+
+        if (!string.IsNullOrEmpty(filtreDto.YapilanIslem))
+        {
+            query = query.Where(x => x.YapilanIslem.Contains(filtreDto.YapilanIslem));
+        }
+
+        if (!string.IsNullOrEmpty(filtreDto.Plaka))
+        {
+            query = query.Where(x => x.Plaka.Contains(filtreDto.Plaka));
+        }
+
+        // 3. Toplam Kayıt Sayısını Al (Filtrelenmiş sorgu üzerinden)
+        var toplamKayitSayisi = await query.CountAsync();
+        int skipMiktari = (filtreDto.sayfaNumarasi - 1) * filtreDto.sayfaBasinaKayit;
+
+        // 4. Sıralama, Sayfalama ve Listeyi Çekme
+        var kayitlar = await query
             .OrderByDescending(x => x.Tarih)
             .Skip(skipMiktari)
-            .Take(sayfaBasinaKayit)
+            .Take(filtreDto.sayfaBasinaKayit)
             .ToListAsync();
 
         return (kayitlar, toplamKayitSayisi);
     }
+    
+
+
     public async Task Delete(int id)
     {
         var gelir = _gelirler.AsNoTracking().FirstOrDefault(g => g.GelirId == id);
@@ -126,12 +129,12 @@ public class GelirService
     {
         try
         {
-        return await
-            _musteriler
-            .AsNoTracking()
-            .FirstOrDefaultAsync(m =>
-            m.MusteriAdı == musteriadi &&
-            m.MusteriTelefon == musteriTelefon);
+            return await
+                _musteriler
+                .AsNoTracking()
+                .FirstOrDefaultAsync(m =>
+                m.MusteriAdı == musteriadi &&
+                m.MusteriTelefon == musteriTelefon);
 
         }
         catch (Exception)
@@ -220,13 +223,13 @@ public class GelirService
     }
     public async Task<decimal> NakitGelir()
     {
-        decimal NakitTutar = await _gelirler.Where(g => g.OdemeYöntemiId == 2) 
+        decimal NakitTutar = await _gelirler.Where(g => g.OdemeYöntemiId == 2)
             .SumAsync(g => (decimal?)g.Tutar) ?? 0m;
         return NakitTutar;
     }
     public async Task<decimal> KartGelir()
     {
-        decimal KartTutar = await _gelirler.Where(g => g.OdemeYöntemiId == 3)  
+        decimal KartTutar = await _gelirler.Where(g => g.OdemeYöntemiId == 3)
             .SumAsync(g => (decimal?)g.Tutar) ?? 0m;
         return KartTutar;
     }

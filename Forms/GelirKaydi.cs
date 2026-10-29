@@ -134,7 +134,7 @@ namespace IsTakip
                 {
 
                     AracTürüId = arac.Id,
-                    OdemeYöntemiId = odeme.Id,
+                    OdemeYöntemiId =odeme.Id,
                     Id = _duzenlenecekKayit?.Id ?? 0,
                     YapılanIslem = txtYapilanIslem.Text.Trim(),
                     MusteriAdı = txtMüsteriAdi.Text,

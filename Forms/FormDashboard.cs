@@ -68,121 +68,129 @@ public partial class FormDashboard : Form
 
     private async Task GelirGrafikYukle()
     {
-        var veriler = await dashboardService.GetGelirListByDateRange();
-
-        chart1.Series.Clear();
-
-        var seri = chart1.Series.Add("Günlük Gelir Kalemi");
-
-        seri.ChartType = SeriesChartType.SplineArea;
-        seri.Color = Color.FromArgb(65, 38, 208, 170);
-        seri.BorderColor = Color.FromArgb(38, 208, 170);
-        seri.BorderWidth = 4;
-
-        seri.BackGradientStyle = GradientStyle.TopBottom;
-        seri.BackSecondaryColor = Color.FromArgb(10, 16, 25);
-
-        seri.MarkerStyle = MarkerStyle.Circle;
-        seri.MarkerSize = 9;
-        seri.MarkerColor = Color.FromArgb(38, 208, 170);
-        seri.MarkerBorderColor = Color.FromArgb(10, 16, 25);
-        seri.MarkerBorderWidth = 2;
-
-        seri["LineTension"] = "0.5";
-
-
-        foreach (var veri in veriler)
+        try
         {
-            int index = seri.Points.AddXY(
-                veri.date,
-                veri.count
-            );
+            var veriler = await dashboardService.GetGelirListByDateRange();
 
-            var point = seri.Points[index];
+            chart1.Series.Clear();
 
-            // Değeri noktanın üzerinde göster
-            if (veri.count > 0)
+            var seri = chart1.Series.Add("Günlük Gelir Kalemi");
+
+            seri.ChartType = SeriesChartType.SplineArea;
+            seri.Color = Color.FromArgb(65, 38, 208, 170);
+            seri.BorderColor = Color.FromArgb(38, 208, 170);
+            seri.BorderWidth = 4;
+
+            seri.BackGradientStyle = GradientStyle.TopBottom;
+            seri.BackSecondaryColor = Color.FromArgb(10, 16, 25);
+
+            seri.MarkerStyle = MarkerStyle.Circle;
+            seri.MarkerSize = 9;
+            seri.MarkerColor = Color.FromArgb(38, 208, 170);
+            seri.MarkerBorderColor = Color.FromArgb(10, 16, 25);
+            seri.MarkerBorderWidth = 2;
+
+            seri["LineTension"] = "0.5";
+
+
+            foreach (var veri in veriler)
             {
-                point.Label = veri.count.ToString();
-                point.LabelForeColor = Color.White;
-                point.Font = new Font(
-                    "Segoe UI", 11, FontStyle.Bold
+                int index = seri.Points.AddXY(
+                    veri.date,
+                    veri.count
                 );
+
+                var point = seri.Points[index];
+
+                // Değeri noktanın üzerinde göster
+                if (veri.count > 0)
+                {
+                    point.Label = veri.count.ToString();
+                    point.LabelForeColor = Color.White;
+                    point.Font = new Font(
+                        "Segoe UI", 11, FontStyle.Bold
+                    );
+                }
+
+                point.ToolTip =
+                    $"{veri.date}\nGelir İşlemi: {veri.count}";
             }
 
-            point.ToolTip =
-                $"{veri.date}\nGelir İşlemi: {veri.count}";
-        }
+            seri.IsValueShownAsLabel = true;
+            seri.LabelForeColor = Color.White;
+            seri.Font = new Font("Segoe UI", 11, FontStyle.Bold);
 
-        seri.IsValueShownAsLabel = true;
-        seri.LabelForeColor = Color.White;
-        seri.Font = new Font("Segoe UI", 11, FontStyle.Bold);
-
-        // 0 değerlerini gizle
-        foreach (var point in seri.Points)
-        {
-            if (point.YValues[0] == 0)
+            // 0 değerlerini gizle
+            foreach (var point in seri.Points)
             {
-                point.IsValueShownAsLabel = false;
-                point.Label = "";
+                if (point.YValues[0] == 0)
+                {
+                    point.IsValueShownAsLabel = false;
+                    point.Label = "";
+                }
             }
+            // Genel görünüm
+            chart1.BackColor = Color.FromArgb(16, 24, 39);
+            chart1.BorderlineWidth = 0;
+            chart1.AntiAliasing = AntiAliasingStyles.All;
+            chart1.TextAntiAliasingQuality =
+                TextAntiAliasingQuality.High;
+
+            var area = chart1.ChartAreas[0];
+
+            area.BackColor = Color.FromArgb(16, 24, 39);
+            area.BorderWidth = 0;
+
+            area.Position.Auto = false;
+            area.Position.X = 3;
+            area.Position.Y = 5;
+            area.Position.Width = 94;
+            area.Position.Height = 88;
+
+            // X Ekseni
+            area.AxisX.Interval = 1;
+            area.AxisX.LabelStyle.Angle = 0;
+            area.AxisX.LabelStyle.Font =
+                new Font("Segoe UI", 9);
+
+            area.AxisX.LabelStyle.ForeColor =
+                Color.FromArgb(150, 165, 190);
+
+            area.AxisX.LineColor = Color.Transparent;
+            area.AxisX.MajorTickMark.Enabled = false;
+            area.AxisX.MajorGrid.Enabled = false;
+            area.AxisX.IsMarginVisible = false;
+
+            // Y Ekseni
+            area.AxisY.Minimum = 0;
+            area.AxisY.LabelStyle.Font =
+                new Font("Segoe UI", 9);
+
+            area.AxisY.LabelStyle.ForeColor =
+                Color.FromArgb(150, 165, 190);
+
+            area.AxisY.LineColor = Color.Transparent;
+            area.AxisY.MajorTickMark.Enabled = false;
+
+            area.AxisY.MajorGrid.Enabled = true;
+            area.AxisY.MajorGrid.LineColor =
+                Color.FromArgb(42, 54, 73);
+
+            area.AxisY.MajorGrid.LineDashStyle =
+                ChartDashStyle.Dash;
+
+            // Legend gizle
+            chart1.Legends.Clear();
+
+            // Modern tooltip
+            chart1.GetToolTipText -= Chart1_GetToolTipText;
+            chart1.GetToolTipText += Chart1_GetToolTipText;
         }
-        // Genel görünüm
-        chart1.BackColor = Color.FromArgb(16, 24, 39);
-        chart1.BorderlineWidth = 0;
-        chart1.AntiAliasing = AntiAliasingStyles.All;
-        chart1.TextAntiAliasingQuality =
-            TextAntiAliasingQuality.High;
+        catch (Exception)
+        {
 
-        var area = chart1.ChartAreas[0];
-
-        area.BackColor = Color.FromArgb(16, 24, 39);
-        area.BorderWidth = 0;
-
-        area.Position.Auto = false;
-        area.Position.X = 3;
-        area.Position.Y = 5;
-        area.Position.Width = 94;
-        area.Position.Height = 88;
-
-        // X Ekseni
-        area.AxisX.Interval = 1;
-        area.AxisX.LabelStyle.Angle = 0;
-        area.AxisX.LabelStyle.Font =
-            new Font("Segoe UI", 9);
-
-        area.AxisX.LabelStyle.ForeColor =
-            Color.FromArgb(150, 165, 190);
-
-        area.AxisX.LineColor = Color.Transparent;
-        area.AxisX.MajorTickMark.Enabled = false;
-        area.AxisX.MajorGrid.Enabled = false;
-        area.AxisX.IsMarginVisible = false;
-
-        // Y Ekseni
-        area.AxisY.Minimum = 0;
-        area.AxisY.LabelStyle.Font =
-            new Font("Segoe UI", 9);
-
-        area.AxisY.LabelStyle.ForeColor =
-            Color.FromArgb(150, 165, 190);
-
-        area.AxisY.LineColor = Color.Transparent;
-        area.AxisY.MajorTickMark.Enabled = false;
-
-        area.AxisY.MajorGrid.Enabled = true;
-        area.AxisY.MajorGrid.LineColor =
-            Color.FromArgb(42, 54, 73);
-
-        area.AxisY.MajorGrid.LineDashStyle =
-            ChartDashStyle.Dash;
-
-        // Legend gizle
-        chart1.Legends.Clear();
-
-        // Modern tooltip
-        chart1.GetToolTipText -= Chart1_GetToolTipText;
-        chart1.GetToolTipText += Chart1_GetToolTipText;
+            throw;
+        }
     }
 
     private void Chart1_GetToolTipText(

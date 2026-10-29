@@ -101,7 +101,7 @@ namespace IsTakip.Forms
             var dto = new GiderDto
             {
                 GiderKategoriId = giderKategori.Id,
-                OdemeYöntemiId = odeme.Id,
+                OdemeYöntemiId = Convert.ToInt32(odeme.Id),
                 Id = _duzenlenecekKayit?.Id ?? 0,
                 Aciklama = txtGiderAciklama.Text.Trim(),
                 Tutar = tutar,

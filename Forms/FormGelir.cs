@@ -26,7 +26,7 @@ public partial class FormGelİr : Form
     }
     private async Task GetGelirOzetleri()
     {
-        var sonuc = await _gelirService.GetSayfaliGelirler(AktifSayfa, _SayfaBasinaGosterim);
+        var sonuc = await _gelirService.GetSayfaliGelirler(new GelirFiltreDto { sayfaNumarasi = AktifSayfa, sayfaBasinaKayit = _SayfaBasinaGosterim });
         kryptonDataGridView1.DataSource = sonuc.Kayitlar;
         toplamSayfa = (int)Math.Ceiling((double)sonuc.ToplamKayitSayisi / _SayfaBasinaGosterim);
         if (toplamSayfa == 0) toplamSayfa = 1;
@@ -196,10 +196,10 @@ public partial class FormGelİr : Form
         else if (sutunAdi == "colDuzenle")
         {
 
-            var response = await GelirRepository.GetSayfaliGelirler(AktifSayfa, _SayfaBasinaGosterim);
+            var sonuc = await _gelirService.GetSayfaliGelirler(new GelirFiltreDto { sayfaNumarasi = AktifSayfa, sayfaBasinaKayit = _SayfaBasinaGosterim });
 
 
-            List<GelirListeDto> aa = response.Kayitlar;
+            List<GelirListeDto> aa = sonuc.Kayitlar;
 
             var kayit = aa.FirstOrDefault(x => x.Id == gelirId);
 

@@ -94,6 +94,7 @@ public class GiderService
         return (kayitlar, toplamKayitSayisi);
     }
 
+
     public async Task<bool> GiderEkle(GiderDto dto)
     {
         var gider = new Gider
