@@ -1,4 +1,4 @@
-﻿ 
+﻿
 namespace IsTakip.DTO;
 
 public class AracTipiDto

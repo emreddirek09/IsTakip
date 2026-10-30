@@ -46,8 +46,8 @@ namespace IsTakip.Forms
             kryptonLabel6 = new KryptonLabel();
             kryptonLabel8 = new KryptonLabel();
             kryptonLabel10 = new KryptonLabel();
-            kryptonTextBox3 = new KryptonTextBox();
-            btnGiderOdemeYontemi = new KryptonComboBox();
+            txtGiderIcerik = new KryptonTextBox();
+            comboGiderOdemeYontemi = new KryptonComboBox();
             comboGiderTuru = new KryptonComboBox();
             kryptonPanel1 = new KryptonPanel();
             lblSayfaBilgi = new KryptonLabel();
@@ -74,7 +74,7 @@ namespace IsTakip.Forms
             kryptonPanel6.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)giderPanelFiltre).BeginInit();
             giderPanelFiltre.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)btnGiderOdemeYontemi).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)comboGiderOdemeYontemi).BeginInit();
             ((System.ComponentModel.ISupportInitialize)comboGiderTuru).BeginInit();
             ((System.ComponentModel.ISupportInitialize)kryptonPanel1).BeginInit();
             kryptonPanel1.SuspendLayout();
@@ -213,8 +213,8 @@ namespace IsTakip.Forms
             giderPanelFiltre.Controls.Add(kryptonLabel6);
             giderPanelFiltre.Controls.Add(kryptonLabel8);
             giderPanelFiltre.Controls.Add(kryptonLabel10);
-            giderPanelFiltre.Controls.Add(kryptonTextBox3);
-            giderPanelFiltre.Controls.Add(btnGiderOdemeYontemi);
+            giderPanelFiltre.Controls.Add(txtGiderIcerik);
+            giderPanelFiltre.Controls.Add(comboGiderOdemeYontemi);
             giderPanelFiltre.Controls.Add(comboGiderTuru);
             giderPanelFiltre.Location = new Point(95, 164);
             giderPanelFiltre.Name = "giderPanelFiltre";
@@ -229,6 +229,7 @@ namespace IsTakip.Forms
             btnGiderTemizle.TabIndex = 11;
             btnGiderTemizle.Values.DropDownArrowColor = Color.Empty;
             btnGiderTemizle.Values.Text = "Temizle";
+            btnGiderTemizle.Click += btnGiderTemizle_Click;
             // 
             // btnGiderListele
             // 
@@ -238,6 +239,7 @@ namespace IsTakip.Forms
             btnGiderListele.TabIndex = 10;
             btnGiderListele.Values.DropDownArrowColor = Color.Empty;
             btnGiderListele.Values.Text = "Listele";
+            btnGiderListele.Click += btnGiderListele_Click;
             // 
             // kryptonLabel6
             // 
@@ -263,20 +265,20 @@ namespace IsTakip.Forms
             kryptonLabel10.TabIndex = 6;
             kryptonLabel10.Values.Text = "Gider Türü";
             // 
-            // kryptonTextBox3
+            // txtGiderIcerik
             // 
-            kryptonTextBox3.Location = new Point(500, 30);
-            kryptonTextBox3.Name = "kryptonTextBox3";
-            kryptonTextBox3.Size = new Size(180, 23);
-            kryptonTextBox3.TabIndex = 2;
+            txtGiderIcerik.Location = new Point(500, 30);
+            txtGiderIcerik.Name = "txtGiderIcerik";
+            txtGiderIcerik.Size = new Size(180, 23);
+            txtGiderIcerik.TabIndex = 2;
             // 
-            // btnGiderOdemeYontemi
+            // comboGiderOdemeYontemi
             // 
-            btnGiderOdemeYontemi.Location = new Point(250, 30);
-            btnGiderOdemeYontemi.Name = "btnGiderOdemeYontemi";
-            btnGiderOdemeYontemi.Size = new Size(180, 22);
-            btnGiderOdemeYontemi.StateCommon.ComboBox.Content.TextH = PaletteRelativeAlign.Near;
-            btnGiderOdemeYontemi.TabIndex = 1;
+            comboGiderOdemeYontemi.Location = new Point(250, 30);
+            comboGiderOdemeYontemi.Name = "comboGiderOdemeYontemi";
+            comboGiderOdemeYontemi.Size = new Size(180, 22);
+            comboGiderOdemeYontemi.StateCommon.ComboBox.Content.TextH = PaletteRelativeAlign.Near;
+            comboGiderOdemeYontemi.TabIndex = 1;
             // 
             // comboGiderTuru
             // 
@@ -448,7 +450,7 @@ namespace IsTakip.Forms
             ((System.ComponentModel.ISupportInitialize)giderPanelFiltre).EndInit();
             giderPanelFiltre.ResumeLayout(false);
             giderPanelFiltre.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)btnGiderOdemeYontemi).EndInit();
+            ((System.ComponentModel.ISupportInitialize)comboGiderOdemeYontemi).EndInit();
             ((System.ComponentModel.ISupportInitialize)comboGiderTuru).EndInit();
             ((System.ComponentModel.ISupportInitialize)kryptonPanel1).EndInit();
             kryptonPanel1.ResumeLayout(false);
@@ -495,10 +497,10 @@ namespace IsTakip.Forms
         private KryptonLabel kryptonLabel10;
         private KryptonTextBox kryptonTextBox1;
         private KryptonTextBox kryptonTextBox2;
-        private KryptonTextBox kryptonTextBox3;
+        private KryptonTextBox txtGiderIcerik;
         private KryptonComboBox kryptonComboBox1;
         private KryptonComboBox kryptonComboBox2;
-        private KryptonComboBox btnGiderOdemeYontemi;
+        private KryptonComboBox comboGiderOdemeYontemi;
         private KryptonComboBox comboGiderTuru;
     }
 }

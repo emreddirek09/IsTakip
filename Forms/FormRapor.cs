@@ -9,6 +9,7 @@ public partial class FormRapor : Form
 {
     private readonly ParametreService _parametreService = new ParametreService();
     private readonly GelirService _gelirService = new GelirService();
+    private readonly GiderService _giderService = new GiderService();
 
     private int _aktifSayfa = 1;
     private int _toplamSayfa = 1;
@@ -46,6 +47,30 @@ public partial class FormRapor : Form
             // Bu yüzden seçimi temizliyoruz.
             comboAracTuru.SelectedIndex = -1;
             comboOdemeTuru.SelectedIndex = -1;
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show("Filtre verileri yüklenirken hata oluştu:\n" + ex.Message,
+                "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+
+    private async Task GiderFiltreVerileriniYukle()
+    {
+        try
+        {
+            comboGiderTuru.DataSource = await _giderService.GetAllGiderKategorileri();
+            comboGiderTuru.DisplayMember = nameof(GiderKategoriDto.GiderKategoriName);
+            comboGiderTuru.ValueMember = nameof(GiderKategoriDto.Id);
+
+            comboGiderOdemeYontemi.DataSource = await _parametreService.GetAllOdemeTipleri();
+            comboGiderOdemeYontemi.DisplayMember = nameof(OdemeTipiDto.OdemeTipiName);
+            comboGiderOdemeYontemi.ValueMember = nameof(OdemeTipiDto.Id);
+
+            // DataSource atanınca ilk eleman otomatik seçilir ve filtre yanlışlıkla uygulanır.
+            // Bu yüzden seçimi temizliyoruz.
+            comboGiderTuru.SelectedIndex = -1;
+            comboGiderOdemeYontemi.SelectedIndex = -1;
         }
         catch (Exception ex)
         {
@@ -136,6 +161,67 @@ public partial class FormRapor : Form
         });
     }
 
+    private void GiderGridViewAyarla()
+    {
+        var grid = kryptonDataGridView1;
+
+        grid.AutoGenerateColumns = false;
+        grid.Columns.Clear();
+        grid.AllowUserToAddRows = false;
+        grid.AllowUserToDeleteRows = false;
+        grid.ReadOnly = true;
+        grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+        grid.MultiSelect = false;
+        grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+
+        grid.Columns.Add(new DataGridViewTextBoxColumn
+        {
+            Name = "colId",
+            HeaderText = "ID",
+            DataPropertyName = "Id",
+            Visible = false
+        });
+
+        grid.Columns.Add(new DataGridViewTextBoxColumn
+        {
+            Name = "colTarih",
+            HeaderText = "Tarih",
+            DataPropertyName = "OlusturmaTarihi",
+            DefaultCellStyle = { Format = "dd.MM.yyyy HH:mm" }
+        });
+
+        grid.Columns.Add(new DataGridViewTextBoxColumn
+        {
+            Name = "colGiderKategoriName",
+            HeaderText = "Gider Türü",
+            DataPropertyName = "GiderKategoriName"
+        });
+
+        grid.Columns.Add(new DataGridViewTextBoxColumn
+        {
+            Name = "colGiderAciklama",
+            HeaderText = "Gider Açıklaması",
+            DataPropertyName = "Aciklama"
+        });
+
+
+        grid.Columns.Add(new DataGridViewTextBoxColumn
+        {
+            Name = "colOdeme",
+            HeaderText = "Ödeme Yöntemi",
+            DataPropertyName = "OdemeYöntemiName"
+        });
+
+        grid.Columns.Add(new DataGridViewTextBoxColumn
+        {
+            Name = "colTutar",
+            HeaderText = "Tutar",
+            DataPropertyName = "Tutar",
+            DefaultCellStyle = { Format = "N2", Alignment = DataGridViewContentAlignment.MiddleRight },
+            FillWeight = 50
+        });
+    }
+
     // ===================== FİLTRE DTO =====================
     private GelirFiltreDto FiltreOlustur()
     {
@@ -148,6 +234,17 @@ public partial class FormRapor : Form
             MusteriAdi = string.IsNullOrWhiteSpace(txtMusteri.Text) ? null : txtMusteri.Text.Trim(),
             YapilanIslem = string.IsNullOrWhiteSpace(txtYapilanIslem.Text) ? null : txtYapilanIslem.Text.Trim(),
             Plaka = string.IsNullOrWhiteSpace(txtPlaka.Text) ? null : txtPlaka.Text.Trim()
+        };
+    }
+    private GiderDto GiderFiltreOlustur()
+    {
+        return new GiderDto
+        {
+            sayfaNumarasi = _aktifSayfa,
+            sayfaBasinaKayit = SayfaBasinaGosterim,
+            OdemeYöntemiId = comboGiderOdemeYontemi.SelectedIndex < 0 ? null : (int?)comboGiderOdemeYontemi.SelectedValue,
+            GiderKategoriId = comboGiderTuru.SelectedIndex < 0 ? null : (int?)comboGiderTuru.SelectedValue,
+            Aciklama = string.IsNullOrWhiteSpace(txtGiderIcerik.Text) ? null : txtGiderIcerik.Text.Trim()
         };
     }
 
@@ -180,6 +277,43 @@ public partial class FormRapor : Form
         catch (Exception ex)
         {
             MessageBox.Show("Gelir listesi alınırken hata oluştu:\n" + ex.Message,
+                "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+        finally
+        {
+            _yukleniyor = false;
+        }
+    }
+
+
+    private async Task GetGiderListesi()
+    {
+        if (_yukleniyor) return;
+        _yukleniyor = true;
+
+        try
+        {
+            var sonuc = await _giderService.GetAllWithDetails2(GiderFiltreOlustur());
+
+            kryptonDataGridView1.DataSource = sonuc.Kayitlar;
+
+            _toplamSayfa = (int)Math.Ceiling((double)sonuc.ToplamKayitSayisi / SayfaBasinaGosterim);
+            if (_toplamSayfa < 1) _toplamSayfa = 1;
+
+            // Filtre sonrası sayfa sayısı azaldıysa son sayfaya çek
+            if (_aktifSayfa > _toplamSayfa)
+            {
+                _aktifSayfa = _toplamSayfa;
+                _yukleniyor = false;
+                await GetGiderListesi();
+                return;
+            }
+
+            SayfaDurumunuGuncelle(sonuc.ToplamKayitSayisi);
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show("Gider listesi alınırken hata oluştu:\n" + ex.Message,
                 "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
         finally
@@ -233,32 +367,44 @@ public partial class FormRapor : Form
             await GetGelirListesi();
         }
     }
-
-    // Enter tuşuyla arama (txtMusteri, txtPlaka, txtYapilanIslem için KeyDown olayına bağla)
-    private async void FiltreTextBox_KeyDown(object sender, KeyEventArgs e)
-    {
-        if (e.KeyCode == Keys.Enter)
-        {
-            e.SuppressKeyPress = true;
-            _aktifSayfa = 1;
-            await GetGelirListesi();
-        }
-    }
+     
 
     // ===================== GELİR / GİDER PANEL GEÇİŞİ =====================
-    private void GelirPaneliniGoster()
+    private async void GelirPaneliniGoster()
     {
         gelirPanelFiltre.Visible = true;
         giderPanelFiltre.Visible = false;
+        GelirGridViewAyarla();
+        await FiltreVerileriniYukle(); 
+        await GetGelirListesi();
     }
 
-    private void GiderPaneliniGoster()
+    private async void GiderPaneliniGoster()
     {
         gelirPanelFiltre.Visible = false;
         giderPanelFiltre.Visible = true;
+
+        GiderGridViewAyarla();
+        await GiderFiltreVerileriniYukle();
+        await GetGiderListesi();
     }
 
     private void btnGelirRapor_Click(object sender, EventArgs e) => GelirPaneliniGoster();
 
     private void btnGiderRapor_Click(object sender, EventArgs e) => GiderPaneliniGoster();
+
+    private async void btnGiderListele_Click(object sender, EventArgs e)
+    {
+        await GetGiderListesi();
+    }
+
+    private async void btnGiderTemizle_Click(object sender, EventArgs e)
+    {
+        txtGiderIcerik.Clear(); 
+        comboGiderOdemeYontemi.SelectedIndex = -1;
+        comboGiderTuru.SelectedIndex = -1;
+
+        _aktifSayfa = 1; 
+
+    }
 }
