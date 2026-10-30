@@ -40,8 +40,18 @@ namespace IsTakip.Forms
             btnSonrakiSayfa = new KryptonButton();
             btnOncekiSayfa = new KryptonButton();
             kryptonPanel6 = new KryptonPanel();
+            giderPanelFiltre = new KryptonPanel();
+            btnGiderTemizle = new KryptonButton();
+            btnGiderListele = new KryptonButton();
+            kryptonLabel6 = new KryptonLabel();
+            kryptonLabel8 = new KryptonLabel();
+            kryptonLabel10 = new KryptonLabel();
+            kryptonTextBox3 = new KryptonTextBox();
+            btnGiderOdemeYontemi = new KryptonComboBox();
+            comboGiderTuru = new KryptonComboBox();
             kryptonPanel1 = new KryptonPanel();
-            kryptonPanel3 = new KryptonPanel();
+            lblSayfaBilgi = new KryptonLabel();
+            gelirPanelFiltre = new KryptonPanel();
             btnFiltreTemizle = new KryptonButton();
             btnListele = new KryptonButton();
             kryptonLabel9 = new KryptonLabel();
@@ -62,10 +72,14 @@ namespace IsTakip.Forms
             ((System.ComponentModel.ISupportInitialize)kryptonDataGridView1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)kryptonPanel6).BeginInit();
             kryptonPanel6.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)giderPanelFiltre).BeginInit();
+            giderPanelFiltre.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)btnGiderOdemeYontemi).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)comboGiderTuru).BeginInit();
             ((System.ComponentModel.ISupportInitialize)kryptonPanel1).BeginInit();
             kryptonPanel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)kryptonPanel3).BeginInit();
-            kryptonPanel3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)gelirPanelFiltre).BeginInit();
+            gelirPanelFiltre.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)comboOdemeTuru).BeginInit();
             ((System.ComponentModel.ISupportInitialize)comboAracTuru).BeginInit();
             SuspendLayout();
@@ -192,9 +206,91 @@ namespace IsTakip.Forms
             kryptonPanel6.StateNormal.Color1 = Color.MintCream;
             kryptonPanel6.TabIndex = 3;
             // 
+            // giderPanelFiltre
+            // 
+            giderPanelFiltre.Controls.Add(btnGiderTemizle);
+            giderPanelFiltre.Controls.Add(btnGiderListele);
+            giderPanelFiltre.Controls.Add(kryptonLabel6);
+            giderPanelFiltre.Controls.Add(kryptonLabel8);
+            giderPanelFiltre.Controls.Add(kryptonLabel10);
+            giderPanelFiltre.Controls.Add(kryptonTextBox3);
+            giderPanelFiltre.Controls.Add(btnGiderOdemeYontemi);
+            giderPanelFiltre.Controls.Add(comboGiderTuru);
+            giderPanelFiltre.Location = new Point(95, 164);
+            giderPanelFiltre.Name = "giderPanelFiltre";
+            giderPanelFiltre.Size = new Size(1507, 100);
+            giderPanelFiltre.TabIndex = 7;
+            // 
+            // btnGiderTemizle
+            // 
+            btnGiderTemizle.Location = new Point(1185, 0);
+            btnGiderTemizle.Name = "btnGiderTemizle";
+            btnGiderTemizle.Size = new Size(90, 25);
+            btnGiderTemizle.TabIndex = 11;
+            btnGiderTemizle.Values.DropDownArrowColor = Color.Empty;
+            btnGiderTemizle.Values.Text = "Temizle";
+            // 
+            // btnGiderListele
+            // 
+            btnGiderListele.Location = new Point(1185, 27);
+            btnGiderListele.Name = "btnGiderListele";
+            btnGiderListele.Size = new Size(90, 25);
+            btnGiderListele.TabIndex = 10;
+            btnGiderListele.Values.DropDownArrowColor = Color.Empty;
+            btnGiderListele.Values.Text = "Listele";
+            // 
+            // kryptonLabel6
+            // 
+            kryptonLabel6.Location = new Point(500, 3);
+            kryptonLabel6.Name = "kryptonLabel6";
+            kryptonLabel6.Size = new Size(39, 20);
+            kryptonLabel6.TabIndex = 8;
+            kryptonLabel6.Values.Text = "İçerik";
+            // 
+            // kryptonLabel8
+            // 
+            kryptonLabel8.Location = new Point(250, 3);
+            kryptonLabel8.Name = "kryptonLabel8";
+            kryptonLabel8.Size = new Size(99, 20);
+            kryptonLabel8.TabIndex = 7;
+            kryptonLabel8.Values.Text = "Ödeme Yöntemi";
+            // 
+            // kryptonLabel10
+            // 
+            kryptonLabel10.Location = new Point(1, 3);
+            kryptonLabel10.Name = "kryptonLabel10";
+            kryptonLabel10.Size = new Size(68, 20);
+            kryptonLabel10.TabIndex = 6;
+            kryptonLabel10.Values.Text = "Gider Türü";
+            // 
+            // kryptonTextBox3
+            // 
+            kryptonTextBox3.Location = new Point(500, 30);
+            kryptonTextBox3.Name = "kryptonTextBox3";
+            kryptonTextBox3.Size = new Size(180, 23);
+            kryptonTextBox3.TabIndex = 2;
+            // 
+            // btnGiderOdemeYontemi
+            // 
+            btnGiderOdemeYontemi.Location = new Point(250, 30);
+            btnGiderOdemeYontemi.Name = "btnGiderOdemeYontemi";
+            btnGiderOdemeYontemi.Size = new Size(180, 22);
+            btnGiderOdemeYontemi.StateCommon.ComboBox.Content.TextH = PaletteRelativeAlign.Near;
+            btnGiderOdemeYontemi.TabIndex = 1;
+            // 
+            // comboGiderTuru
+            // 
+            comboGiderTuru.Location = new Point(0, 30);
+            comboGiderTuru.Name = "comboGiderTuru";
+            comboGiderTuru.Size = new Size(180, 22);
+            comboGiderTuru.StateCommon.ComboBox.Content.TextH = PaletteRelativeAlign.Near;
+            comboGiderTuru.TabIndex = 0;
+            // 
             // kryptonPanel1
             // 
-            kryptonPanel1.Controls.Add(kryptonPanel3);
+            kryptonPanel1.Controls.Add(giderPanelFiltre);
+            kryptonPanel1.Controls.Add(lblSayfaBilgi);
+            kryptonPanel1.Controls.Add(gelirPanelFiltre);
             kryptonPanel1.Controls.Add(btnSonrakiSayfa);
             kryptonPanel1.Controls.Add(btnOncekiSayfa);
             kryptonPanel1.Controls.Add(kryptonPanel6);
@@ -205,24 +301,32 @@ namespace IsTakip.Forms
             kryptonPanel1.Size = new Size(1650, 945);
             kryptonPanel1.TabIndex = 2;
             // 
-            // kryptonPanel3
+            // lblSayfaBilgi
             // 
-            kryptonPanel3.Controls.Add(btnFiltreTemizle);
-            kryptonPanel3.Controls.Add(btnListele);
-            kryptonPanel3.Controls.Add(kryptonLabel9);
-            kryptonPanel3.Controls.Add(kryptonLabel5);
-            kryptonPanel3.Controls.Add(kryptonLabel7);
-            kryptonPanel3.Controls.Add(kryptonLabel3);
-            kryptonPanel3.Controls.Add(kryptonLabel2);
-            kryptonPanel3.Controls.Add(txtPlaka);
-            kryptonPanel3.Controls.Add(txtYapilanIslem);
-            kryptonPanel3.Controls.Add(txtMusteri);
-            kryptonPanel3.Controls.Add(comboOdemeTuru);
-            kryptonPanel3.Controls.Add(comboAracTuru);
-            kryptonPanel3.Location = new Point(95, 164);
-            kryptonPanel3.Name = "kryptonPanel3";
-            kryptonPanel3.Size = new Size(1507, 100);
-            kryptonPanel3.TabIndex = 6;
+            lblSayfaBilgi.Location = new Point(1401, 883);
+            lblSayfaBilgi.Name = "lblSayfaBilgi";
+            lblSayfaBilgi.Size = new Size(6, 2);
+            lblSayfaBilgi.TabIndex = 7;
+            lblSayfaBilgi.Values.Text = "";
+            // 
+            // gelirPanelFiltre
+            // 
+            gelirPanelFiltre.Controls.Add(btnFiltreTemizle);
+            gelirPanelFiltre.Controls.Add(btnListele);
+            gelirPanelFiltre.Controls.Add(kryptonLabel9);
+            gelirPanelFiltre.Controls.Add(kryptonLabel5);
+            gelirPanelFiltre.Controls.Add(kryptonLabel7);
+            gelirPanelFiltre.Controls.Add(kryptonLabel3);
+            gelirPanelFiltre.Controls.Add(kryptonLabel2);
+            gelirPanelFiltre.Controls.Add(txtPlaka);
+            gelirPanelFiltre.Controls.Add(txtYapilanIslem);
+            gelirPanelFiltre.Controls.Add(txtMusteri);
+            gelirPanelFiltre.Controls.Add(comboOdemeTuru);
+            gelirPanelFiltre.Controls.Add(comboAracTuru);
+            gelirPanelFiltre.Location = new Point(95, 164);
+            gelirPanelFiltre.Name = "gelirPanelFiltre";
+            gelirPanelFiltre.Size = new Size(1507, 100);
+            gelirPanelFiltre.TabIndex = 6;
             // 
             // btnFiltreTemizle
             // 
@@ -341,11 +445,17 @@ namespace IsTakip.Forms
             ((System.ComponentModel.ISupportInitialize)kryptonDataGridView1).EndInit();
             ((System.ComponentModel.ISupportInitialize)kryptonPanel6).EndInit();
             kryptonPanel6.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)giderPanelFiltre).EndInit();
+            giderPanelFiltre.ResumeLayout(false);
+            giderPanelFiltre.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)btnGiderOdemeYontemi).EndInit();
+            ((System.ComponentModel.ISupportInitialize)comboGiderTuru).EndInit();
             ((System.ComponentModel.ISupportInitialize)kryptonPanel1).EndInit();
             kryptonPanel1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)kryptonPanel3).EndInit();
-            kryptonPanel3.ResumeLayout(false);
-            kryptonPanel3.PerformLayout();
+            kryptonPanel1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)gelirPanelFiltre).EndInit();
+            gelirPanelFiltre.ResumeLayout(false);
+            gelirPanelFiltre.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)comboOdemeTuru).EndInit();
             ((System.ComponentModel.ISupportInitialize)comboAracTuru).EndInit();
             ResumeLayout(false);
@@ -360,7 +470,7 @@ namespace IsTakip.Forms
         private Krypton.Toolkit.KryptonButton btnOncekiSayfa;
         private Krypton.Toolkit.KryptonPanel kryptonPanel6;
         private Krypton.Toolkit.KryptonPanel kryptonPanel1;
-        private Krypton.Toolkit.KryptonPanel kryptonPanel3;
+        private Krypton.Toolkit.KryptonPanel gelirPanelFiltre;
         private Krypton.Toolkit.KryptonComboBox comboAracTuru;
         private Krypton.Toolkit.KryptonComboBox comboOdemeTuru;
         private Krypton.Toolkit.KryptonTextBox txtMusteri;
@@ -375,5 +485,20 @@ namespace IsTakip.Forms
         private Krypton.Toolkit.KryptonLabel kryptonLabel3;
         private Krypton.Toolkit.KryptonButton btnGelirRapor;
         private Krypton.Toolkit.KryptonButton btnGiderRapor;
+        private KryptonPanel giderPanelFiltre;
+        private KryptonButton btnGiderTemizle;
+        private KryptonButton btnGiderListele;
+        private KryptonLabel lblSayfaBilgi;
+        private KryptonLabel kryptonLabel4;
+        private KryptonLabel kryptonLabel6;
+        private KryptonLabel kryptonLabel8;
+        private KryptonLabel kryptonLabel10;
+        private KryptonTextBox kryptonTextBox1;
+        private KryptonTextBox kryptonTextBox2;
+        private KryptonTextBox kryptonTextBox3;
+        private KryptonComboBox kryptonComboBox1;
+        private KryptonComboBox kryptonComboBox2;
+        private KryptonComboBox btnGiderOdemeYontemi;
+        private KryptonComboBox comboGiderTuru;
     }
 }
