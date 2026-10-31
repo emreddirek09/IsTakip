@@ -1,6 +1,6 @@
 ﻿namespace IsTakip.Forms
 {
-    partial class DashboardForm
+    partial class FormLoading
     {
         /// <summary>
         /// Required designer variable.
@@ -30,14 +30,13 @@
         {
             SuspendLayout();
             // 
-            // DashboardForm
+            // FormLoading
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1436, 703);
-            Name = "DashboardForm";
-            Text = "DashboardForm";
-            Load += DashboardForm_Load;
+            ClientSize = new Size(800, 450);
+            Name = "FormLoading";
+            Text = "FormLoading"; 
             ResumeLayout(false);
         }
 

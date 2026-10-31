@@ -16,7 +16,7 @@ public partial class FormGelİr : Form
     private readonly GelirService _gelirService = new GelirService();
     private readonly DbSet<Gelir> _gelirler;
     private int AktifSayfa = 1;
-    private int _SayfaBasinaGosterim = 10;
+    private int _SayfaBasinaGosterim = 15;
     private int toplamSayfa = 1;
     private async void FormGelir_Load(object sender, EventArgs e)
     {
@@ -24,15 +24,19 @@ public partial class FormGelİr : Form
         GridViewAyarla();
         await GetGelirOzetleri();
     }
+    private void SayfaDurumunuGuncelle(int toplamKayit)
+    {
+        btnOncekiSayfa.Enabled = AktifSayfa > 1;
+        btnSonrakiSayfa.Enabled = AktifSayfa < toplamSayfa;
+        lblToplamKayit.Text = $"Sayfa {AktifSayfa} / {toplamSayfa}   (Toplam {toplamKayit} kayıt)";
+    }
     private async Task GetGelirOzetleri()
     {
         var sonuc = await _gelirService.GetSayfaliGelirler(new GelirFiltreDto { sayfaNumarasi = AktifSayfa, sayfaBasinaKayit = _SayfaBasinaGosterim });
         kryptonDataGridView1.DataSource = sonuc.Kayitlar;
         toplamSayfa = (int)Math.Ceiling((double)sonuc.ToplamKayitSayisi / _SayfaBasinaGosterim);
         if (toplamSayfa == 0) toplamSayfa = 1;
-
-        lblToplamKayit.Text = sonuc.ToplamKayitSayisi.ToString();
-
+        SayfaDurumunuGuncelle(sonuc.ToplamKayitSayisi);
         lblTumGelir.Text =
             $"{await _gelirService.TumGelir():0} ₺";
 

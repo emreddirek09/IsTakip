@@ -1,6 +1,6 @@
 ﻿using IsTakip.Context;
 using IsTakip.Forms;
-using Krypton.Toolkit; 
+using Krypton.Toolkit;
 using System.Reflection;
 
 namespace IsTakip
@@ -56,7 +56,7 @@ namespace IsTakip
         public AnaForm()
         {
             try
-            {  
+            {
                 InitializeComponent();
                 ConfigureRendering();
                 ConfigureTheme();
@@ -64,18 +64,18 @@ namespace IsTakip
                 ConfigureHamburgerButton();
 
             }
-            catch (Exception ex) 
+            catch (Exception ex)
             {
-                MessageBox.Show($"Uygulama başlatılırken bir hata oluştu: {ex.Message}", "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);   
+                MessageBox.Show($"Uygulama başlatılırken bir hata oluştu: {ex.Message}", "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-           
+
         }
 
         // =========================================================
         // FLICKER REDUCTION
         // =========================================================
 
-       
+
         private void ConfigureRendering()
         {
             SetStyle(
@@ -817,7 +817,13 @@ namespace IsTakip
 
                 return;
             }
-
+            if (childForm.Text == "Dashboard}")
+            {
+                foreach (var item in GetAllMenuButtons())
+                {
+                    item.Enabled = false;  // burada butonları devre dışı bırakmak istedim, grafik verileri yüklenirken kullanıcı başka bir menüye geçemesin diye
+                }
+            }
             contentHost.SuspendLayout();
 
             try
@@ -868,6 +874,7 @@ namespace IsTakip
         {
             if (_activeChildForm == null)
                 return;
+
 
             Form oldForm =
                 _activeChildForm;
@@ -1093,6 +1100,19 @@ namespace IsTakip
             {
                 button.Width = sidebar.Width;
             }
+        }
+
+        private KryptonButton[] GetAllMenuButtons()
+        {
+            return new KryptonButton[]
+            {
+        btnDashboard,
+        btnGelir,
+        btnGider,
+        btnRapor,
+        btnIletisim,
+        btnCikis
+            };
         }
     }
 }

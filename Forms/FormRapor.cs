@@ -323,7 +323,6 @@ public partial class FormRapor : Form
     }
 
     // Sayfa butonlarını ve bilgi etiketini günceller
-    // NOT: Forma "lblSayfaBilgi" adında bir Label eklemelisin.
     private void SayfaDurumunuGuncelle(int toplamKayit)
     {
         btnOncekiSayfa.Enabled = _aktifSayfa > 1;
@@ -367,7 +366,7 @@ public partial class FormRapor : Form
             await GetGelirListesi();
         }
     }
-     
+
 
     // ===================== GELİR / GİDER PANEL GEÇİŞİ =====================
     private async void GelirPaneliniGoster()
@@ -375,7 +374,7 @@ public partial class FormRapor : Form
         gelirPanelFiltre.Visible = true;
         giderPanelFiltre.Visible = false;
         GelirGridViewAyarla();
-        await FiltreVerileriniYukle(); 
+        await FiltreVerileriniYukle();
         await GetGelirListesi();
     }
 
@@ -400,11 +399,12 @@ public partial class FormRapor : Form
 
     private async void btnGiderTemizle_Click(object sender, EventArgs e)
     {
-        txtGiderIcerik.Clear(); 
+        txtGiderIcerik.Clear();
         comboGiderOdemeYontemi.SelectedIndex = -1;
         comboGiderTuru.SelectedIndex = -1;
 
-        _aktifSayfa = 1; 
+        _aktifSayfa = 1;
 
+        await GetGiderListesi();
     }
 }
