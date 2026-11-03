@@ -407,6 +407,11 @@ namespace IsTakip
             );
 
             ConfigureMenuButton(
+               btnBilgisayarım,
+               "💻     Bilgisayarım"
+           );
+
+            ConfigureMenuButton(
                 btnIletisim,
                 "☎     İletişim"
             );
@@ -703,6 +708,7 @@ namespace IsTakip
             btnGider.Text = "−";
             btnRapor.Text = "▥";
             btnIletisim.Text = "☎";
+            btnBilgisayarım.Text = "💻";
             btnCikis.Text = "↪";
 
             UpdateSidebarButtonWidths();
@@ -733,6 +739,9 @@ namespace IsTakip
             btnIletisim.Text =
                 "☎     İletişim";
 
+            btnBilgisayarım.Text =
+                "💻    Bilgisayarım";
+
             btnCikis.Text =
                 "↪     Çıkış";
 
@@ -756,6 +765,7 @@ namespace IsTakip
         btnGider,
         btnRapor,
         btnIletisim,
+        btnBilgisayarım,
         btnCikis
     };
 
@@ -780,6 +790,7 @@ namespace IsTakip
                 btnGider,
                 btnRapor,
                 btnIletisim,
+                btnBilgisayarım,
                 btnCikis
             };
 
@@ -817,13 +828,9 @@ namespace IsTakip
 
                 return;
             }
-            if (childForm.Text == "Dashboard}")
-            {
-                foreach (var item in GetAllMenuButtons())
-                {
-                    item.Enabled = false;  // burada butonları devre dışı bırakmak istedim, grafik verileri yüklenirken kullanıcı başka bir menüye geçemesin diye
-                }
-            }
+
+
+
             contentHost.SuspendLayout();
 
             try
@@ -1020,7 +1027,27 @@ namespace IsTakip
                 new FormRapor()
             );
         }
+        // =========================================================
+        // BİLGİSAYARIM
+        // =========================================================
 
+        private void btnBilgisayarım_Click(
+            object sender,
+            EventArgs e)
+        {
+            SelectMenuButton(
+                btnBilgisayarım
+            );
+
+            SetPageTitle(
+                "Bilgisayarım",
+                "Bilgisayar bilgileri ve ayarlar"
+            );
+
+            OpenChildForm(
+                new FormBilgisayarım()
+            );
+        }
         // =========================================================
         // İLETİŞİM
         // =========================================================
@@ -1093,6 +1120,7 @@ namespace IsTakip
                 btnGider,
                 btnRapor,
                 btnIletisim,
+                btnBilgisayarım,
                 btnCikis
             };
 
@@ -1102,17 +1130,6 @@ namespace IsTakip
             }
         }
 
-        private KryptonButton[] GetAllMenuButtons()
-        {
-            return new KryptonButton[]
-            {
-        btnDashboard,
-        btnGelir,
-        btnGider,
-        btnRapor,
-        btnIletisim,
-        btnCikis
-            };
-        }
+         
     }
 }
