@@ -18,6 +18,12 @@ public partial class FormBilgisayarım : Form
 
     private void BilgisayarimHakkinda_Load()
     {
+        ProcessStartInfo startInfo = new ProcessStartInfo
+        {
+            FileName = Environment.ProcessPath, // .NET Core / .NET 5+ için
+            Verb = "runas",   //admin yetkisi ile çalıştırmak için
+            UseShellExecute = true
+        };
 
         DataTable table = new DataTable();
         table.Columns.Add("Özellik");

@@ -12,7 +12,8 @@ namespace IsTakip
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            tabControl1.Dock = DockStyle.Fill;  // TabControl'ü formun tamamını kaplayacak şekilde ayarla  
+            // Yeni düzen kendi içinde dock edilmiş paneller kullanıyor;
+            // önceki tabControl1'e ihtiyaç kalmadı.
         }
 
         private string comboBoxUserName = "Emre";

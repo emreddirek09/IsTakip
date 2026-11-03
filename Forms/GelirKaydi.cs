@@ -80,6 +80,7 @@ namespace IsTakip
             txtTutar.Text = string.Empty;
             comboAracTuru.SelectedIndex = -1;
             comboOdemeTipi.SelectedIndex = -1;
+            txtMusteriAdres.Text = string.Empty;
         }
 
         private async Task KayitIslemi(bool islem)
@@ -143,7 +144,8 @@ namespace IsTakip
                     MusteriHakkinda = txtMüsteriHakkinda.Text.Trim(),
                     Tutar = tutar,
                     MusteriId = _musteriBilgileri?.MusteriBilgileriId ?? 0,
-                    OlusturmaTarihi = DateTime.Now
+                    OlusturmaTarihi = DateTime.Now,
+                    MusteriAdres = txtMusteriAdres.Text.Trim()
                 };
 
 

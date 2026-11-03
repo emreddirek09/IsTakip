@@ -9,6 +9,7 @@ public class GelirFiltreDto
     public string MusteriAdi { get; set; } = string.Empty;
     public int? AracTuru { get; set; } = null;
     public int? OdemeYontemi { get; set; } = null;
+    public string OdemeYontemiAd { get; set; } = string.Empty;
     public string YapilanIslem { get; set; } = string.Empty;
     public string Plaka { get; set; } = string.Empty;
 }

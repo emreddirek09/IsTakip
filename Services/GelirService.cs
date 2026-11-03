@@ -2,6 +2,7 @@
 using IsTakip.DTO;
 using IsTakip.Entities;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Graph.Drives.Item.Items.Item.Workbook.Functions.IsNumber;
 
 namespace IsTakip.Repositories;
 
@@ -20,8 +21,8 @@ public class GelirService
         _gelirler = _context.Gelirler;
         _musteriHakkindas = _context.MusteriHakkindalar;
     }
- 
-     public async Task<(List<GelirListeDto> Kayitlar, int ToplamKayitSayisi)> GetSayfaliGelirler(GelirFiltreDto filtreDto)
+
+    public async Task<(List<GelirListeDto> Kayitlar, int ToplamKayitSayisi)> GetSayfaliGelirler(GelirFiltreDto filtreDto)
     {
         var query = _gelirler
             .AsNoTracking()
@@ -112,7 +113,7 @@ public class GelirService
 
         return (kayitlar, toplamKayitSayisi);
     }
-    
+
 
 
     public async Task Delete(int id)
@@ -148,13 +149,13 @@ public class GelirService
     {
         var musteri = await GetByMusteri(dto.MusteriAdı, dto.MusteriTelefon); //burada sorgulama sırasında musteri bilgileri yoksa yeni müşteri ekleniyor. Eğer müşteri bilgileri varsa mevcut müşteri kullanılıyor. AsNoTracking yapıyoruz
 
-        if (musteri is null)
+        if (musteri == null)
         {
             musteri = new MusteriBilgileri
             {
                 MusteriAdı = dto.MusteriAdı,
                 MusteriTelefon = dto.MusteriTelefon,
-                MusteriAdres = "adres"
+                MusteriAdres = dto.MusteriAdres
             };
 
             var res = await _musteriler.AddAsync(musteri);
@@ -175,11 +176,14 @@ public class GelirService
 
         await _gelirler.AddAsync(gelir);
 
-        await _musteriHakkindas.AddAsync(new MusteriHakkinda
+        if (!string.IsNullOrEmpty(dto.MusteriHakkinda))
         {
-            MusteriId = musteri.MusteriBilgileriId,
-            MusteriHakkindaBilgi = dto.MusteriHakkinda
-        });
+            await _musteriHakkindas.AddAsync(new MusteriHakkinda
+            {
+                MusteriId = musteri.MusteriBilgileriId,
+                MusteriHakkindaBilgi = dto.MusteriHakkinda
+            });
+        }
 
         var sonuc = await _context.SaveChangesAsync();
         return sonuc > 0;

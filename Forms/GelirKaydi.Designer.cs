@@ -55,6 +55,8 @@
             kryptonLabel2 = new Krypton.Toolkit.KryptonLabel();
             kryptonButton1 = new Krypton.Toolkit.KryptonButton();
             kryptonLabel1 = new Krypton.Toolkit.KryptonLabel();
+            txtMusteriAdres = new Krypton.Toolkit.KryptonRichTextBox();
+            kryptonLabel10 = new Krypton.Toolkit.KryptonLabel();
             ((System.ComponentModel.ISupportInitialize)kryptonPanel1).BeginInit();
             kryptonPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)kryptonPanel3).BeginInit();
@@ -70,10 +72,10 @@
             // 
             kryptonPanel1.Controls.Add(kryptonPanel3);
             kryptonPanel1.Controls.Add(kryptonPanel2);
-            kryptonPanel1.Location = new Point(4, 5);
-            kryptonPanel1.Margin = new Padding(4, 5, 4, 5);
+            kryptonPanel1.Location = new Point(4, 4);
+            kryptonPanel1.Margin = new Padding(4, 4, 4, 4);
             kryptonPanel1.Name = "kryptonPanel1";
-            kryptonPanel1.Size = new Size(592, 1000);
+            kryptonPanel1.Size = new Size(518, 750);
             kryptonPanel1.StateCommon.Color1 = Color.FromArgb(237, 229, 217);
             kryptonPanel1.StateCommon.Color2 = Color.FromArgb(255, 224, 192);
             kryptonPanel1.TabIndex = 0;
@@ -85,9 +87,9 @@
             kryptonPanel3.Controls.Add(kryptonPictureBox1);
             kryptonPanel3.Dock = DockStyle.Top;
             kryptonPanel3.Location = new Point(0, 0);
-            kryptonPanel3.Margin = new Padding(4, 5, 4, 5);
+            kryptonPanel3.Margin = new Padding(4, 4, 4, 4);
             kryptonPanel3.Name = "kryptonPanel3";
-            kryptonPanel3.Size = new Size(592, 154);
+            kryptonPanel3.Size = new Size(518, 116);
             kryptonPanel3.StateDisabled.Color1 = Color.FromArgb(0, 0, 192);
             kryptonPanel3.StateNormal.Color1 = Color.FromArgb(0, 0, 64);
             kryptonPanel3.TabIndex = 3;
@@ -95,11 +97,11 @@
             // kryptonLabel8
             // 
             kryptonLabel8.LabelStyle = Krypton.Toolkit.LabelStyle.NormalControl;
-            kryptonLabel8.Location = new Point(197, 91);
-            kryptonLabel8.Margin = new Padding(4, 5, 4, 5);
+            kryptonLabel8.Location = new Point(172, 68);
+            kryptonLabel8.Margin = new Padding(4, 4, 4, 4);
             kryptonLabel8.Name = "kryptonLabel8";
             kryptonLabel8.PaletteMode = Krypton.Toolkit.PaletteMode.SparklePurple;
-            kryptonLabel8.Size = new Size(260, 26);
+            kryptonLabel8.Size = new Size(209, 21);
             kryptonLabel8.StateCommon.LongText.Color1 = Color.White;
             kryptonLabel8.StateCommon.LongText.Color2 = Color.White;
             kryptonLabel8.StateCommon.ShortText.Color1 = Color.White;
@@ -115,11 +117,11 @@
             // lblYapılanIslem
             // 
             lblYapılanIslem.LabelStyle = Krypton.Toolkit.LabelStyle.TitlePanel;
-            lblYapılanIslem.Location = new Point(165, 14);
-            lblYapılanIslem.Margin = new Padding(4, 5, 4, 5);
+            lblYapılanIslem.Location = new Point(144, 10);
+            lblYapılanIslem.Margin = new Padding(4, 4, 4, 4);
             lblYapılanIslem.Name = "lblYapılanIslem";
             lblYapılanIslem.PaletteMode = Krypton.Toolkit.PaletteMode.ProfessionalSystem;
-            lblYapılanIslem.Size = new Size(289, 54);
+            lblYapılanIslem.Size = new Size(233, 44);
             lblYapılanIslem.StateCommon.LongText.Color1 = Color.White;
             lblYapılanIslem.StateCommon.LongText.Color2 = Color.White;
             lblYapılanIslem.StateCommon.LongText.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Bold, GraphicsUnit.Point, 162);
@@ -134,15 +136,17 @@
             // kryptonPictureBox1
             // 
             kryptonPictureBox1.Image = (Image)resources.GetObject("kryptonPictureBox1.Image");
-            kryptonPictureBox1.Location = new Point(29, 9);
-            kryptonPictureBox1.Margin = new Padding(4, 5, 4, 5);
+            kryptonPictureBox1.Location = new Point(25, 7);
+            kryptonPictureBox1.Margin = new Padding(4, 4, 4, 4);
             kryptonPictureBox1.Name = "kryptonPictureBox1";
-            kryptonPictureBox1.Size = new Size(128, 140);
+            kryptonPictureBox1.Size = new Size(112, 105);
             kryptonPictureBox1.TabIndex = 0;
             kryptonPictureBox1.TabStop = false;
             // 
             // kryptonPanel2
             // 
+            kryptonPanel2.Controls.Add(txtMusteriAdres);
+            kryptonPanel2.Controls.Add(kryptonLabel10);
             kryptonPanel2.Controls.Add(btnGelirKaydiUpdate);
             kryptonPanel2.Controls.Add(comboOdemeTipi);
             kryptonPanel2.Controls.Add(comboAracTuru);
@@ -162,10 +166,10 @@
             kryptonPanel2.Controls.Add(kryptonLabel3);
             kryptonPanel2.Controls.Add(kryptonLabel2);
             kryptonPanel2.Controls.Add(kryptonButton1);
-            kryptonPanel2.Location = new Point(29, 177);
-            kryptonPanel2.Margin = new Padding(4, 5, 4, 5);
+            kryptonPanel2.Location = new Point(25, 133);
+            kryptonPanel2.Margin = new Padding(4, 4, 4, 4);
             kryptonPanel2.Name = "kryptonPanel2";
-            kryptonPanel2.Size = new Size(547, 818);
+            kryptonPanel2.Size = new Size(479, 614);
             kryptonPanel2.StateCommon.Color1 = Color.FromArgb(255, 224, 192);
             kryptonPanel2.TabIndex = 2;
             // 
@@ -176,11 +180,11 @@
             btnGelirKaydiUpdate.ButtonStyle = Krypton.Toolkit.ButtonStyle.Alternate;
             btnGelirKaydiUpdate.DialogResult = DialogResult.Cancel;
             btnGelirKaydiUpdate.IsSelectable = false;
-            btnGelirKaydiUpdate.Location = new Point(395, 755);
-            btnGelirKaydiUpdate.Margin = new Padding(4, 5, 4, 5);
+            btnGelirKaydiUpdate.Location = new Point(346, 566);
+            btnGelirKaydiUpdate.Margin = new Padding(4, 4, 4, 4);
             btnGelirKaydiUpdate.Name = "btnGelirKaydiUpdate";
             btnGelirKaydiUpdate.PaletteMode = Krypton.Toolkit.PaletteMode.Microsoft365BlueLightMode;
-            btnGelirKaydiUpdate.Size = new Size(90, 26);
+            btnGelirKaydiUpdate.Size = new Size(90, 25);
             btnGelirKaydiUpdate.StateDisabled.Border.Color1 = Color.Yellow;
             btnGelirKaydiUpdate.StateDisabled.Border.Color2 = Color.FromArgb(255, 255, 192);
             btnGelirKaydiUpdate.StatePressed.Border.Color1 = Color.Red;
@@ -191,29 +195,31 @@
             // 
             // comboOdemeTipi
             // 
-            comboOdemeTipi.Location = new Point(45, 295);
+            comboOdemeTipi.Location = new Point(39, 221);
+            comboOdemeTipi.Margin = new Padding(3, 2, 3, 2);
             comboOdemeTipi.Name = "comboOdemeTipi";
-            comboOdemeTipi.Size = new Size(228, 26);
+            comboOdemeTipi.Size = new Size(200, 22);
             comboOdemeTipi.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
             comboOdemeTipi.TabIndex = 23;
             comboOdemeTipi.UseWaitCursor = true;
             // 
             // comboAracTuru
             // 
-            comboAracTuru.Location = new Point(45, 100);
+            comboAracTuru.Location = new Point(39, 75);
+            comboAracTuru.Margin = new Padding(3, 2, 3, 2);
             comboAracTuru.Name = "comboAracTuru";
-            comboAracTuru.Size = new Size(470, 26);
+            comboAracTuru.Size = new Size(411, 22);
             comboAracTuru.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
             comboAracTuru.TabIndex = 22;
             // 
             // lblMusteriTelefon
             // 
             lblMusteriTelefon.LabelStyle = Krypton.Toolkit.LabelStyle.NormalControl;
-            lblMusteriTelefon.Location = new Point(287, 338);
-            lblMusteriTelefon.Margin = new Padding(4, 5, 4, 5);
+            lblMusteriTelefon.Location = new Point(251, 254);
+            lblMusteriTelefon.Margin = new Padding(4, 4, 4, 4);
             lblMusteriTelefon.Name = "lblMusteriTelefon";
             lblMusteriTelefon.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007BlueDarkMode;
-            lblMusteriTelefon.Size = new Size(144, 27);
+            lblMusteriTelefon.Size = new Size(122, 27);
             lblMusteriTelefon.StateCommon.LongText.Font = new Font("Arial", 9F, FontStyle.Bold, GraphicsUnit.Point, 162);
             lblMusteriTelefon.TabIndex = 21;
             lblMusteriTelefon.Values.Image = (Image)resources.GetObject("lblMusteriTelefon.Values.Image");
@@ -221,10 +227,10 @@
             // 
             // txtMusteriTelefon
             // 
-            txtMusteriTelefon.Location = new Point(287, 389);
-            txtMusteriTelefon.Margin = new Padding(4, 5, 4, 5);
+            txtMusteriTelefon.Location = new Point(251, 292);
+            txtMusteriTelefon.Margin = new Padding(4, 4, 4, 4);
             txtMusteriTelefon.Name = "txtMusteriTelefon";
-            txtMusteriTelefon.Size = new Size(228, 27);
+            txtMusteriTelefon.Size = new Size(200, 23);
             txtMusteriTelefon.TabIndex = 20;
             // 
             // btnGelirKaydi
@@ -234,11 +240,11 @@
             btnGelirKaydi.ButtonStyle = Krypton.Toolkit.ButtonStyle.Alternate;
             btnGelirKaydi.DialogResult = DialogResult.Cancel;
             btnGelirKaydi.IsSelectable = false;
-            btnGelirKaydi.Location = new Point(395, 754);
-            btnGelirKaydi.Margin = new Padding(4, 5, 4, 5);
+            btnGelirKaydi.Location = new Point(346, 566);
+            btnGelirKaydi.Margin = new Padding(4, 4, 4, 4);
             btnGelirKaydi.Name = "btnGelirKaydi";
             btnGelirKaydi.PaletteMode = Krypton.Toolkit.PaletteMode.Microsoft365BlueLightMode;
-            btnGelirKaydi.Size = new Size(90, 26);
+            btnGelirKaydi.Size = new Size(90, 25);
             btnGelirKaydi.StateDisabled.Border.Color1 = Color.Yellow;
             btnGelirKaydi.StateDisabled.Border.Color2 = Color.FromArgb(255, 255, 192);
             btnGelirKaydi.StatePressed.Border.Color1 = Color.Red;
@@ -249,21 +255,21 @@
             // 
             // txtMüsteriHakkinda
             // 
-            txtMüsteriHakkinda.Location = new Point(45, 580);
-            txtMüsteriHakkinda.Margin = new Padding(4, 5, 4, 5);
+            txtMüsteriHakkinda.Location = new Point(39, 435);
+            txtMüsteriHakkinda.Margin = new Padding(4, 4, 4, 4);
             txtMüsteriHakkinda.Name = "txtMüsteriHakkinda";
-            txtMüsteriHakkinda.Size = new Size(469, 165);
+            txtMüsteriHakkinda.Size = new Size(200, 124);
             txtMüsteriHakkinda.TabIndex = 18;
             txtMüsteriHakkinda.Text = "";
             // 
             // kryptonLabel6
             // 
             kryptonLabel6.LabelStyle = Krypton.Toolkit.LabelStyle.NormalControl;
-            kryptonLabel6.Location = new Point(45, 338);
-            kryptonLabel6.Margin = new Padding(4, 5, 4, 5);
+            kryptonLabel6.Location = new Point(39, 254);
+            kryptonLabel6.Margin = new Padding(4, 4, 4, 4);
             kryptonLabel6.Name = "kryptonLabel6";
             kryptonLabel6.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007BlueDarkMode;
-            kryptonLabel6.Size = new Size(116, 27);
+            kryptonLabel6.Size = new Size(99, 27);
             kryptonLabel6.StateCommon.LongText.Font = new Font("Arial", 9F, FontStyle.Bold, GraphicsUnit.Point, 162);
             kryptonLabel6.TabIndex = 17;
             kryptonLabel6.Values.Image = (Image)resources.GetObject("kryptonLabel6.Values.Image");
@@ -272,11 +278,11 @@
             // kryptonLabel9
             // 
             kryptonLabel9.LabelStyle = Krypton.Toolkit.LabelStyle.NormalControl;
-            kryptonLabel9.Location = new Point(45, 529);
-            kryptonLabel9.Margin = new Padding(4, 5, 4, 5);
+            kryptonLabel9.Location = new Point(39, 397);
+            kryptonLabel9.Margin = new Padding(4, 4, 4, 4);
             kryptonLabel9.Name = "kryptonLabel9";
             kryptonLabel9.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007BlueDarkMode;
-            kryptonLabel9.Size = new Size(157, 27);
+            kryptonLabel9.Size = new Size(132, 27);
             kryptonLabel9.StateCommon.LongText.Font = new Font("Arial", 9F, FontStyle.Bold, GraphicsUnit.Point, 162);
             kryptonLabel9.TabIndex = 15;
             kryptonLabel9.Values.Image = (Image)resources.GetObject("kryptonLabel9.Values.Image");
@@ -284,20 +290,20 @@
             // 
             // txtPlaka
             // 
-            txtPlaka.Location = new Point(45, 485);
-            txtPlaka.Margin = new Padding(4, 5, 4, 5);
+            txtPlaka.Location = new Point(39, 364);
+            txtPlaka.Margin = new Padding(4, 4, 4, 4);
             txtPlaka.Name = "txtPlaka";
-            txtPlaka.Size = new Size(469, 27);
+            txtPlaka.Size = new Size(410, 23);
             txtPlaka.TabIndex = 14;
             // 
             // kryptonLabel7
             // 
             kryptonLabel7.LabelStyle = Krypton.Toolkit.LabelStyle.NormalControl;
-            kryptonLabel7.Location = new Point(45, 434);
-            kryptonLabel7.Margin = new Padding(4, 5, 4, 5);
+            kryptonLabel7.Location = new Point(39, 326);
+            kryptonLabel7.Margin = new Padding(4, 4, 4, 4);
             kryptonLabel7.Name = "kryptonLabel7";
             kryptonLabel7.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007BlueDarkMode;
-            kryptonLabel7.Size = new Size(73, 27);
+            kryptonLabel7.Size = new Size(65, 27);
             kryptonLabel7.StateCommon.LongText.Font = new Font("Arial", 9F, FontStyle.Bold, GraphicsUnit.Point, 162);
             kryptonLabel7.TabIndex = 13;
             kryptonLabel7.Values.Image = (Image)resources.GetObject("kryptonLabel7.Values.Image");
@@ -305,20 +311,20 @@
             // 
             // txtMüsteriAdi
             // 
-            txtMüsteriAdi.Location = new Point(45, 389);
-            txtMüsteriAdi.Margin = new Padding(4, 5, 4, 5);
+            txtMüsteriAdi.Location = new Point(39, 292);
+            txtMüsteriAdi.Margin = new Padding(4, 4, 4, 4);
             txtMüsteriAdi.Name = "txtMüsteriAdi";
-            txtMüsteriAdi.Size = new Size(228, 27);
+            txtMüsteriAdi.Size = new Size(200, 23);
             txtMüsteriAdi.TabIndex = 12;
             // 
             // kryptonLabel5
             // 
             kryptonLabel5.LabelStyle = Krypton.Toolkit.LabelStyle.NormalControl;
-            kryptonLabel5.Location = new Point(287, 243);
-            kryptonLabel5.Margin = new Padding(4, 5, 4, 5);
+            kryptonLabel5.Location = new Point(251, 182);
+            kryptonLabel5.Margin = new Padding(4, 4, 4, 4);
             kryptonLabel5.Name = "kryptonLabel5";
             kryptonLabel5.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007BlueDarkMode;
-            kryptonLabel5.Size = new Size(73, 27);
+            kryptonLabel5.Size = new Size(65, 27);
             kryptonLabel5.StateCommon.LongText.Font = new Font("Arial", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 162);
             kryptonLabel5.TabIndex = 10;
             kryptonLabel5.Values.Image = (Image)resources.GetObject("kryptonLabel5.Values.Image");
@@ -326,20 +332,20 @@
             // 
             // txtTutar
             // 
-            txtTutar.Location = new Point(287, 294);
-            txtTutar.Margin = new Padding(4, 5, 4, 5);
+            txtTutar.Location = new Point(251, 220);
+            txtTutar.Margin = new Padding(4, 4, 4, 4);
             txtTutar.Name = "txtTutar";
-            txtTutar.Size = new Size(228, 27);
+            txtTutar.Size = new Size(200, 23);
             txtTutar.TabIndex = 9;
             // 
             // kryptonLabel4
             // 
             kryptonLabel4.LabelStyle = Krypton.Toolkit.LabelStyle.NormalControl;
-            kryptonLabel4.Location = new Point(45, 243);
-            kryptonLabel4.Margin = new Padding(4, 5, 4, 5);
+            kryptonLabel4.Location = new Point(39, 182);
+            kryptonLabel4.Margin = new Padding(4, 4, 4, 4);
             kryptonLabel4.Name = "kryptonLabel4";
             kryptonLabel4.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007BlueDarkMode;
-            kryptonLabel4.Size = new Size(149, 27);
+            kryptonLabel4.Size = new Size(125, 27);
             kryptonLabel4.StateCommon.LongText.Font = new Font("Arial", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 162);
             kryptonLabel4.TabIndex = 7;
             kryptonLabel4.Values.Image = (Image)resources.GetObject("kryptonLabel4.Values.Image");
@@ -347,20 +353,20 @@
             // 
             // txtYapilanIslem
             // 
-            txtYapilanIslem.Location = new Point(45, 198);
-            txtYapilanIslem.Margin = new Padding(4, 5, 4, 5);
+            txtYapilanIslem.Location = new Point(39, 148);
+            txtYapilanIslem.Margin = new Padding(4, 4, 4, 4);
             txtYapilanIslem.Name = "txtYapilanIslem";
-            txtYapilanIslem.Size = new Size(469, 27);
+            txtYapilanIslem.Size = new Size(410, 23);
             txtYapilanIslem.TabIndex = 6;
             // 
             // kryptonLabel3
             // 
             kryptonLabel3.LabelStyle = Krypton.Toolkit.LabelStyle.NormalControl;
-            kryptonLabel3.Location = new Point(45, 148);
-            kryptonLabel3.Margin = new Padding(4, 5, 4, 5);
+            kryptonLabel3.Location = new Point(39, 111);
+            kryptonLabel3.Margin = new Padding(4, 4, 4, 4);
             kryptonLabel3.Name = "kryptonLabel3";
             kryptonLabel3.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007BlueDarkMode;
-            kryptonLabel3.Size = new Size(127, 27);
+            kryptonLabel3.Size = new Size(108, 27);
             kryptonLabel3.StateCommon.LongText.Font = new Font("Arial", 9F, FontStyle.Bold, GraphicsUnit.Point, 162);
             kryptonLabel3.TabIndex = 4;
             kryptonLabel3.Values.Image = (Image)resources.GetObject("kryptonLabel3.Values.Image");
@@ -369,11 +375,11 @@
             // kryptonLabel2
             // 
             kryptonLabel2.LabelStyle = Krypton.Toolkit.LabelStyle.NormalControl;
-            kryptonLabel2.Location = new Point(45, 52);
-            kryptonLabel2.Margin = new Padding(4, 5, 4, 5);
+            kryptonLabel2.Location = new Point(39, 39);
+            kryptonLabel2.Margin = new Padding(4, 4, 4, 4);
             kryptonLabel2.Name = "kryptonLabel2";
             kryptonLabel2.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007BlueDarkMode;
-            kryptonLabel2.Size = new Size(103, 27);
+            kryptonLabel2.Size = new Size(89, 27);
             kryptonLabel2.StateCommon.LongText.Font = new Font("Arial", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 162);
             kryptonLabel2.TabIndex = 3;
             kryptonLabel2.Values.Image = (Image)resources.GetObject("kryptonLabel2.Values.Image");
@@ -385,10 +391,10 @@
             kryptonButton1.AutoSize = true;
             kryptonButton1.ButtonStyle = Krypton.Toolkit.ButtonStyle.Alternate;
             kryptonButton1.DialogResult = DialogResult.OK;
-            kryptonButton1.Location = new Point(45, 754);
-            kryptonButton1.Margin = new Padding(4, 5, 4, 5);
+            kryptonButton1.Location = new Point(39, 566);
+            kryptonButton1.Margin = new Padding(4, 4, 4, 4);
             kryptonButton1.Name = "kryptonButton1";
-            kryptonButton1.Size = new Size(90, 26);
+            kryptonButton1.Size = new Size(90, 25);
             kryptonButton1.StateDisabled.Border.Color1 = Color.Yellow;
             kryptonButton1.StateDisabled.Border.Color2 = Color.FromArgb(255, 255, 192);
             kryptonButton1.StatePressed.Border.Color1 = Color.Red;
@@ -404,14 +410,36 @@
             kryptonLabel1.Size = new Size(90, 25);
             kryptonLabel1.TabIndex = 0;
             // 
+            // txtMusteriAdres
+            // 
+            txtMusteriAdres.Location = new Point(251, 435);
+            txtMusteriAdres.Margin = new Padding(4);
+            txtMusteriAdres.Name = "txtMusteriAdres";
+            txtMusteriAdres.Size = new Size(200, 124);
+            txtMusteriAdres.TabIndex = 26;
+            txtMusteriAdres.Text = "";
+            // 
+            // kryptonLabel10
+            // 
+            kryptonLabel10.LabelStyle = Krypton.Toolkit.LabelStyle.NormalControl;
+            kryptonLabel10.Location = new Point(251, 397);
+            kryptonLabel10.Margin = new Padding(4);
+            kryptonLabel10.Name = "kryptonLabel10";
+            kryptonLabel10.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007BlueDarkMode;
+            kryptonLabel10.Size = new Size(139, 27);
+            kryptonLabel10.StateCommon.LongText.Font = new Font("Arial", 9F, FontStyle.Bold, GraphicsUnit.Point, 162);
+            kryptonLabel10.TabIndex = 25;
+            kryptonLabel10.Values.Image = (Image)resources.GetObject("kryptonLabel10.Values.Image");
+            kryptonLabel10.Values.Text = "Araç Konum/Adres";
+            // 
             // GelirKaydi
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(593, 1009);
+            ClientSize = new Size(519, 757);
             Controls.Add(kryptonPanel1);
             FormBorderStyle = FormBorderStyle.FixedDialog;
-            Margin = new Padding(4, 5, 4, 5);
+            Margin = new Padding(4, 4, 4, 4);
             Name = "GelirKaydi";
             StartPosition = FormStartPosition.CenterScreen;
             Load += GelirKaydi_Load;
@@ -458,5 +486,7 @@
         private Krypton.Toolkit.KryptonComboBox comboOdemeTipi;
         private Krypton.Toolkit.KryptonComboBox comboAracTuru;
         private Krypton.Toolkit.KryptonButton btnGelirKaydiUpdate;
+        private Krypton.Toolkit.KryptonRichTextBox txtMusteriAdres;
+        private Krypton.Toolkit.KryptonLabel kryptonLabel10;
     }
 }
