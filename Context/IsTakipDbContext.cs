@@ -19,8 +19,11 @@ public class IsTakipDbContext : DbContext
 
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-    {
-        optionsBuilder.UseSqlServer("Server=EMRE-EATZY;Database=IsTakipDb;User Id=sa;Password=190719071907;Encrypt=False; TrustServerCertificate=True;");
+    {  
+        if (!optionsBuilder.IsConfigured)
+        {
+            optionsBuilder.UseSqlServer(DbConfiguration.GetConnectionString());
+        }
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)

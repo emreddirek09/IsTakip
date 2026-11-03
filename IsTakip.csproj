@@ -6,6 +6,7 @@
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>istakip-db-secrets-3f8a2c41</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
