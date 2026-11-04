@@ -14,7 +14,9 @@ public class IsTakipDbContext : DbContext
     public DbSet<MusteriHakkinda> MusteriHakkindalar { get; set; }
     public DbSet<AracTipi> AracTipleri { get; set; }
     public DbSet<OdemeTipi> OdemeTipleri { get; set; }
-
+    public DbSet<User> Users { get; set; }
+    public DbSet<Role> Roles { get; set; }
+    public DbSet<UserRole> UserRoles { get; set; }
 
 
 
@@ -28,7 +30,28 @@ public class IsTakipDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        base.OnModelCreating(modelBuilder);
+        base.OnModelCreating(modelBuilder); 
+
+        modelBuilder.Entity<UserRole>()
+            .HasKey(ur => new { ur.UserId, ur.RoleId });
+
+        modelBuilder.Entity<UserRole>()
+            .HasOne(ur => ur.User)
+            .WithMany(u => u.UserRoles)
+            .HasForeignKey(ur => ur.UserId);
+
+        modelBuilder.Entity<UserRole>()
+            .HasOne(ur => ur.Role)
+            .WithMany(r => r.UserRoles)
+            .HasForeignKey(ur => ur.RoleId);
+
+        modelBuilder.Entity<User>()
+            .HasIndex(u => u.UserName)
+            .IsUnique();
+
+        modelBuilder.Entity<Role>()
+            .HasIndex(r => r.RoleName)
+            .IsUnique();
 
         // Primary Keys
         modelBuilder.Entity<Gelir>()
@@ -40,24 +63,21 @@ public class IsTakipDbContext : DbContext
         modelBuilder.Entity<MusteriHakkinda>()
             .HasKey(mh => mh.MusteriHakkindaId);
 
-
-        // MüsteriBilgileri -> Gelir
-        // 1 müşteri -> N gelir
+         
         modelBuilder.Entity<Gelir>()
             .HasOne(g => g.Musteri)
             .WithMany(m => m.Gelirler)
             .HasForeignKey(g => g.MusteriId)
             .OnDelete(DeleteBehavior.Restrict);
-
-
-        // MusteriBilgileri -> MusteriHakkinda
-        // 1 müşteri -> birden fazla yorum
+         
 
         modelBuilder.Entity<MusteriHakkinda>()
             .HasOne(mh => mh.Musteri)
             .WithMany(m => m.MusteriHakkindalar)
             .HasForeignKey(mh => mh.MusteriId)
             .OnDelete(DeleteBehavior.Cascade);
+
+
     }
 
 

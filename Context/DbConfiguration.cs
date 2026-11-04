@@ -3,16 +3,7 @@ using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
 
 namespace IsTakip.Context;
-
-/// <summary>
-/// Veritabanı bağlantı dizesini yapılandırmadan okur.
-/// Parola kaynak kodda veya depodaki appsettings.json içinde tutulmaz.
-///
-/// Okuma sırası (sonraki öncekini ezer):
-///   1) appsettings.json -> ConnectionStrings:IsTakipDb (parolasız)
-///   2) User Secrets (dotnet user-secrets set ...)
-///   3) Ortam değişkenleri (ConnectionStrings__IsTakipDb / ISTAKIP_DB_PASSWORD)
-/// </summary>
+ 
 internal static class DbConfiguration
 {
     public const string ConnectionStringName = "IsTakipDb";
