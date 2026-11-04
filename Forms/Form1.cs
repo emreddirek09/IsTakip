@@ -1,10 +1,20 @@
-﻿using System; 
-using System.Windows.Forms; 
+﻿using System;
+using System.Windows.Forms;
+using Krypton.Toolkit;
 
 namespace IsTakip
 {
     public partial class Form1 : Form
     {
+        // Mevcut kimlik doğrulama mekanizması korunuyor (P0-4 ayrı bir karar).
+        private string comboBoxUserName = "Emre";
+        private string numberPass = "1234";
+
+        private const int MaxPinLength = 4;
+        private const int MaxDeneme = 3;
+
+        private int denemeSayisi = 0;
+
         public Form1()
         {
             InitializeComponent();
@@ -12,98 +22,135 @@ namespace IsTakip
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            // Yeni düzen kendi içinde dock edilmiş paneller kullanıyor;
-            // önceki tabControl1'e ihtiyaç kalmadı.
+            // DropDownList stilinde Text ataması seçim yapmaz; indeks ile seçiyoruz.
+            comboBoxUser.SelectedIndex = comboBoxUser.Items.IndexOf(comboBoxUserName);
+            if (comboBoxUser.SelectedIndex < 0 && comboBoxUser.Items.Count > 0)
+            {
+                comboBoxUser.SelectedIndex = 0;
+            }
+
+            UyariGizle();
+            SifreDurumunuGuncelle();
+            txtNum.Focus();
         }
 
-        private string comboBoxUserName = "Emre";
-        private string numberPass = "1234";
-        private int numberCount = 0;
+        // =========================================================
+        // GİRİŞ
+        // =========================================================
+
         private void btnGirisYap_Click(object sender, EventArgs e)
         {
             LoginControl();
         }
+
         private void LoginControl()
         {
             try
             {
-                if (comboBoxUser.SelectedItem == null)
+                string? secilenKullanici = comboBoxUser.SelectedItem as string;
+
+                if (string.IsNullOrEmpty(secilenKullanici))
                 {
-                    MessageBox.Show("Lütfen kullanıcı adını seçiniz!", "Hata", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    UyariGoster("Lütfen kullanıcı adını seçiniz.");
+                    comboBoxUser.Focus();
                     return;
                 }
 
-                if (comboBoxUser.SelectedItem.ToString() == comboBoxUserName && txtNum.Text == numberPass)
+                if (txtNum.Text.Length == 0)
                 {
-                    MessageBox.Show("Giriş Başarılı!");
+                    UyariGoster("Lütfen PIN giriniz.");
+                    txtNum.Focus();
+                    return;
+                }
+
+                if (secilenKullanici == comboBoxUserName && txtNum.Text == numberPass)
+                {
+                    UyariGizle();
+                    denemeSayisi = 0;
 
                     new AnaForm().Show();
                     this.Hide();
+                    return;
+                }
+
+                denemeSayisi++;
+
+                int kalan = MaxDeneme - denemeSayisi;
+
+                if (kalan > 0)
+                {
+                    UyariGoster($"Kullanıcı adı veya PIN yanlış. Kalan deneme: {kalan}");
                 }
                 else
                 {
-                    MessageBox.Show("Kullanıcı adı veya şifre yanlış!", "Hata", MessageBoxButtons.RetryCancel, MessageBoxIcon.Warning);
+                    UyariGoster("Çok fazla hatalı deneme. Terminal kilitlendi.");
+                    btnGirisYap.Enabled = false;
                 }
 
+                LoginClear();
             }
             catch (Exception ex)
             {
-
-                MessageBox.Show("Hata: " + ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-            finally
-            {
+                UyariGoster("Giriş sırasında beklenmeyen bir hata oluştu: " + ex.Message);
                 LoginClear();
             }
         }
+
+        // =========================================================
+        // TUŞ TAKIMI
+        // =========================================================
+
         private void btnGirisYapNumber_Click(object sender, EventArgs e)
         {
             try
             {
-                if (numberCount < 4)
+                // Yeni tasarımda kontroller KryptonButton; (Button)sender cast'i çalışma
+                // zamanında InvalidCastException verirdi.
+                if (sender is not KryptonButton button)
                 {
-                    numberCount++;
-                    Button button = (Button)sender;
-                    txtNum.Text += button.Text;
-
+                    return;
                 }
+
+                if (txtNum.Text.Length >= MaxPinLength)
+                {
+                    return;
+                }
+
+                UyariGizle();
+                txtNum.Text += button.Values.Text;
+                SifreDurumunuGuncelle();
             }
             catch (Exception ex)
             {
-
-                MessageBox.Show("Hata: " + ex.Message);
+                UyariGoster("Hata: " + ex.Message);
                 LoginClear();
             }
-
-
-
         }
 
         private void btnDEL_Click(object sender, EventArgs e)
         {
-
-            Button button2 = (Button)sender;
             try
             {
+                UyariGizle();
 
-                if (numberCount <= 4 && numberCount != 0)
+                if (txtNum.Text.Length > 0)
                 {
-                    numberCount--;
                     txtNum.Text = txtNum.Text.Substring(0, txtNum.Text.Length - 1);
                 }
-                else if (numberCount == 0)
-                {
 
-                }
-
-
+                SifreDurumunuGuncelle();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Hata: " + ex.Message);
+                UyariGoster("Hata: " + ex.Message);
                 LoginClear();
-
             }
+        }
+
+        private void btnOK_Click(object sender, EventArgs e)
+        {
+            UyariGizle();
+            LoginClear();
         }
 
         private void btnLogout_Click(object sender, EventArgs e)
@@ -111,27 +158,58 @@ namespace IsTakip
             Application.Exit();
         }
 
-        private void btnOK_Click(object sender, EventArgs e)
-        {
-            LoginClear();
-        }
+        // =========================================================
+        // YARDIMCILAR
+        // =========================================================
 
         private void LoginClear()
         {
             txtNum.Clear();
-            numberCount = 0;
+            SifreDurumunuGuncelle();
+            txtNum.Focus();
+        }
+
+        private void SifreDurumunuGuncelle()
+        {
+            int uzunluk = txtNum.Text.Length;
+
+            lblPinHint.Values.Text = uzunluk == 0
+                ? $"{MaxPinLength} haneli"
+                : $"{uzunluk} / {MaxPinLength}";
+
+            // Dört hane girilince giriş butonu vurgulanır.
+            btnGirisYap.Enabled = denemeSayisi < MaxDeneme;
+        }
+
+        private void UyariGoster(string mesaj)
+        {
+            lblAlert.Values.Text = mesaj;
+            pnlAlert.Visible = true;
+        }
+
+        private void UyariGizle()
+        {
+            pnlAlert.Visible = false;
+            lblAlert.Values.Text = string.Empty;
         }
 
         private void txtNum_KeyPress(object sender, KeyPressEventArgs e)
         {
-            numberCount = txtNum.Text.Length;
-
-            if (numberCount == 4)
+            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar))
             {
                 e.Handled = true;
-                MessageBox.Show("Şifre en fazla 4 haneli olabilir!", "Hata", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                LoginClear();
+                return;
             }
+
+            if (e.KeyChar == (char)Keys.Enter)
+            {
+                e.Handled = true;
+                LoginControl();
+                return;
+            }
+
+            // Klavyeden yazıldığında da önceki hata mesajı kalksın.
+            UyariGizle();
         }
     }
 }

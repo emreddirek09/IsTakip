@@ -86,9 +86,6 @@
             rightPanel.SuspendLayout();
             centerTable.SuspendLayout();
             pnlForm.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)comboBoxUser).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)txtNum).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)pnlAlert).BeginInit();
             pnlAlert.SuspendLayout();
             SuspendLayout();
             //
@@ -334,14 +331,12 @@
             //
             centerTable.ColumnCount = 1;
             centerTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            centerTable.Controls.Add(pnlForm, 0, 1);
+            centerTable.Controls.Add(pnlForm, 0, 0);
             centerTable.Dock = DockStyle.Fill;
             centerTable.Location = new Point(0, 0);
             centerTable.Name = "centerTable";
-            centerTable.RowCount = 3;
-            centerTable.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-            centerTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 660F));
-            centerTable.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            centerTable.RowCount = 1;
+            centerTable.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             centerTable.Size = new Size(760, 760);
             centerTable.TabIndex = 0;
             //
@@ -375,7 +370,7 @@
             pnlForm.Controls.Add(lblFormTitle);
             pnlForm.Location = new Point(194, 0);
             pnlForm.Name = "pnlForm";
-            pnlForm.Size = new Size(372, 660);
+            pnlForm.Size = new Size(372, 680);
             pnlForm.TabIndex = 0;
             //
             // lblFormTitle
@@ -446,9 +441,9 @@
             // lblPinHint
             //
             lblPinHint.AutoSize = false;
-            lblPinHint.Location = new Point(292, 174);
+            lblPinHint.Location = new Point(238, 174);
             lblPinHint.Name = "lblPinHint";
-            lblPinHint.Size = new Size(80, 20);
+            lblPinHint.Size = new Size(130, 20);
             lblPinHint.StateCommon.ShortText.Color1 = Color.FromArgb(100, 116, 139);
             lblPinHint.StateCommon.ShortText.Font = new Font("Segoe UI", 8.25F, FontStyle.Regular);
             lblPinHint.StateCommon.ShortText.TextH = Krypton.Toolkit.PaletteRelativeAlign.Far;
@@ -718,13 +713,13 @@
             btnDEL.StateCommon.Border.Rounding = 8F;
             btnDEL.StateCommon.Border.Width = 1;
             btnDEL.StateCommon.Content.ShortText.Color1 = Color.FromArgb(100, 116, 139);
-            btnDEL.StateCommon.Content.ShortText.Font = new Font("Segoe UI", 15F, FontStyle.Regular);
+            btnDEL.StateCommon.Content.ShortText.Font = new Font("Segoe UI", 7.5F, FontStyle.Bold);
             btnDEL.StatePressed.Back.Color1 = Color.FromArgb(238, 242, 247);
             btnDEL.StatePressed.Back.Color2 = Color.FromArgb(238, 242, 247);
             btnDEL.StateTracking.Back.Color1 = Color.FromArgb(248, 250, 252);
             btnDEL.StateTracking.Back.Color2 = Color.FromArgb(248, 250, 252);
             btnDEL.TabIndex = 18;
-            btnDEL.Values.Text = "⌫";
+            btnDEL.Values.Text = "SİL";
             btnDEL.Click += btnDEL_Click;
             //
             // pnlAlert
@@ -771,14 +766,14 @@
             // footRule
             //
             footRule.BackColor = Color.FromArgb(226, 232, 240);
-            footRule.Location = new Point(0, 620);
+            footRule.Location = new Point(0, 632);
             footRule.Name = "footRule";
             footRule.Size = new Size(372, 1);
             footRule.TabIndex = 21;
             //
             // btnLogout
             //
-            btnLogout.Location = new Point(0, 630);
+            btnLogout.Location = new Point(0, 640);
             btnLogout.Name = "btnLogout";
             btnLogout.Size = new Size(120, 30);
             btnLogout.StateCommon.Back.Color1 = Color.FromArgb(255, 255, 255);
@@ -790,38 +785,35 @@
             btnLogout.StateTracking.Back.Color1 = Color.FromArgb(248, 250, 252);
             btnLogout.StateTracking.Back.Color2 = Color.FromArgb(248, 250, 252);
             btnLogout.TabIndex = 22;
-            btnLogout.Values.Text = "⏻  Çıkış";
+            btnLogout.Values.Text = "Çıkış";
             btnLogout.Click += btnLogout_Click;
             //
             // lblFootnote
             //
-            lblFootnote.AutoSize = true;
+            lblFootnote.AutoSize = false;
             lblFootnote.Font = new Font("Segoe UI", 8F, FontStyle.Regular);
             lblFootnote.ForeColor = Color.FromArgb(148, 163, 184);
-            lblFootnote.Location = new Point(196, 638);
+            lblFootnote.Location = new Point(160, 645);
             lblFootnote.Name = "lblFootnote";
-            lblFootnote.Size = new Size(176, 15);
+            lblFootnote.Size = new Size(212, 18);
             lblFootnote.TabIndex = 23;
             lblFootnote.Text = "Yardım için yöneticinize başvurun";
+            lblFootnote.TextAlign = ContentAlignment.MiddleRight;
             //
             // Form1
             //
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(238, 241, 245);
             ClientSize = new Size(1280, 760);
             Controls.Add(rootPanel);
-            Font = new Font("Segoe UI", 9F, FontStyle.Regular);
             Margin = new Padding(3, 4, 3, 4);
             MinimumSize = new Size(1120, 700);
             Name = "Form1";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Eatzy POS — Oturum Açma";
             Load += Form1_Load;
-            ((System.ComponentModel.ISupportInitialize)pnlAlert).EndInit();
             pnlAlert.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)txtNum).EndInit();
-            ((System.ComponentModel.ISupportInitialize)comboBoxUser).EndInit();
             pnlForm.ResumeLayout(false);
             pnlForm.PerformLayout();
             centerTable.ResumeLayout(false);

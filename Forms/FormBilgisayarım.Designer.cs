@@ -29,33 +29,68 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormBilgisayarım));
-            dataGridView1 = new DataGridView();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            kryptonPanel1 = new Krypton.Toolkit.KryptonPanel();
+            kryptonDataGridView1 = new Krypton.Toolkit.KryptonDataGridView();
+            kryptonPanel6 = new Krypton.Toolkit.KryptonPanel();
+            ((System.ComponentModel.ISupportInitialize)kryptonPanel1).BeginInit();
+            kryptonPanel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)kryptonDataGridView1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)kryptonPanel6).BeginInit();
+            kryptonPanel6.SuspendLayout();
             SuspendLayout();
             // 
-            // dataGridView1
+            // kryptonPanel1
             // 
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(-5, 71);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.Size = new Size(1178, 603);
-            dataGridView1.TabIndex = 0;
+            kryptonPanel1.Controls.Add(kryptonPanel6);
+            kryptonPanel1.Location = new Point(2, 1);
+            kryptonPanel1.Margin = new Padding(4);
+            kryptonPanel1.Name = "kryptonPanel1";
+            kryptonPanel1.Size = new Size(1685, 1010);
+            kryptonPanel1.TabIndex = 3;
+            // 
+            // kryptonDataGridView1
+            // 
+            kryptonDataGridView1.BorderStyle = BorderStyle.None;
+            kryptonDataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            kryptonDataGridView1.Location = new Point(4, 0);
+            kryptonDataGridView1.Margin = new Padding(4);
+            kryptonDataGridView1.Name = "kryptonDataGridView1";
+            kryptonDataGridView1.RowHeadersWidth = 51;
+            kryptonDataGridView1.Size = new Size(1657, 968);
+            kryptonDataGridView1.TabIndex = 0;
+            // 
+            // kryptonPanel6
+            // 
+            kryptonPanel6.Controls.Add(kryptonDataGridView1);
+            kryptonPanel6.Dock = DockStyle.Fill;
+            kryptonPanel6.Location = new Point(0, 0);
+            kryptonPanel6.Margin = new Padding(4);
+            kryptonPanel6.Name = "kryptonPanel6";
+            kryptonPanel6.Size = new Size(1685, 1010);
+            kryptonPanel6.StateNormal.Color1 = Color.MintCream;
+            kryptonPanel6.TabIndex = 3;
             // 
             // FormBilgisayarım
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1219, 686);
-            Controls.Add(dataGridView1);
+            ClientSize = new Size(1669, 971);
+            Controls.Add(kryptonPanel1);
             Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "FormBilgisayarım";
             Load += FormBilgisayarım_Load;
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)kryptonPanel1).EndInit();
+            kryptonPanel1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)kryptonDataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)kryptonPanel6).EndInit();
+            kryptonPanel6.ResumeLayout(false);
             ResumeLayout(false);
         }
 
         #endregion
 
-        private DataGridView dataGridView1;
+        private Krypton.Toolkit.KryptonPanel kryptonPanel1;
+        private Krypton.Toolkit.KryptonPanel kryptonPanel6;
+        private Krypton.Toolkit.KryptonDataGridView kryptonDataGridView1;
     }
 }
