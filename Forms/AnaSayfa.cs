@@ -63,6 +63,8 @@ namespace IsTakip
                 ConfigureMenuButtons();
                 ConfigureHamburgerButton();
 
+                lblUser.Text = $"Hoş geldiniz, {Environment.UserName}";
+
             }
             catch (Exception ex)
             {
@@ -74,8 +76,7 @@ namespace IsTakip
         // =========================================================
         // FLICKER REDUCTION
         // =========================================================
-
-
+         
         private void ConfigureRendering()
         {
             SetStyle(
@@ -417,6 +418,11 @@ namespace IsTakip
             );
 
             ConfigureMenuButton(
+                btnAyarlar,
+                "⚙     Ayarlar"
+            );
+
+            ConfigureMenuButton(
                 btnCikis,
                 "↪     Çıkış"
             );
@@ -708,6 +714,7 @@ namespace IsTakip
             btnGider.Text = "−";
             btnRapor.Text = "▥";
             btnIletisim.Text = "☎";
+            btnAyarlar.Text = "⚙";
             btnBilgisayarım.Text = "💻";
             btnCikis.Text = "↪";
 
@@ -739,6 +746,9 @@ namespace IsTakip
             btnIletisim.Text =
                 "☎     İletişim";
 
+            btnAyarlar.Text =
+                "⚙     Ayarlar";
+
             btnBilgisayarım.Text =
                 "💻    Bilgisayarım";
 
@@ -765,6 +775,7 @@ namespace IsTakip
         btnGider,
         btnRapor,
         btnIletisim,
+        btnAyarlar,
         btnBilgisayarım,
         btnCikis
     };
@@ -790,6 +801,7 @@ namespace IsTakip
                 btnGider,
                 btnRapor,
                 btnIletisim,
+                btnAyarlar,
                 btnBilgisayarım,
                 btnCikis
             };
@@ -1049,6 +1061,26 @@ namespace IsTakip
             );
         }
         // =========================================================
+        // Ayarlar
+        // =========================================================
+        private void btnAyarlar_Click(object sender, EventArgs e)
+        {
+            SelectMenuButton(
+                btnAyarlar
+            );
+
+            SetPageTitle(
+                "Ayarlar",
+                "Sistem ayarları ve yapılandırmalar"
+            );
+
+            OpenChildForm(
+                new FormAyarlar()
+            );
+
+        }
+
+        // =========================================================
         // İLETİŞİM
         // =========================================================
 
@@ -1129,7 +1161,14 @@ namespace IsTakip
                 button.Width = sidebar.Width;
             }
         }
+        private void AnaForm_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            Environment.SetEnvironmentVariable(
+                "USERNAME",
+                null,
+                EnvironmentVariableTarget.Process
+            );
+        }
 
-         
     }
 }

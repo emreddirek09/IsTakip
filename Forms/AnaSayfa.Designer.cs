@@ -50,6 +50,7 @@
             sidebarTransition = new System.Windows.Forms.Timer(components);
             sidebar = new Krypton.Toolkit.KryptonPanel();
             pnlMenuArea = new Krypton.Toolkit.KryptonPanel();
+            btnAyarlar = new Krypton.Toolkit.KryptonButton();
             btnBilgisayarım = new Krypton.Toolkit.KryptonButton();
             pnlActiveIndicator = new Panel();
             btnDashboard = new Krypton.Toolkit.KryptonButton();
@@ -104,6 +105,7 @@
             // 
             // pnlMenuArea
             // 
+            pnlMenuArea.Controls.Add(btnAyarlar);
             pnlMenuArea.Controls.Add(btnBilgisayarım);
             pnlMenuArea.Controls.Add(pnlActiveIndicator);
             pnlMenuArea.Controls.Add(btnDashboard);
@@ -118,6 +120,22 @@
             pnlMenuArea.StateCommon.Color1 = Color.FromArgb(17, 24, 39);
             pnlMenuArea.StateCommon.Color2 = Color.FromArgb(17, 24, 39);
             pnlMenuArea.TabIndex = 0;
+            // 
+            // btnAyarlar
+            // 
+            btnAyarlar.IsSelectable = false;
+            btnAyarlar.Location = new Point(0, 302);
+            btnAyarlar.Name = "btnAyarlar";
+            btnAyarlar.Size = new Size(250, 54);
+            btnAyarlar.StateCommon.Back.Color1 = Color.FromArgb(17, 24, 39);
+            btnAyarlar.StateCommon.Back.Color2 = Color.FromArgb(17, 24, 39);
+            btnAyarlar.StateCommon.Border.DrawBorders = Krypton.Toolkit.PaletteDrawBorders.None;
+            btnAyarlar.StateCommon.Content.ShortText.Color1 = Color.FromArgb(203, 213, 225);
+            btnAyarlar.TabIndex = 7;
+            btnAyarlar.TabStop = false;
+            btnAyarlar.Values.DropDownArrowColor = Color.Empty;
+            btnAyarlar.Values.Text = "⚙️   Ayarlar";
+            btnAyarlar.Click += btnAyarlar_Click;
             // 
             // btnBilgisayarım
             // 
@@ -210,7 +228,7 @@
             // btnIletisim
             // 
             btnIletisim.IsSelectable = false;
-            btnIletisim.Location = new Point(0, 302);
+            btnIletisim.Location = new Point(0, 362);
             btnIletisim.Name = "btnIletisim";
             btnIletisim.Size = new Size(250, 54);
             btnIletisim.StateCommon.Back.Color1 = Color.FromArgb(17, 24, 39);
@@ -343,7 +361,7 @@
             // lblDate
             // 
             lblDate.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            lblDate.Location = new Point(439, 30);
+            lblDate.Location = new Point(353, 30);
             lblDate.Name = "lblDate";
             lblDate.Size = new Size(82, 20);
             lblDate.TabIndex = 2;
@@ -352,7 +370,7 @@
             // lblUser
             // 
             lblUser.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            lblUser.Location = new Point(853, 30);
+            lblUser.Location = new Point(819, 30);
             lblUser.Name = "lblUser";
             lblUser.Size = new Size(56, 20);
             lblUser.TabIndex = 3;
@@ -392,6 +410,7 @@
             Name = "AnaForm";
             StartPosition = FormStartPosition.CenterScreen;
             WindowState = FormWindowState.Maximized;
+            FormClosing += AnaForm_FormClosing;
             Load += AnaForm_Load;
             ((System.ComponentModel.ISupportInitialize)sidebar).EndInit();
             sidebar.ResumeLayout(false);
@@ -412,5 +431,6 @@
 
         private System.Windows.Forms.Panel pnlActiveIndicator;
         private Krypton.Toolkit.KryptonButton btnBilgisayarım;
+        private Krypton.Toolkit.KryptonButton btnAyarlar;
     }
 }

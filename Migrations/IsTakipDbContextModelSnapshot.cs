@@ -118,9 +118,32 @@ namespace IsTakip.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
                     b.HasKey("GiderKategoriId");
 
                     b.ToTable("GiderKategorileri");
+                });
+
+            modelBuilder.Entity("IsTakip.Entities.GelirKategori", b =>
+                {
+                    b.Property<int>("GelirKategoriId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("GelirKategoriId"));
+
+                    b.Property<string>("GelirTuru")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.HasKey("GelirKategoriId");
+
+                    b.ToTable("GelirKategorileri");
                 });
 
             modelBuilder.Entity("IsTakip.Entities.MusteriBilgileri", b =>

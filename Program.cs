@@ -9,7 +9,7 @@ namespace IsTakip
         {
            
             ApplicationConfiguration.Initialize();
-            Application.Run(new FormAyarlar());
+            Application.Run(new Form1());
         }
     }
 }

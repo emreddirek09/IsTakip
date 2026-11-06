@@ -8,6 +8,7 @@ public class IsTakipDbContext : DbContext
     public DbSet<Gelir> Gelirler { get; set; }
 
     public DbSet<GiderKategori> GiderKategorileri { get; set; }
+    public DbSet<GelirKategori> GelirKategorileri { get; set; }
     public DbSet<Gider> Giderler { get; set; }
 
     public DbSet<MusteriBilgileri> MusteriBilgileri { get; set; }

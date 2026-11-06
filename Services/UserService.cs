@@ -1,48 +1,129 @@
 ﻿using IsTakip.Context;
+using IsTakip.DTO;
 using IsTakip.Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace IsTakip.Services;
 
-internal class UserService
+public class UserService
 {
-    private DbSet<User> _users; 
+    private const int MinSifreUzunlugu = 4;
+
     private readonly IsTakipDbContext _context;
+    private readonly DbSet<User> _users;
 
     public UserService()
     {
         _context = new IsTakipDbContext();
-        _users = _context.Users; 
+        _users = _context.Users;
+    }
+
+    /// <summary>Yeni kullanıcı ekler; şifre düz metin olarak saklanmaz, hash'lenir.</summary>
+    public async Task<(bool Basarili, string Mesaj)> KullaniciEkleAsync(
+        string kullaniciAdi, string sifre, int roleId)
+    {
+        kullaniciAdi = (kullaniciAdi ?? string.Empty).Trim();
+
+        if (string.IsNullOrWhiteSpace(kullaniciAdi))
+            return (false, "Kullanıcı adı boş olamaz.");
+
+        if (string.IsNullOrWhiteSpace(sifre))
+            return (false, "Şifre boş olamaz.");
+
+        if (sifre.Length < MinSifreUzunlugu)
+            return (false, $"Şifre en az {MinSifreUzunlugu} karakter olmalıdır.");
+
+        if (roleId <= 0)
+            return (false, "Lütfen bir rol seçin.");
+
+        bool kullaniciVar = await _users.AnyAsync(u => u.UserName == kullaniciAdi);
+        if (kullaniciVar)
+            return (false, $"'{kullaniciAdi}' adlı kullanıcı zaten kayıtlı.");
+
+        bool rolVar = await _context.Roles.AnyAsync(r => r.RoleId == roleId);
+        if (!rolVar)
+            return (false, "Seçilen rol bulunamadı.");
+
+        var yeniKullanici = new User
+        {
+            UserName = kullaniciAdi,
+            IsActive = true,
+            CreatedDate = DateTime.Now
+        };
+
+        // PasswordHasher yalnızca tuz + hash üretir; düz metin saklanmaz.
+        var hasher = new PasswordHasher<User>();
+        yeniKullanici.PasswordHash = hasher.HashPassword(yeniKullanici, sifre);
+
+        yeniKullanici.UserRoles.Add(new UserRole { RoleId = roleId });
+
+        _users.Add(yeniKullanici);
+        await _context.SaveChangesAsync();
+
+        return (true, "Kullanıcı eklendi.");
+    }
+
+    public async Task<List<UserListeDto>> GetKullaniciListesiAsync()
+    {
+        return await _users
+            .AsNoTracking()
+            .OrderBy(u => u.UserName)
+            .Select(u => new UserListeDto
+            {
+                Id = u.UserId,
+                UserName = u.UserName,
+                RoleName = u.UserRoles
+                    .Select(ur => ur.Role.RoleName)
+                    .FirstOrDefault() ?? "-",
+                IsActive = u.IsActive,
+                CreatedDate = u.CreatedDate
+            })
+            .ToListAsync();
+    }
+
+    public async Task<(bool Basarili, string Mesaj)> KullaniciSilAsync(int userId)
+    {
+        var kullanici = await _users
+            .Include(u => u.UserRoles)
+            .FirstOrDefaultAsync(u => u.UserId == userId);
+
+        if (kullanici is null)
+            return (false, "Kullanıcı bulunamadı.");
+
+        _users.Remove(kullanici);
+        await _context.SaveChangesAsync();
+
+        return (true, "Kullanıcı silindi.");
+    }
+
+    /// <summary>Aktif/pasif durumunu tersine çevirir.</summary>
+    public async Task<(bool Basarili, string Mesaj)> KullaniciDurumDegistirAsync(int userId)
+    {
+        var kullanici = await _users.FirstOrDefaultAsync(u => u.UserId == userId);
+
+        if (kullanici is null)
+            return (false, "Kullanıcı bulunamadı.");
+
+        kullanici.IsActive = !kullanici.IsActive;
+        await _context.SaveChangesAsync();
+
+        return (true, kullanici.IsActive
+            ? "Kullanıcı aktifleştirildi."
+            : "Kullanıcı pasifleştirildi.");
     }
 
 
-    public async Task<User?> AddUser(User _user)
+    public async Task<bool> KullaniciGirisKontrolAsync(string kullaniciAdi, string sifre)
     {
-        var existingUser = await _users.FirstOrDefaultAsync(u => u.UserName == _user.UserName);
-        if (existingUser != null)
-        {
-            return existingUser;
-        }
-
+        var kullanici = await _users
+            .Include(u => u.UserRoles)
+            .ThenInclude(ur => ur.Role)
+            .FirstOrDefaultAsync(u => u.UserName == kullaniciAdi && u.IsActive);
+        if (kullanici is null)
+            return false;
         var hasher = new PasswordHasher<User>();
-
-
-
-        var newUser = new User
-        {
-            UserName = _user.UserName,
-            PasswordHash = hasher.HashPassword(_user, _user.PasswordHash)
-        };
-        _users.Add(newUser);
-        await _context.SaveChangesAsync();
-        return newUser;
-
-    } 
-
-    public async Task<List<User>> GetAllUsers()
-    {
-        return await _users.ToListAsync();
-    }   
-
+        var result = hasher.VerifyHashedPassword(kullanici, kullanici.PasswordHash, sifre);
+        return result == PasswordVerificationResult.Success;
+    }
 }
