@@ -1,3 +1,5 @@
+using IsTakip.Forms;
+
 namespace IsTakip
 {
     internal static class Program
@@ -7,7 +9,7 @@ namespace IsTakip
         {
            
             ApplicationConfiguration.Initialize();
-            Application.Run(new Form1());
+            Application.Run(new FormAyarlar());
         }
     }
 }

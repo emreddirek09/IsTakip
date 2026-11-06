@@ -12,7 +12,8 @@ public class ParametreService
     private readonly IsTakipDbContext _context;
     private readonly DbSet<AracTipi> _aracTipleri;
     private readonly DbSet<OdemeTipi> _odemeTipleri;
-     
+    private readonly DbSet<Role> _roles;
+
     public ParametreService()
     {
         _context = new IsTakipDbContext();
@@ -36,6 +37,15 @@ public class ParametreService
         {
             Id = ot.OdemeTipiId,
             OdemeTipiName = ot.OdemeTipiName
+        }).ToListAsync();
+    }
+
+    public async Task<List<RoleDto>> GetAllRoles()
+    {
+        return await _context.Roles.Select(r => new RoleDto
+        {
+            Id = r.RoleId,
+            RoleName = r.RoleName
         }).ToListAsync();
     }
 }
