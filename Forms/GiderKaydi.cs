@@ -29,8 +29,15 @@ namespace IsTakip.Forms
         GiderService _giderService = new GiderService();
         private readonly GiderDto? _duzenlenecekKayit;
         private bool DuzenlemeModu => _duzenlenecekKayit != null;
+
+        // Çift tıklama koruması: kayıt isteği sürerken ikinci tıklama yok sayılır.
+        private bool _islemSuruyor;
         private async void GiderKaydi_Load(object sender, EventArgs e)
         {
+            TextSecurityService.Protect(txtGiderAciklama.RichTextBox);
+            TextSecurityService.Protect(txtTutar.TextBox);
+
+
             comboOdemeTipi.DataSource = await _parametre.GetAllOdemeTipleri();
             comboOdemeTipi.DisplayMember = nameof(OdemeTipiDto.OdemeTipiName);
             comboOdemeTipi.ValueMember = nameof(OdemeTipiDto.Id);
@@ -56,18 +63,42 @@ namespace IsTakip.Forms
                     .ToList()
                     .FindIndex(x => x.OdemeTipiName == _duzenlenecekKayit.OdemeYöntemiName);
         }
-        private void txtGiderKaydet_Click(object sender, EventArgs e)
+        private async void txtGiderKaydet_Click(object sender, EventArgs e)
         {
-            KayitIslemi(true);
+            if (!TextSecurityService.IsValid(txtGiderAciklama.RichTextBox.Text) || !TextSecurityService.IsValid(txtTutar.Text))
+            {
+                MessageBox.Show("Lütfen geçerli bir gider açıklaması ve tutar giriniz.");
+                txtGiderAciklama.RichTextBox.Clear(); 
+                return;
+            }
+            await KayitIslemi(true); 
         }
 
-        private void txtGiderGuncelle_Click(object sender, EventArgs e)
+        private async void txtGiderGuncelle_Click(object sender, EventArgs e)
         {
-            KayitIslemi(false);
+            if (!TextSecurityService.IsValid(txtGiderAciklama.RichTextBox.Text) || !TextSecurityService.IsValid(txtTutar.Text))
+            {
+                MessageBox.Show("Lütfen geçerli bir gider açıklaması ve tutar giriniz.");
+                txtGiderAciklama.RichTextBox.Clear(); 
+                return;
+            }
+            await KayitIslemi(false); 
         }
         private async Task KayitIslemi(bool islem)
         {
+            if (_islemSuruyor)
+            {
+                return;
+            }
+
+            _islemSuruyor = true;
+            btnGiderKaydet.Enabled = false;
+            btnGiderGuncelle.Enabled = false;
+
             bool sonuc = false;
+
+            try
+            {
 
             if (comboGiderTuru.SelectedItem is not GiderKategoriDto giderKategori)
             {
@@ -116,6 +147,32 @@ namespace IsTakip.Forms
             else
             {
                 sonuc = await _giderService.GiderGuncelle(dto);
+            }
+
+            // İşlem sonucu kullanıcıya bildirilir; aksi hâlde kaydet butonuna
+            // basıldığında hiçbir geri bildirim olmuyordu.
+            MessageBox.Show(
+                sonuc
+                    ? (islem ? "Gider kaydı başarıyla eklendi." : "Gider kaydı başarıyla güncellendi.")
+                    : (islem ? "Gider kaydı eklenemedi." : "Gider kaydı güncellenemedi."),
+                sonuc ? "Başarılı" : "Hata",
+                MessageBoxButtons.OK,
+                sonuc ? MessageBoxIcon.Information : MessageBoxIcon.Error);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Gider kaydı sırasında hata oluştu:\n{ex.Message}", "Hata",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                _islemSuruyor = false;
+
+                if (!IsDisposed)
+                {
+                    btnGiderKaydet.Enabled = true;
+                    btnGiderGuncelle.Enabled = true;
+                }
             }
         }
 

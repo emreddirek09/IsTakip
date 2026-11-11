@@ -42,7 +42,6 @@ public partial class FormDashboard : Form
             try
             {
                 // Ağır veritabanı veya grafik yükleme işlemleriniz burada çalışır
-                await Task.Delay(1000); // Örnek gecikme yerine kendi metodunuzu yazın
                 await GelirGrafikYukle();
                 await GiderGrafikYukle();
             }

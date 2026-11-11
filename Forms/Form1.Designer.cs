@@ -162,6 +162,7 @@
             // txtKullaniciAdi
             // 
             txtKullaniciAdi.Location = new Point(0, 110);
+            txtKullaniciAdi.MaxLength = 50;
             txtKullaniciAdi.Name = "txtKullaniciAdi";
             txtKullaniciAdi.Size = new Size(368, 45);
             txtKullaniciAdi.StateCommon.Back.Color1 = Color.FromArgb(248, 250, 252);
@@ -175,6 +176,7 @@
             txtKullaniciAdi.StateNormal.Back.Color1 = Color.FromArgb(255, 255, 255);
             txtKullaniciAdi.StateNormal.Border.Color1 = Color.FromArgb(34, 197, 94);
             txtKullaniciAdi.TabIndex = 25;
+            txtKullaniciAdi.KeyDown += txtKullaniciAdi_KeyDown;
             // 
             // kryptonLabel1
             // 

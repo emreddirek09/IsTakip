@@ -36,8 +36,8 @@
             txtGiderKategoriAdi = new Krypton.Toolkit.KryptonTextBox();
             lblGiderKategori = new Krypton.Toolkit.KryptonLabel();
             gelirPanel = new Krypton.Toolkit.KryptonPanel();
-            DataGridViewGelirKategriList = new Krypton.Toolkit.KryptonDataGridView();
-            BtnGelirKategoriEkle = new Krypton.Toolkit.KryptonButton();
+            DataGridViewAracTipiList = new Krypton.Toolkit.KryptonDataGridView();
+            BtnAracTipiEkle = new Krypton.Toolkit.KryptonButton();
             txtGelirKategoriAdi = new Krypton.Toolkit.KryptonTextBox();
             kryptonLabel4 = new Krypton.Toolkit.KryptonLabel();
             kullaniciPanel = new Krypton.Toolkit.KryptonPanel();
@@ -63,7 +63,7 @@
             ((System.ComponentModel.ISupportInitialize)DataGridViewGiderKategriList).BeginInit();
             ((System.ComponentModel.ISupportInitialize)gelirPanel).BeginInit();
             gelirPanel.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)DataGridViewGelirKategriList).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)DataGridViewAracTipiList).BeginInit();
             ((System.ComponentModel.ISupportInitialize)kullaniciPanel).BeginInit();
             kullaniciPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)DataGridViewKullaniciList).BeginInit();
@@ -138,8 +138,8 @@
             // 
             // gelirPanel
             // 
-            gelirPanel.Controls.Add(DataGridViewGelirKategriList);
-            gelirPanel.Controls.Add(BtnGelirKategoriEkle);
+            gelirPanel.Controls.Add(DataGridViewAracTipiList);
+            gelirPanel.Controls.Add(BtnAracTipiEkle);
             gelirPanel.Controls.Add(txtGelirKategoriAdi);
             gelirPanel.Controls.Add(kryptonLabel4);
             gelirPanel.Location = new Point(588, 219);
@@ -148,24 +148,24 @@
             gelirPanel.Size = new Size(407, 440);
             gelirPanel.TabIndex = 4;
             // 
-            // DataGridViewGelirKategriList
+            // DataGridViewAracTipiList
             // 
-            DataGridViewGelirKategriList.BorderStyle = BorderStyle.None;
-            DataGridViewGelirKategriList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            DataGridViewGelirKategriList.Location = new Point(0, 149);
-            DataGridViewGelirKategriList.Name = "DataGridViewGelirKategriList";
-            DataGridViewGelirKategriList.Size = new Size(407, 291);
-            DataGridViewGelirKategriList.TabIndex = 11;
+            DataGridViewAracTipiList.BorderStyle = BorderStyle.None;
+            DataGridViewAracTipiList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            DataGridViewAracTipiList.Location = new Point(0, 149);
+            DataGridViewAracTipiList.Name = "DataGridViewAracTipiList";
+            DataGridViewAracTipiList.Size = new Size(407, 291);
+            DataGridViewAracTipiList.TabIndex = 11;
             // 
-            // BtnGelirKategoriEkle
+            // BtnAracTipiEkle
             // 
-            BtnGelirKategoriEkle.Location = new Point(232, 60);
-            BtnGelirKategoriEkle.Name = "BtnGelirKategoriEkle";
-            BtnGelirKategoriEkle.Size = new Size(140, 25);
-            BtnGelirKategoriEkle.TabIndex = 10;
-            BtnGelirKategoriEkle.Values.DropDownArrowColor = Color.Empty;
-            BtnGelirKategoriEkle.Values.Text = "Ekle";
-            BtnGelirKategoriEkle.Click += BtnGelirKategoriEkle_Click;
+            BtnAracTipiEkle.Location = new Point(232, 60);
+            BtnAracTipiEkle.Name = "BtnAracTipiEkle";
+            BtnAracTipiEkle.Size = new Size(140, 25);
+            BtnAracTipiEkle.TabIndex = 10;
+            BtnAracTipiEkle.Values.DropDownArrowColor = Color.Empty;
+            BtnAracTipiEkle.Values.Text = "Ekle";
+            BtnAracTipiEkle.Click += BtnGelirKategoriEkle_Click;
             // 
             // txtGelirKategoriAdi
             // 
@@ -178,9 +178,9 @@
             // 
             kryptonLabel4.Location = new Point(73, 34);
             kryptonLabel4.Name = "kryptonLabel4";
-            kryptonLabel4.Size = new Size(78, 20);
+            kryptonLabel4.Size = new Size(58, 20);
             kryptonLabel4.TabIndex = 8;
-            kryptonLabel4.Values.Text = "Kategori Adı";
+            kryptonLabel4.Values.Text = "Araç Tipi";
             // 
             // kullaniciPanel
             // 
@@ -217,9 +217,9 @@
             btnKullaniciEkle.Values.DropDownArrowColor = Color.Empty;
             btnKullaniciEkle.Values.Text = "Ekle";
             btnKullaniciEkle.Click += btnKullaniciEkle_Click;
-            //
+            // 
             // txtKullaniciSifre
-            //
+            // 
             txtKullaniciSifre.Location = new Point(10, 201);
             txtKullaniciSifre.MaxLength = 64;
             txtKullaniciSifre.Name = "txtKullaniciSifre";
@@ -318,7 +318,7 @@
             kryptonButton2.Size = new Size(225, 25);
             kryptonButton2.TabIndex = 1;
             kryptonButton2.Values.DropDownArrowColor = Color.Empty;
-            kryptonButton2.Values.Text = "Gelir Kategori";
+            kryptonButton2.Values.Text = "Araç Tipleri";
             // 
             // kryptonPanel5
             // 
@@ -361,7 +361,7 @@
             ((System.ComponentModel.ISupportInitialize)gelirPanel).EndInit();
             gelirPanel.ResumeLayout(false);
             gelirPanel.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)DataGridViewGelirKategriList).EndInit();
+            ((System.ComponentModel.ISupportInitialize)DataGridViewAracTipiList).EndInit();
             ((System.ComponentModel.ISupportInitialize)kullaniciPanel).EndInit();
             kullaniciPanel.ResumeLayout(false);
             kullaniciPanel.PerformLayout();
@@ -403,8 +403,8 @@
         private Krypton.Toolkit.KryptonButton btnGiderKategoriEkle;
         private Krypton.Toolkit.KryptonTextBox txtGiderKategoriAdi;
         private Krypton.Toolkit.KryptonLabel lblGiderKategori;
-        private Krypton.Toolkit.KryptonDataGridView DataGridViewGelirKategriList;
-        private Krypton.Toolkit.KryptonButton BtnGelirKategoriEkle;
+        private Krypton.Toolkit.KryptonDataGridView DataGridViewAracTipiList;
+        private Krypton.Toolkit.KryptonButton BtnAracTipiEkle;
         private Krypton.Toolkit.KryptonTextBox txtGelirKategoriAdi;
         private Krypton.Toolkit.KryptonLabel kryptonLabel4;
     }

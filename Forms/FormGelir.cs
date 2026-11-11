@@ -18,6 +18,11 @@ public partial class FormGelİr : Form
     private int AktifSayfa = 1;
     private int _SayfaBasinaGosterim = 15;
     private int toplamSayfa = 1;
+
+    // Çift tıklama koruması: bir DB işlemi veya modal pencere açıkken
+    // ikinci tıklama yok sayılır. Aksi hâlde iki kayıt penceresi açılabilir,
+    // iki silme isteği art arda gidebilir veya sayfa iki kez değişebilir.
+    private bool _islemSuruyor;
     private async void FormGelir_Load(object sender, EventArgs e)
     {
         this.ControlBox = false;
@@ -50,6 +55,13 @@ public partial class FormGelİr : Form
 
     private async void gelirKaydet_Click(object sender, EventArgs e)
     {
+        if (_islemSuruyor)
+        {
+            return;
+        }
+
+        _islemSuruyor = true;
+
         try
         {
             using var popup = new GelirKaydi();
@@ -61,7 +73,10 @@ public partial class FormGelİr : Form
             MessageBox.Show(ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
         }
-
+        finally
+        {
+            _islemSuruyor = false;
+        }
     }
 
     private void GridViewAyarla()
@@ -172,7 +187,7 @@ public partial class FormGelİr : Form
 
     private async void kryptonDataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
     {
-        if (e.RowIndex < 0)
+        if (e.RowIndex < 0 || e.ColumnIndex < 0 || _islemSuruyor)
             return;
 
         int gelirId = Convert.ToInt32(
@@ -191,56 +206,99 @@ public partial class FormGelİr : Form
             if (cevap != DialogResult.Yes)
                 return;
 
-            await GelirRepository.Delete(gelirId);
+            _islemSuruyor = true;
 
-            await GetGelirOzetleri();
+            try
+            {
+                await GelirRepository.Delete(gelirId);
 
-            MessageBox.Show("Kayıt silindi.");
+                await GetGelirOzetleri();
+
+                MessageBox.Show("Kayıt silindi.");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                _islemSuruyor = false;
+            }
         }
         else if (sutunAdi == "colDuzenle")
         {
+            _islemSuruyor = true;
 
-            var sonuc = await _gelirService.GetSayfaliGelirler(new GelirFiltreDto { sayfaNumarasi = AktifSayfa, sayfaBasinaKayit = _SayfaBasinaGosterim });
-
-
-            List<GelirListeDto> aa = sonuc.Kayitlar;
-
-            var kayit = aa.FirstOrDefault(x => x.Id == gelirId);
-
-            if (kayit == null)
+            try
             {
-                MessageBox.Show("Kayıt bulunamadı.");
-                return;
+                var sonuc = await _gelirService.GetSayfaliGelirler(new GelirFiltreDto { sayfaNumarasi = AktifSayfa, sayfaBasinaKayit = _SayfaBasinaGosterim });
+
+                List<GelirListeDto> aa = sonuc.Kayitlar;
+
+                var kayit = aa.FirstOrDefault(x => x.Id == gelirId);
+
+                if (kayit == null)
+                {
+                    MessageBox.Show("Kayıt bulunamadı.");
+                    return;
+                }
+
+                using var form = new GelirKaydi(kayit);
+                form.ShowDialog();
+
+                await GetGelirOzetleri();
             }
-
-            using var form = new GelirKaydi(kayit);
-            form.ShowDialog();
-
-            // if (form.ShowDialog() == DialogResult.OK)
-            //{
-            //}
-            //}
-
-            await GetGelirOzetleri();
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                _islemSuruyor = false;
+            }
         }
     }
 
     private async void btnOncekiSayfa_Click(object sender, EventArgs e)
     {
+        if (_islemSuruyor)
+            return;
+
         if (AktifSayfa > 1)
         {
-            AktifSayfa--;
-            await GetGelirOzetleri();
+            _islemSuruyor = true;
+
+            try
+            {
+                AktifSayfa--;
+                await GetGelirOzetleri();
+            }
+            finally
+            {
+                _islemSuruyor = false;
+            }
         }
 
     }
 
     private async void btnSonrakiSayfa_Click(object sender, EventArgs e)
     {
+        if (_islemSuruyor)
+            return;
+
         if (AktifSayfa < toplamSayfa)
         {
-            AktifSayfa++;
-            await GetGelirOzetleri();
+            _islemSuruyor = true;
+
+            try
+            {
+                AktifSayfa++;
+                await GetGelirOzetleri();
+            }
+            finally
+            {
+                _islemSuruyor = false;
+            }
         }
     }
 }

@@ -10,12 +10,19 @@ namespace IsTakip.Forms;
 /// </summary>
 public partial class FormAyarlar : Form
 {
+    private const int MinSifreUzunlugu = 4;
+
     private const string ColId = "colId";
     private const string ColDurumDegistir = "colDurumDegistir";
     private const string ColSil = "colSil";
 
     private readonly ParametreService _parametreService = new();
     private readonly UserService _userService = new();
+
+    // Çift tıklama koruması: bir DB işlemi sürerken ikinci tıklama yok sayılır.
+    // Aksi hâlde iki ekleme isteği aynı anda geçer, iki silme isteği art arda
+    // çalışır ve "Durum Değiştir" iki kez tetiklenip değişikliği geri alır.
+    private bool _islemSuruyor;
 
     public FormAyarlar()
     {
@@ -38,9 +45,9 @@ public partial class FormAyarlar : Form
     private void GridListeleriniAyarla()
     {
         KullaniciGridiAyarla();
-        KategoriGridiAyarla(DataGridViewGelirKategriList, "Gelir Kategorisi",
-            nameof(GelirKategoriDto.GelirKategoriName));
-        KategoriGridiAyarla(DataGridViewGiderKategriList, "Gider Kategorisi",
+        GridiAyarla(DataGridViewAracTipiList, "Araç Tipleri",
+            nameof(AracTipiDto.AracTipiName));
+        GridiAyarla(DataGridViewGiderKategriList, "Gider Kategorisi",
             nameof(GiderKategoriDto.GiderKategoriName));
     }
 
@@ -118,7 +125,7 @@ public partial class FormAyarlar : Form
         grid.CellContentClick += DataGridViewKullaniciList_CellContentClick;
     }
 
-    private void KategoriGridiAyarla(KryptonDataGridView grid, string baslik, string adOzelligi)
+    private void GridiAyarla(KryptonDataGridView grid, string baslik, string adOzelligi)
     {
         OrtakGridAyarlari(grid);
 
@@ -137,22 +144,26 @@ public partial class FormAyarlar : Form
             FillWeight = 170
         });
 
-        grid.Columns.Add(new DataGridViewTextBoxColumn
+        if (baslik== "Gider Kategorisi")
         {
-            Name = "colDurum",
-            HeaderText = "Durum",
-            DataPropertyName = nameof(GelirKategoriDto.DurumMetni),
-            FillWeight = 50
-        });
+            grid.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "colDurum",
+                HeaderText = "Durum",
+                DataPropertyName = nameof(GelirKategoriDto.DurumMetni),
+                FillWeight = 50
+            });
 
-        grid.Columns.Add(new DataGridViewButtonColumn
-        {
-            Name = ColDurumDegistir,
-            HeaderText = "Durum Değiştir",
-            Text = "Değiştir",
-            UseColumnTextForButtonValue = true,
-            FillWeight = 60
-        });
+            grid.Columns.Add(new DataGridViewButtonColumn
+            {
+                Name = ColDurumDegistir,
+                HeaderText = "Durum Değiştir",
+                Text = "Değiştir",
+                UseColumnTextForButtonValue = true,
+                FillWeight = 60
+            });
+        }
+       
 
         grid.Columns.Add(new DataGridViewButtonColumn
         {
@@ -167,7 +178,7 @@ public partial class FormAyarlar : Form
         grid.CellContentClick -= DataGridViewGelirKategriList_CellContentClick;
         grid.CellContentClick -= DataGridViewGiderKategriList_CellContentClick;
 
-        if (ReferenceEquals(grid, DataGridViewGelirKategriList))
+        if (ReferenceEquals(grid, DataGridViewAracTipiList))
             grid.CellContentClick += DataGridViewGelirKategriList_CellContentClick;
         else
             grid.CellContentClick += DataGridViewGiderKategriList_CellContentClick;
@@ -208,7 +219,7 @@ public partial class FormAyarlar : Form
     private async Task TumListeleriYenileAsync()
     {
         await KullanicilariYukleAsync();
-        await GelirKategorileriniYukleAsync();
+        await AracTipiYukleAsync();
         await GiderKategorileriniYukleAsync();
     }
 
@@ -224,15 +235,15 @@ public partial class FormAyarlar : Form
         }
     }
 
-    private async Task GelirKategorileriniYukleAsync()
+    private async Task AracTipiYukleAsync()
     {
         try
         {
-            DataGridViewGelirKategriList.DataSource = await _parametreService.GetAllGelirKategorileri();
+            DataGridViewAracTipiList.DataSource = await _parametreService.GetAllAracTipleri();
         }
         catch (Exception ex)
         {
-            HataGoster("Gelir kategorileri yüklenirken hata oluştu:\n" + ex.Message);
+            HataGoster("Araç tipleri yüklenirken hata oluştu:\n" + ex.Message);
         }
     }
 
@@ -254,6 +265,14 @@ public partial class FormAyarlar : Form
 
     private async void btnKullaniciEkle_Click(object sender, EventArgs e)
     {
+        if (_islemSuruyor)
+        {
+            return;
+        }
+
+        _islemSuruyor = true;
+        btnKullaniciEkle.Enabled = false;
+
         try
         {
             string kullaniciAdi = txtKullaniciAdi.Text.Trim();
@@ -263,6 +282,13 @@ public partial class FormAyarlar : Form
             {
                 HataGoster("Lütfen bir rol seçin.");
                 comboKullaniciRole.Focus();
+                return;
+            }
+
+            if (txtKullaniciSifre.Text.Length >= MinSifreUzunlugu || txtKullaniciSifre.Text.Length <= MinSifreUzunlugu)
+            {
+                HataGoster($"Şifre en az {MinSifreUzunlugu} karakter olmalıdır.");
+                txtKullaniciSifre.Focus();
                 return;
             }
 
@@ -285,11 +311,20 @@ public partial class FormAyarlar : Form
         {
             HataGoster("Kullanıcı eklenirken hata oluştu:\n" + ex.Message);
         }
+        finally
+        {
+            _islemSuruyor = false;
+
+            if (!IsDisposed)
+            {
+                btnKullaniciEkle.Enabled = true;
+            }
+        }
     }
 
     private async void DataGridViewKullaniciList_CellContentClick(object sender, DataGridViewCellEventArgs e)
     {
-        if (e.RowIndex < 0 || e.ColumnIndex < 0)
+        if (e.RowIndex < 0 || e.ColumnIndex < 0 || _islemSuruyor)
             return;
 
         string kolon = DataGridViewKullaniciList.Columns[e.ColumnIndex].Name;
@@ -298,11 +333,25 @@ public partial class FormAyarlar : Form
         if (id <= 0)
             return;
 
+        string kullaniciAdi = SatirMetinGetir(
+            DataGridViewKullaniciList, e.RowIndex, "colKullaniciAdi");
+
+        // Kullanıcı kendi hesabını silemez/pasifleştiremez; aksi hâlde
+        // oturum açıkken yetkisini kaybedip bir daha giriş yapamaz.
+        if (KendiHesabiMi(kullaniciAdi))
+        {
+            HataGoster("Açık oturumdaki hesabınız üzerinde bu işlemi yapamazsınız.");
+            return;
+        }
+
+        _islemSuruyor = true;
+        DataGridViewKullaniciList.Enabled = false;
+
         try
         {
             if (kolon == ColSil)
             {
-                if (!SilmeOnayiVer("Bu kullanıcı silinsin mi?"))
+                if (!SilmeOnayiVer($"'{kullaniciAdi}' kullanıcısı silinsin mi?"))
                     return;
 
                 var sonuc = await _userService.KullaniciSilAsync(id);
@@ -320,6 +369,15 @@ public partial class FormAyarlar : Form
         {
             HataGoster("İşlem sırasında hata oluştu:\n" + ex.Message);
         }
+        finally
+        {
+            _islemSuruyor = false;
+
+            if (!IsDisposed)
+            {
+                DataGridViewKullaniciList.Enabled = true;
+            }
+        }
     }
 
     // =========================================================
@@ -328,9 +386,17 @@ public partial class FormAyarlar : Form
 
     private async void BtnGelirKategoriEkle_Click(object sender, EventArgs e)
     {
+        if (_islemSuruyor)
+        {
+            return;
+        }
+
+        _islemSuruyor = true;
+        BtnAracTipiEkle.Enabled = false;
+
         try
         {
-            var sonuc = await _parametreService.GelirKategoriEkleAsync(txtGelirKategoriAdi.Text);
+            var sonuc = await _parametreService.AracTipiEkleAsync(txtGelirKategoriAdi.Text);
 
             if (!sonuc.Basarili)
             {
@@ -339,47 +405,64 @@ public partial class FormAyarlar : Form
             }
 
             txtGelirKategoriAdi.Clear();
-            await GelirKategorileriniYukleAsync();
+            await AracTipiYukleAsync();
             BilgiGoster(sonuc.Mesaj);
         }
         catch (Exception ex)
         {
             HataGoster("Gelir kategorisi eklenirken hata oluştu:\n" + ex.Message);
         }
+        finally
+        {
+            _islemSuruyor = false;
+
+            if (!IsDisposed)
+            {
+                BtnAracTipiEkle.Enabled = true;
+            }
+        }
     }
 
     private async void DataGridViewGelirKategriList_CellContentClick(object sender, DataGridViewCellEventArgs e)
     {
-        if (e.RowIndex < 0 || e.ColumnIndex < 0)
+        if (e.RowIndex < 0 || e.ColumnIndex < 0 || _islemSuruyor)
             return;
 
-        string kolon = DataGridViewGelirKategriList.Columns[e.ColumnIndex].Name;
-        int id = SatirIdGetir(DataGridViewGelirKategriList, e.RowIndex);
+        string kolon = DataGridViewAracTipiList.Columns[e.ColumnIndex].Name;
+        int id = SatirIdGetir(DataGridViewAracTipiList, e.RowIndex);
 
         if (id <= 0)
             return;
+
+        string aractipiAdi = SatirMetinGetir(DataGridViewAracTipiList, e.RowIndex, "colAd");
+
+        _islemSuruyor = true;
+        DataGridViewAracTipiList.Enabled = false;
 
         try
         {
             if (kolon == ColSil)
             {
-                if (!SilmeOnayiVer("Bu gelir kategorisi silinsin mi?"))
+                if (!SilmeOnayiVer($"'{aractipiAdi}' araç tipi silinsin mi?"))
                     return;
 
-                var sonuc = await _parametreService.GelirKategoriSilAsync(id);
-                await GelirKategorileriniYukleAsync();
+                var sonuc = await _parametreService.AracTipiSilAsync(id);
+                await AracTipiYukleAsync();
                 MesajGoster(sonuc);
-            }
-            else if (kolon == ColDurumDegistir)
-            {
-                var sonuc = await _parametreService.GelirKategoriDurumDegistirAsync(id);
-                await GelirKategorileriniYukleAsync();
-                MesajGoster(sonuc);
-            }
+            } 
         }
         catch (Exception ex)
         {
             HataGoster("İşlem sırasında hata oluştu:\n" + ex.Message);
+        }
+        finally
+        {
+            _islemSuruyor = false;
+
+            if (!IsDisposed)
+            {
+                DataGridViewAracTipiList.Enabled = true;
+            }
         }
     }
 
@@ -389,6 +472,14 @@ public partial class FormAyarlar : Form
 
     private async void btnGiderKategoriEkle_Click(object sender, EventArgs e)
     {
+        if (_islemSuruyor)
+        {
+            return;
+        }
+
+        _islemSuruyor = true;
+        btnGiderKategoriEkle.Enabled = false;
+
         try
         {
             var sonuc = await _parametreService.GiderKategoriEkleAsync(txtGiderKategoriAdi.Text);
@@ -407,11 +498,20 @@ public partial class FormAyarlar : Form
         {
             HataGoster("Gider kategorisi eklenirken hata oluştu:\n" + ex.Message);
         }
+        finally
+        {
+            _islemSuruyor = false;
+
+            if (!IsDisposed)
+            {
+                btnGiderKategoriEkle.Enabled = true;
+            }
+        }
     }
 
     private async void DataGridViewGiderKategriList_CellContentClick(object sender, DataGridViewCellEventArgs e)
     {
-        if (e.RowIndex < 0 || e.ColumnIndex < 0)
+        if (e.RowIndex < 0 || e.ColumnIndex < 0 || _islemSuruyor)
             return;
 
         string kolon = DataGridViewGiderKategriList.Columns[e.ColumnIndex].Name;
@@ -420,11 +520,16 @@ public partial class FormAyarlar : Form
         if (id <= 0)
             return;
 
+        string kategoriAdi = SatirMetinGetir(DataGridViewGiderKategriList, e.RowIndex, "colAd");
+
+        _islemSuruyor = true;
+        DataGridViewGiderKategriList.Enabled = false;
+
         try
         {
             if (kolon == ColSil)
             {
-                if (!SilmeOnayiVer("Bu gider kategorisi silinsin mi?"))
+                if (!SilmeOnayiVer($"'{kategoriAdi}' gider kategorisi silinsin mi?"))
                     return;
 
                 var sonuc = await _parametreService.GiderKategoriSilAsync(id);
@@ -442,6 +547,15 @@ public partial class FormAyarlar : Form
         {
             HataGoster("İşlem sırasında hata oluştu:\n" + ex.Message);
         }
+        finally
+        {
+            _islemSuruyor = false;
+
+            if (!IsDisposed)
+            {
+                DataGridViewGiderKategriList.Enabled = true;
+            }
+        }
     }
 
     // =========================================================
@@ -452,6 +566,19 @@ public partial class FormAyarlar : Form
     {
         object? deger = grid.Rows[satirIndex].Cells[ColId].Value;
         return deger is null || deger == DBNull.Value ? 0 : Convert.ToInt32(deger);
+    }
+
+    private static string SatirMetinGetir(KryptonDataGridView grid, int satirIndex, string kolonAdi)
+    {
+        object? deger = grid.Rows[satirIndex].Cells[kolonAdi].Value;
+        return deger is null || deger == DBNull.Value ? string.Empty : deger.ToString() ?? string.Empty;
+    }
+
+    /// <summary>İşlem yapılan satır, o an oturum açmış kullanıcıya mı ait?</summary>
+    private static bool KendiHesabiMi(string kullaniciAdi)
+    {
+        return !string.IsNullOrWhiteSpace(Oturum.KullaniciAdi)
+            && string.Equals(Oturum.KullaniciAdi, kullaniciAdi, StringComparison.OrdinalIgnoreCase);
     }
 
     private static bool SilmeOnayiVer(string mesaj)

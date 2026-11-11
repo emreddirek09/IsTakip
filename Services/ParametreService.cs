@@ -9,8 +9,7 @@ public class ParametreService
 {
     private readonly IsTakipDbContext _context;
     private readonly DbSet<AracTipi> _aracTipleri;
-    private readonly DbSet<OdemeTipi> _odemeTipleri;
-    private readonly DbSet<GelirKategori> _gelirKategorileri;
+    private readonly DbSet<OdemeTipi> _odemeTipleri; 
     private readonly DbSet<GiderKategori> _giderKategorileri;
 
     public ParametreService()
@@ -18,8 +17,7 @@ public class ParametreService
         _context = new IsTakipDbContext();
 
         _aracTipleri = _context.AracTipleri;
-        _odemeTipleri = _context.OdemeTipleri;
-        _gelirKategorileri = _context.GelirKategorileri;
+        _odemeTipleri = _context.OdemeTipleri; 
         _giderKategorileri = _context.GiderKategorileri;
     }
 
@@ -57,65 +55,50 @@ public class ParametreService
     // GELİR KATEGORİLERİ
     // =========================================================
 
-    public async Task<List<GelirKategoriDto>> GetAllGelirKategorileri()
+    public async Task<List<GelirKategoriDto>> GetAllAracTipi()
     {
-        return await _gelirKategorileri
+        return await _aracTipleri
             .AsNoTracking()
-            .OrderBy(k => k.GelirTuru)
+            .OrderBy(k => k.AracTipiId)
             .Select(k => new GelirKategoriDto
             {
-                Id = k.GelirKategoriId,
-                GelirKategoriName = k.GelirTuru,
-                IsActive = k.IsActive
+                Id = k.AracTipiId,
+                GelirKategoriName = k.AracTipiName
             }).ToListAsync();
     }
 
-    public async Task<(bool Basarili, string Mesaj)> GelirKategoriEkleAsync(string ad)
+    public async Task<(bool Basarili, string Mesaj)> AracTipiEkleAsync(string ad)
     {
         ad = (ad ?? string.Empty).Trim();
 
         if (string.IsNullOrWhiteSpace(ad))
-            return (false, "Kategori adı boş olamaz.");
+            return (false, "Araç tipi boş olamaz.");
 
-        bool varMi = await _gelirKategorileri
-            .AnyAsync(k => k.GelirTuru.ToLower() == ad.ToLower());
+        bool varMi = await _aracTipleri
+            .AnyAsync(k => k.AracTipiName.ToLower() == ad.ToLower());
 
         if (varMi)
-            return (false, $"'{ad}' kategorisi zaten kayıtlı.");
+            return (false, $"'{ad}' tipi zaten kayıtlı.");
 
-        _gelirKategorileri.Add(new GelirKategori { GelirTuru = ad, IsActive = true });
+        _aracTipleri.Add(new AracTipi { AracTipiName = ad});
         await _context.SaveChangesAsync();
 
-        return (true, "Gelir kategorisi eklendi.");
+        return (true, "Araç tipi eklendi.");
     }
 
-    public async Task<(bool Basarili, string Mesaj)> GelirKategoriSilAsync(int id)
+    public async Task<(bool Basarili, string Mesaj)> AracTipiSilAsync(int id)
     {
-        var kategori = await _gelirKategorileri.FirstOrDefaultAsync(k => k.GelirKategoriId == id);
+        var kategori = await _aracTipleri.FirstOrDefaultAsync(k => k.AracTipiId == id);
 
         if (kategori is null)
-            return (false, "Kategori bulunamadı.");
+            return (false, "Araç tipi bulunamadı.");
 
-        _gelirKategorileri.Remove(kategori);
+        _aracTipleri.Remove(kategori);
         await _context.SaveChangesAsync();
 
-        return (true, "Gelir kategorisi silindi.");
+        return (true, "Araç tipi silindi.");
     }
-
-    public async Task<(bool Basarili, string Mesaj)> GelirKategoriDurumDegistirAsync(int id)
-    {
-        var kategori = await _gelirKategorileri.FirstOrDefaultAsync(k => k.GelirKategoriId == id);
-
-        if (kategori is null)
-            return (false, "Kategori bulunamadı.");
-
-        kategori.IsActive = !kategori.IsActive;
-        await _context.SaveChangesAsync();
-
-        return (true, kategori.IsActive
-            ? "Kategori aktifleştirildi."
-            : "Kategori pasifleştirildi.");
-    }
+     
 
     // =========================================================
     // GİDER KATEGORİLERİ

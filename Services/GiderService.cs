@@ -28,72 +28,7 @@ public class GiderService
             GiderKategoriName = gk.GiderTuru
         }).ToListAsync();
     }
-
-    public async Task<(List<GiderDto> Kayitlar, int ToplamKayitSayisi)> GetAllWithDetails(int sayfaNumarasi, int sayfaBasinaKayit)
-    {
-        var skipMiktari = (sayfaNumarasi - 1) * sayfaBasinaKayit;
-
-        int toplamKayitSayisi = await _giderler.CountAsync();
-
-        var kayitlar = await _giderler
-            .AsNoTracking()
-
-            // Gider Kategorisi: LEFT JOIN
-            .GroupJoin(
-                _context.GiderKategorileri.AsNoTracking(),
-                gider => gider.GiderKategoriId,
-                kategori => kategori.GiderKategoriId,
-                (gider, kategoriler) => new
-                {
-                    Gider = gider,
-                    Kategoriler = kategoriler
-                })
-            .SelectMany(
-                x => x.Kategoriler.DefaultIfEmpty(),
-                (x, kategori) => new
-                {
-                    x.Gider,
-                    Kategori = kategori
-                })
-
-            // Ödeme Tipi: LEFT JOIN
-            .GroupJoin(
-                _context.OdemeTipleri.AsNoTracking(),
-                x => x.Gider.OdemeTipiId,
-                odeme => odeme.OdemeTipiId,
-                (x, odemeler) => new
-                {
-                    x.Gider,
-                    x.Kategori,
-                    Odemeler = odemeler
-                })
-            .SelectMany(
-                x => x.Odemeler.DefaultIfEmpty(),
-                (x, odeme) => new GiderDto
-                {
-                    Id = x.Gider.GiderId,
-                    OlusturmaTarihi = x.Gider.Tarih,
-
-                    GiderKategoriName = x.Kategori != null
-                        ? x.Kategori.GiderTuru
-                        : "Kategori bulunamadı",
-
-                    Aciklama = x.Gider.GiderAciklama,
-
-                    OdemeYöntemiName = odeme != null
-                        ? odeme.OdemeTipiName
-                        : "Ödeme tipi bulunamadı",
-
-                    Tutar = x.Gider.Miktar
-                })
-            .OrderByDescending(x => x.OlusturmaTarihi)
-            .Skip(skipMiktari)
-            .Take(sayfaBasinaKayit)
-            .ToListAsync();
-
-        return (kayitlar, toplamKayitSayisi);
-    }
-
+ 
 
     public async Task<(List<GiderDto> Kayitlar, int ToplamKayitSayisi)> GetAllWithDetails2(GiderDto filtreDto)
     {

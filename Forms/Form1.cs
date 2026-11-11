@@ -1,20 +1,25 @@
-﻿
-using IsTakip.Services;
+﻿using IsTakip.Services;
 using Krypton.Toolkit;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace IsTakip;
 
 public partial class Form1 : Form
 {
-    UserService _userService = new UserService();
+    private readonly UserService _userService = new();
     private const int MaxPinLength = 4;
     private const int MaxDeneme = 3;
     private int denemeSayisi = 0;
 
+    // Çift tıklama koruması: async işlem sürerken ikinci tıklama yok sayılır.
+    private bool _girisSuruyor;
+
+    // Açık olan ana form. Çıkışta yeni bir tane açmak yerine aynı örneği kapatırız.
+    private AnaForm? _anaForm;
+
     public Form1()
     {
         InitializeComponent();
-
     }
 
     private void Form1_Load(object sender, EventArgs e)
@@ -28,14 +33,33 @@ public partial class Form1 : Form
 
     private void btnGirisYap_Click(object sender, EventArgs e)
     {
+        if (!TextSecurityService.IsValid(txtKullaniciAdi.Text) || !TextSecurityService.IsValid(txtNum.Text))
+        {
+            MessageBox.Show("Lütfen geçerli bir kullanıcı adı ve şifre giriniz.");
+            SifreTemizle();
+            txtKullaniciAdi.Clear();
+            txtKullaniciAdi.Focus();
+            return;
+        }
+
         LoginControl();
+         
     }
 
     private async void LoginControl()
     {
+        // Çift tıklama / Enter + tıklama kombinasyonunda ikinci isteği engelle.
+        if (_girisSuruyor)
+        {
+            return;
+        }
+
         try
         {
-            string? secilenKullanici = txtKullaniciAdi.Text;
+            string? secilenKullanici = txtKullaniciAdi.Text?.Trim();
+
+            TextSecurityService.Protect(txtKullaniciAdi.TextBox);
+            TextSecurityService.Protect(txtNum.TextBox);
 
             if (string.IsNullOrEmpty(secilenKullanici))
             {
@@ -51,17 +75,20 @@ public partial class Form1 : Form
                 return;
             }
 
+            _girisSuruyor = true;
+            btnGirisYap.Enabled = false;
+
+            var (kullanici, basarili) = await _userService.KullaniciGirisKontrolAsync(secilenKullanici, txtNum.Text);
+            string _UserRoles = kullanici.UserRoles.Select(ur => ur.Role.RoleName).FirstOrDefault();
 
 
-            if (await _userService.KullaniciGirisKontrolAsync(txtKullaniciAdi.Text.Trim(), txtNum.Text))
+            if (basarili)
             {
-                UyariGizle();
-                denemeSayisi = 0;
+                UyariGizle();  
 
-                Environment.SetEnvironmentVariable("USERNAME", txtKullaniciAdi.Text.Trim(), EnvironmentVariableTarget.Process);
-                 
-                new AnaForm().Show();
-                this.Hide();
+                Oturum.Baslat(secilenKullanici, _UserRoles);
+                AnaFormAc();
+
                 return;
             }
 
@@ -76,16 +103,76 @@ public partial class Form1 : Form
             else
             {
                 UyariGoster("Çok fazla hatalı deneme. Terminal kilitlendi.");
-                btnGirisYap.Enabled = false;
             }
 
-            LoginClear();
+            // Kullanıcı adı korunur: yalnızca şifre temizlenir.
+            SifreTemizle();
         }
         catch (Exception ex)
         {
             UyariGoster("Giriş sırasında beklenmeyen bir hata oluştu: " + ex.Message);
-            LoginClear();
+            SifreTemizle();
         }
+        finally
+        {
+            _girisSuruyor = false;
+
+            if (!IsDisposed)
+            {
+                btnGirisYap.Enabled = denemeSayisi < MaxDeneme;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Ana formu tek örnek olarak açar. Form kapandığında giriş ekranı geri gelir;
+    /// böylece çıkışta mükerrer AnaForm örnekleri birikmez.
+    /// </summary>
+    private void AnaFormAc()
+    {
+        // Önceki örnek hâlâ açıksa (beklenmeyen durum) önce onu kapat.
+        if (_anaForm is { IsDisposed: false })
+        {
+            _anaForm.FormClosed -= AnaForm_FormClosed;
+            _anaForm.Close();
+            _anaForm.Dispose();
+        }
+
+        var form = new AnaForm();
+
+        _anaForm = form;
+        form.FormClosed += AnaForm_FormClosed;
+
+        form.Show();
+        Hide();
+    }
+
+    private void AnaForm_FormClosed(object? sender, FormClosedEventArgs e)
+    {
+        if (sender is Form kapanan)
+        {
+            kapanan.FormClosed -= AnaForm_FormClosed;
+        }
+
+        _anaForm = null;
+        Oturum.Bitir();
+
+        if (IsDisposed)
+        {
+            return;
+        }
+
+        // Yeni giriş için temiz bir ekran.
+        txtNum.Clear();
+        txtKullaniciAdi.Clear();
+        denemeSayisi = 0;
+        UyariGizle();
+        SifreDurumunuGuncelle();
+
+        Show();
+        WindowState = FormWindowState.Normal;
+        Activate();
+        txtKullaniciAdi.Focus();
     }
 
     private void btnGirisYapNumber_Click(object sender, EventArgs e)
@@ -109,7 +196,7 @@ public partial class Form1 : Form
         catch (Exception ex)
         {
             UyariGoster("Hata: " + ex.Message);
-            LoginClear();
+            SifreTemizle();
         }
     }
 
@@ -129,30 +216,28 @@ public partial class Form1 : Form
         catch (Exception ex)
         {
             UyariGoster("Hata: " + ex.Message);
-            LoginClear();
+            SifreTemizle();
         }
     }
 
     private void btnOK_Click(object sender, EventArgs e)
     {
         UyariGizle();
-        LoginClear();
+        SifreTemizle();
     }
 
     private void btnLogout_Click(object sender, EventArgs e)
     {
-        Environment.SetEnvironmentVariable("USERNAME", null, EnvironmentVariableTarget.Process);
+        Oturum.Bitir();
         Application.Exit();
     }
 
-
-    private void LoginClear()
+    private void SifreTemizle()
     {
         txtNum.Clear();
-        txtKullaniciAdi.Clear();
+
         SifreDurumunuGuncelle();
-        txtKullaniciAdi.Focus(); 
-        Environment.SetEnvironmentVariable("USERNAME", null); 
+        txtNum.Focus();
     }
 
     private void SifreDurumunuGuncelle()
@@ -194,5 +279,26 @@ public partial class Form1 : Form
         }
 
         UyariGizle();
+    }
+
+    /// <summary>Kullanıcı adı alanında Enter'a basınca imleci şifre alanına taşır.</summary>
+    private void txtKullaniciAdi_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.KeyCode != Keys.Enter)
+        {
+            return;
+        }
+
+        e.SuppressKeyPress = true;
+        e.Handled = true;
+
+        if (txtNum.Text.Length == 0)
+        {
+            txtNum.Focus();
+        }
+        else
+        {
+            LoginControl();
+        }
     }
 }

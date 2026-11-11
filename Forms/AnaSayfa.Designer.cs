@@ -1,4 +1,6 @@
-﻿namespace IsTakip
+﻿using IsTakip.Enum;
+
+namespace IsTakip
 {
     partial class AnaForm
     {
@@ -134,7 +136,7 @@
             btnAyarlar.TabIndex = 7;
             btnAyarlar.TabStop = false;
             btnAyarlar.Values.DropDownArrowColor = Color.Empty;
-            btnAyarlar.Values.Text = "⚙️   Ayarlar";
+            btnAyarlar.Values.Text = MenuGetText.Ayarlar;
             btnAyarlar.Click += btnAyarlar_Click;
             // 
             // btnBilgisayarım
@@ -150,7 +152,7 @@
             btnBilgisayarım.TabIndex = 6;
             btnBilgisayarım.TabStop = false;
             btnBilgisayarım.Values.DropDownArrowColor = Color.Empty;
-            btnBilgisayarım.Values.Text = "💻     Bilgisayarım";
+            btnBilgisayarım.Values.Text = MenuGetText.Bilgisayarim;
             btnBilgisayarım.Click += btnBilgisayarım_Click;
             // 
             // pnlActiveIndicator
@@ -164,7 +166,7 @@
             // btnDashboard
             // 
             btnDashboard.IsSelectable = false;
-            btnDashboard.Location = new Point(0, 14);
+            btnDashboard.Location = new Point(0, 15);
             btnDashboard.Name = "btnDashboard";
             btnDashboard.Size = new Size(250, 54);
             btnDashboard.StateCommon.Back.Color1 = Color.FromArgb(17, 24, 39);
@@ -174,7 +176,7 @@
             btnDashboard.TabIndex = 1;
             btnDashboard.TabStop = false;
             btnDashboard.Values.DropDownArrowColor = Color.Empty;
-            btnDashboard.Values.Text = "⌂     Ana Sayfa";
+            btnDashboard.Values.Text = MenuGetText.Dashboard;
             btnDashboard.Click += btnDashboard_Click;
             // 
             // btnGelir
@@ -190,7 +192,7 @@
             btnGelir.TabIndex = 2;
             btnGelir.TabStop = false;
             btnGelir.Values.DropDownArrowColor = Color.Empty;
-            btnGelir.Values.Text = "₺     Gelir";
+            btnGelir.Values.Text = MenuGetText.Gelir;
             btnGelir.Click += btnGelir_Click;
             // 
             // btnGider
@@ -206,7 +208,7 @@
             btnGider.TabIndex = 3;
             btnGider.TabStop = false;
             btnGider.Values.DropDownArrowColor = Color.Empty;
-            btnGider.Values.Text = "−     Gider";
+            btnGider.Values.Text = "− Gider";
             btnGider.Click += btnGider_Click;
             // 
             // btnRapor
@@ -222,7 +224,7 @@
             btnRapor.TabIndex = 4;
             btnRapor.TabStop = false;
             btnRapor.Values.DropDownArrowColor = Color.Empty;
-            btnRapor.Values.Text = "▥     Rapor";
+            btnRapor.Values.Text = MenuGetText.Rapor;
             btnRapor.Click += btnRapor_Click;
             // 
             // btnIletisim
@@ -238,7 +240,7 @@
             btnIletisim.TabIndex = 5;
             btnIletisim.TabStop = false;
             btnIletisim.Values.DropDownArrowColor = Color.Empty;
-            btnIletisim.Values.Text = "☎     İletişim";
+            btnIletisim.Values.Text = MenuGetText.Iletisim;
             btnIletisim.Click += btnIletisim_Click;
             // 
             // pnlBottomArea
@@ -256,7 +258,7 @@
             // 
             btnCikis.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             btnCikis.IsSelectable = false;
-            btnCikis.Location = new Point(0, 14);
+            btnCikis.Location = new Point(3, 0);
             btnCikis.Name = "btnCikis";
             btnCikis.Size = new Size(250, 54);
             btnCikis.StateCommon.Back.Color1 = Color.FromArgb(17, 24, 39);
@@ -266,7 +268,7 @@
             btnCikis.TabIndex = 0;
             btnCikis.TabStop = false;
             btnCikis.Values.DropDownArrowColor = Color.Empty;
-            btnCikis.Values.Text = "↪     Çıkış";
+            btnCikis.Values.Text = MenuGetText.Cikis;
             btnCikis.Click += btnCikis_Click;
             // 
             // pnlLogoArea
@@ -361,7 +363,7 @@
             // lblDate
             // 
             lblDate.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            lblDate.Location = new Point(353, 30);
+            lblDate.Location = new Point(310, 30);
             lblDate.Name = "lblDate";
             lblDate.Size = new Size(82, 20);
             lblDate.TabIndex = 2;
@@ -370,7 +372,7 @@
             // lblUser
             // 
             lblUser.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            lblUser.Location = new Point(819, 30);
+            lblUser.Location = new Point(802, 30);
             lblUser.Name = "lblUser";
             lblUser.Size = new Size(56, 20);
             lblUser.TabIndex = 3;

@@ -1,6 +1,7 @@
 ﻿using IsTakip.Context;
 using IsTakip.DTO;
 using IsTakip.Entities;
+using IsTakip.Enum;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -19,7 +20,6 @@ public class UserService
         _users = _context.Users;
     }
 
-    /// <summary>Yeni kullanıcı ekler; şifre düz metin olarak saklanmaz, hash'lenir.</summary>
     public async Task<(bool Basarili, string Mesaj)> KullaniciEkleAsync(
         string kullaniciAdi, string sifre, int roleId)
     {
@@ -31,7 +31,7 @@ public class UserService
         if (string.IsNullOrWhiteSpace(sifre))
             return (false, "Şifre boş olamaz.");
 
-        if (sifre.Length < MinSifreUzunlugu)
+        if (sifre.Length <= MinSifreUzunlugu && sifre.Length >= MinSifreUzunlugu)
             return (false, $"Şifre en az {MinSifreUzunlugu} karakter olmalıdır.");
 
         if (roleId <= 0)
@@ -52,7 +52,6 @@ public class UserService
             CreatedDate = DateTime.Now
         };
 
-        // PasswordHasher yalnızca tuz + hash üretir; düz metin saklanmaz.
         var hasher = new PasswordHasher<User>();
         yeniKullanici.PasswordHash = hasher.HashPassword(yeniKullanici, sifre);
 
@@ -68,6 +67,7 @@ public class UserService
     {
         return await _users
             .AsNoTracking()
+            .Where(u => u.UserName != RoleEnum.Admin.ToString())
             .OrderBy(u => u.UserName)
             .Select(u => new UserListeDto
             {
@@ -114,16 +114,16 @@ public class UserService
     }
 
 
-    public async Task<bool> KullaniciGirisKontrolAsync(string kullaniciAdi, string sifre)
+    public async Task<(User User, bool Basarili)> KullaniciGirisKontrolAsync(string kullaniciAdi, string sifre)
     {
         var kullanici = await _users
             .Include(u => u.UserRoles)
             .ThenInclude(ur => ur.Role)
             .FirstOrDefaultAsync(u => u.UserName == kullaniciAdi && u.IsActive);
         if (kullanici is null)
-            return false;
+            return (null, false);
         var hasher = new PasswordHasher<User>();
         var result = hasher.VerifyHashedPassword(kullanici, kullanici.PasswordHash, sifre);
-        return result == PasswordVerificationResult.Success;
+        return (kullanici, result == PasswordVerificationResult.Success);
     }
 }

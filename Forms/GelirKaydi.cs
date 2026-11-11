@@ -29,6 +29,9 @@ namespace IsTakip
         private readonly GelirListeDto? _duzenlenecekKayit;
         private bool DuzenlemeModu => _duzenlenecekKayit != null;
 
+        // Çift tıklama koruması: kayıt isteği sürerken ikinci tıklama yok sayılır.
+        private bool _islemSuruyor;
+
         private async void GelirKaydi_Load(object sender, EventArgs e)
         {
             comboAracTuru.DataSource = await _parametre.GetAllAracTipleri();
@@ -48,6 +51,9 @@ namespace IsTakip
             txtPlaka.Text = _duzenlenecekKayit.Plaka;
             txtTutar.Text = _duzenlenecekKayit.Tutar.ToString("0.00");
             txtMusteriTelefon.Text = _duzenlenecekKayit.MusteriTelefon.ToString();
+
+        
+
             comboAracTuru.SelectedIndex =
                 comboAracTuru.Items.Cast<AracTipiDto>()
                     .ToList()
@@ -71,6 +77,20 @@ namespace IsTakip
             await KayitIslemi(DuzenlemeModu);
         }
 
+        private void TextKontrol()
+        {
+            if (string.IsNullOrWhiteSpace(txtMüsteriAdi.Text) ||
+                string.IsNullOrWhiteSpace(txtMusteriTelefon.Text) ||
+                string.IsNullOrWhiteSpace(txtYapilanIslem.Text) ||
+                string.IsNullOrWhiteSpace(txtPlaka.Text) ||
+                string.IsNullOrWhiteSpace(txtTutar.Text) ||
+                comboAracTuru.SelectedIndex == -1 ||
+                comboOdemeTipi.SelectedIndex == -1)
+            {
+                MessageBox.Show("Lütfen tüm alanları doldurunuz.");
+            }
+        }
+
         private void KayıtTemizle()
         {
             txtMüsteriAdi.Text = string.Empty;
@@ -85,7 +105,17 @@ namespace IsTakip
 
         private async Task KayitIslemi(bool islem)
         {
-            bool sonuc = false;
+            if (_islemSuruyor)
+            {
+                return;
+            }
+
+            _islemSuruyor = true;
+            btnGelirKaydi.Enabled = false;
+            btnGelirKaydiUpdate.Enabled = false;
+
+            bool basarili = false;
+
             try
             {
                 if (comboAracTuru.SelectedItem is not AracTipiDto arac)
@@ -151,14 +181,14 @@ namespace IsTakip
 
                 if (!islem)
                 {
-                    sonuc = await _gelir.Add(dto);
+                    basarili = await _gelir.Add(dto);
                 }
                 else
                 {
-                    sonuc = await _gelir.Update(dto);
+                    basarili = await _gelir.Update(dto);
                 }
 
-                if (sonuc)
+                if (basarili)
                 {
                     MessageBox.Show(
                         islem ? "Gelir kaydı başarıyla güncellendi." : "Gelir kaydı başarıyla eklendi.",
@@ -186,7 +216,20 @@ namespace IsTakip
             }
             finally
             {
-                KayıtTemizle();
+                // Form yalnızca kayıt başarılıysa temizlenir. Doğrulama hatasında
+                // (return ile çıkılan yollarda) kullanıcının girdiği veriler korunur.
+                if (basarili)
+                {
+                    KayıtTemizle();
+                }
+
+                _islemSuruyor = false;
+
+                if (!IsDisposed)
+                {
+                    btnGelirKaydi.Enabled = true;
+                    btnGelirKaydiUpdate.Enabled = true;
+                }
             }
         }
 
