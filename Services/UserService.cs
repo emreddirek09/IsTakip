@@ -16,7 +16,7 @@ public class UserService
 
     public UserService()
     {
-        _context = new IsTakipDbContext();
+        _context = DbContextFactory.Olustur();
         _users = _context.Users;
     }
 
@@ -31,7 +31,7 @@ public class UserService
         if (string.IsNullOrWhiteSpace(sifre))
             return (false, "Şifre boş olamaz.");
 
-        if (sifre.Length <= MinSifreUzunlugu && sifre.Length >= MinSifreUzunlugu)
+        if (sifre.Length < MinSifreUzunlugu && sifre.Length > MinSifreUzunlugu)
             return (false, $"Şifre en az {MinSifreUzunlugu} karakter olmalıdır.");
 
         if (roleId <= 0)
@@ -96,8 +96,7 @@ public class UserService
 
         return (true, "Kullanıcı silindi.");
     }
-
-    /// <summary>Aktif/pasif durumunu tersine çevirir.</summary>
+     
     public async Task<(bool Basarili, string Mesaj)> KullaniciDurumDegistirAsync(int userId)
     {
         var kullanici = await _users.FirstOrDefaultAsync(u => u.UserId == userId);

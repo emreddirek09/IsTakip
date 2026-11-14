@@ -1,14 +1,70 @@
 using System.Reflection;
 using Microsoft.Data.SqlClient;
+using Microsoft.Data.Sqlite;
 using Microsoft.Extensions.Configuration;
 
 namespace IsTakip.Context;
- 
+
 internal static class DbConfiguration
 {
     public const string ConnectionStringName = "IsTakipDb";
     private const string PasswordEnvironmentVariable = "ISTAKIP_DB_PASSWORD";
     private const string UserSecretsIdKey = "UserSecretsId";
+
+    private static bool _baslatildi;
+
+    /// <summary>
+    /// Aktif sağlayıcıyı appsettings.json'dan bir kez okur ve uygulama geneline yayar.
+    /// Birden fazla çağrı güvenlidir.
+    /// </summary>
+    public static void Baslat()
+    {
+        if (_baslatildi)
+        {
+            return;
+        }
+
+        VeritabaniAyarlari.Ayarla(GetSaglayici());
+        _baslatildi = true;
+    }
+
+    /// <summary>
+    /// "Database:Provider" anahtarını okur. Anahtar yoksa SQL Server kabul edilir,
+    /// böylece mevcut kurulumlar etkilenmez.
+    /// </summary>
+    public static VeritabaniSaglayici GetSaglayici()
+    {
+        string? deger = BuildConfiguration()[VeritabaniAyarlari.SaglayiciAnahtari];
+
+        if (string.IsNullOrWhiteSpace(deger))
+        {
+            return VeritabaniSaglayici.SqlServer;
+        }
+
+        if (System.Enum.TryParse(deger.Trim(), ignoreCase: true, out VeritabaniSaglayici saglayici))
+        {
+            return saglayici;
+        }
+
+        throw new InvalidOperationException(
+            $"'{VeritabaniAyarlari.SaglayiciAnahtari}' değeri tanınmadı: '{deger}'. " +
+            $"Desteklenen değerler: {nameof(VeritabaniSaglayici.SqlServer)}, {nameof(VeritabaniSaglayici.Sqlite)}.");
+    }
+
+    /// <summary>
+    /// SQLite bağlantı dizesi. Dosya yoksa ilk bağlantıda oluşturulur.
+    /// </summary>
+    public static string GetSqliteConnectionString()
+    {
+        Directory.CreateDirectory(VeritabaniAyarlari.Klasor);
+
+        return new SqliteConnectionStringBuilder
+        {
+            DataSource = VeritabaniAyarlari.DosyaYolu,
+            Mode = SqliteOpenMode.ReadWriteCreate,
+            Cache = SqliteCacheMode.Shared
+        }.ToString();
+    }
 
     public static string GetConnectionString()
     {

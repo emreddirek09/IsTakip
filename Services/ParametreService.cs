@@ -14,7 +14,7 @@ public class ParametreService
 
     public ParametreService()
     {
-        _context = new IsTakipDbContext();
+        _context = DbContextFactory.Olustur();
 
         _aracTipleri = _context.AracTipleri;
         _odemeTipleri = _context.OdemeTipleri; 
@@ -50,10 +50,6 @@ public class ParametreService
                 RoleName = r.RoleName
             }).ToListAsync();
     }
-
-    // =========================================================
-    // GELİR KATEGORİLERİ
-    // =========================================================
 
     public async Task<List<GelirKategoriDto>> GetAllAracTipi()
     {
@@ -99,11 +95,6 @@ public class ParametreService
         return (true, "Araç tipi silindi.");
     }
      
-
-    // =========================================================
-    // GİDER KATEGORİLERİ
-    // =========================================================
-
     public async Task<List<GiderKategoriDto>> GetGiderKategorileriAsync()
     {
         return await _giderKategorileri
@@ -142,8 +133,7 @@ public class ParametreService
 
         if (kategori is null)
             return (false, "Kategori bulunamadı.");
-
-        // Geçmiş gider kayıtları kategoriye referans veriyor; silmek yerine pasifleştirin.
+         
         bool kullaniliyor = await _context.Giderler.AnyAsync(g => g.GiderKategoriId == id);
 
         if (kullaniliyor)

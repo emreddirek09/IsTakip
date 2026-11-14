@@ -81,6 +81,7 @@ public partial class Form1 : Form
             var (kullanici, basarili) = await _userService.KullaniciGirisKontrolAsync(secilenKullanici, txtNum.Text);
             string _UserRoles = kullanici.UserRoles.Select(ur => ur.Role.RoleName).FirstOrDefault();
 
+            //  order pasif yapınca hata veriyor
 
             if (basarili)
             {

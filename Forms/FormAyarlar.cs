@@ -285,7 +285,7 @@ public partial class FormAyarlar : Form
                 return;
             }
 
-            if (txtKullaniciSifre.Text.Length >= MinSifreUzunlugu || txtKullaniciSifre.Text.Length <= MinSifreUzunlugu)
+            if (txtKullaniciSifre.Text.Length < MinSifreUzunlugu || txtKullaniciSifre.Text.Length > MinSifreUzunlugu)
             {
                 HataGoster($"Şifre en az {MinSifreUzunlugu} karakter olmalıdır.");
                 txtKullaniciSifre.Focus();

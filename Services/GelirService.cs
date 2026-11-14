@@ -1,6 +1,7 @@
 ﻿using IsTakip.Context;
 using IsTakip.DTO;
 using IsTakip.Entities;
+using IsTakip.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Graph.Drives.Item.Items.Item.Workbook.Functions.IsNumber;
 
@@ -15,7 +16,7 @@ public class GelirService
 
     public GelirService()
     {
-        _context = new IsTakipDbContext();
+        _context = DbContextFactory.Olustur();
 
         _musteriler = _context.MusteriBilgileri;
         _gelirler = _context.Gelirler;
@@ -222,20 +223,22 @@ public class GelirService
 
     public async Task<decimal> TumGelir()
     {
-        decimal toplamTutar = await _gelirler
-         .SumAsync(g => (decimal?)g.Tutar) ?? 0m;
-        return toplamTutar;
+        return await _gelirler
+            .Select(g => g.Tutar)
+            .ToplamAsync();
     }
     public async Task<decimal> NakitGelir()
     {
-        decimal NakitTutar = await _gelirler.Where(g => g.OdemeYöntemiId == 2)
-            .SumAsync(g => (decimal?)g.Tutar) ?? 0m;
-        return NakitTutar;
+        return await _gelirler
+            .Where(g => g.OdemeYöntemiId == 2)
+            .Select(g => g.Tutar)
+            .ToplamAsync();
     }
     public async Task<decimal> KartGelir()
     {
-        decimal KartTutar = await _gelirler.Where(g => g.OdemeYöntemiId == 3)
-            .SumAsync(g => (decimal?)g.Tutar) ?? 0m;
-        return KartTutar;
+        return await _gelirler
+            .Where(g => g.OdemeYöntemiId == 3)
+            .Select(g => g.Tutar)
+            .ToplamAsync();
     }
 }

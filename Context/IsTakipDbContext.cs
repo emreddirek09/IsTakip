@@ -21,9 +21,30 @@ public class IsTakipDbContext : DbContext
 
 
 
+    public IsTakipDbContext()
+    {
+    }
+
+    public IsTakipDbContext(DbContextOptions options) : base(options)
+    {
+    }
+
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-    {  
-        if (!optionsBuilder.IsConfigured)
+    {
+        if (optionsBuilder.IsConfigured)
+        {
+            return;
+        }
+
+        // Sağlayıcı appsettings.json'daki "Database:Provider" değerine göre seçilir.
+        // Anahtar yoksa SQL Server kullanılır (mevcut davranış korunur).
+        DbConfiguration.Baslat();
+
+        if (VeritabaniAyarlari.SqliteMi)
+        {
+            optionsBuilder.UseSqlite(DbConfiguration.GetSqliteConnectionString());
+        }
+        else
         {
             optionsBuilder.UseSqlServer(DbConfiguration.GetConnectionString());
         }

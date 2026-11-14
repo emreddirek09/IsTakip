@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yol Haritası</title>
+<style>
+:root{
+  --bg:#f6f7f9; --surface:#fff; --surface-2:#f0f2f5; --ink:#161a20; --ink-2:#4a5361;
+  --ink-3:#78818f; --line:#e2e6ec; --line-strong:#cdd4de;
+  --accent-ink:#0e4a3c; --accent-soft:#e6f2ee;
+  --ok:#1b7a43; --ok-soft:#e7f5ec;
+  --warn:#b25e09; --warn-soft:#fdf1e3;
+  --crit:#b42318; --crit-soft:#fdecea;
+  --info:#3555a8; --info-soft:#e9eefb;
+  --code-bg:#eef1f5;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1116; --surface:#151a21; --surface-2:#1b222b; --ink:#e7ecf2; --ink-2:#aab4c2;
+    --ink-3:#7d8797; --line:#242c37; --line-strong:#323c49;
+    --accent-ink:#9fe4d2; --accent-soft:#16322c;
+    --ok:#5cc98a; --ok-soft:#14301f;
+    --warn:#f0a54a; --warn-soft:#382710;
+    --crit:#f97066; --crit-soft:#3a1a18;
+    --info:#8fa9ff; --info-soft:#1a2340;
+    --code-bg:#1b222b;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1116; --surface:#151a21; --surface-2:#1b222b; --ink:#e7ecf2; --ink-2:#aab4c2;
+  --ink-3:#7d8797; --line:#242c37; --line-strong:#323c49;
+  --accent-ink:#9fe4d2; --accent-soft:#16322c;
+  --ok:#5cc98a; --ok-soft:#14301f;
+  --warn:#f0a54a; --warn-soft:#382710;
+  --crit:#f97066; --crit-soft:#3a1a18;
+  --info:#8fa9ff; --info-soft:#1a2340;
+  --code-bg:#1b222b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px;
+  font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:40px 20px 80px}
+header.top{border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:36px}
+.eyebrow{font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.15;margin:10px 0;letter-spacing:-.02em}
+.lede{color:var(--ink-2);font-size:17px;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-size:13.5px;color:var(--ink-3)}
+.meta b{color:var(--ink-2);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:26px 0 4px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stat .k{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);font-weight:600}
+.stat .v{font-size:22px;font-weight:650;margin-top:2px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-3);
+   margin:52px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);font-weight:700}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin:5px 0}
+code{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;font-size:.88em;
+     background:var(--code-bg);border-radius:4px;padding:1px 5px}
+pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;
+    overflow-x:auto;font-size:13px;line-height:1.5;margin:10px 0 0}
+pre code{background:none;padding:0;font-size:inherit}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);
+      border-radius:10px;overflow:hidden;font-size:14.5px;margin:0 0 16px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--surface-2);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3)}
+tr:last-child td{border-bottom:none}
+td.n{color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ok,.warn,.crit,.info{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.04em;
+  padding:2px 8px;border-radius:4px;white-space:nowrap}
+.ok{color:var(--ok);background:var(--ok-soft)}
+.warn{color:var(--warn);background:var(--warn-soft)}
+.crit{color:var(--crit);background:var(--crit-soft)}
+.info{color:var(--info);background:var(--info-soft)}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 14px}
+.box h3{font-size:16px;margin-bottom:8px}
+.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+.callout{background:var(--surface-2);border-left:4px solid var(--line-strong);border-radius:0 10px 10px 0;
+  padding:14px 18px;margin:0 0 16px;font-size:14.5px;color:var(--ink-2)}
+.callout.crit{border-left-color:var(--crit)}
+.callout.warn{border-left-color:var(--warn)}
+.callout b{color:var(--ink)}
+.phase{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--accent-ink);
+  background:var(--accent-soft);padding:2px 9px;border-radius:999px;margin-bottom:8px}
+.step{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:start;
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:10px}
+.step .num{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;
+  background:var(--accent-soft);color:var(--accent-ink);font-weight:800;font-size:15px}
+.step h3{font-size:16px;margin:0 0 4px}
+.step p{margin:0;font-size:14.5px;color:var(--ink-2)}
+.step .eff{font-size:13px;color:var(--ink-3);white-space:nowrap;padding-top:3px}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-3)}
+.ask{background:var(--info-soft);border-radius:12px;padding:18px 20px;margin:0 0 12px}
+.ask h3{font-size:16px;color:var(--info);margin-bottom:6px}
+.ask p{margin:0;font-size:14.5px;color:var(--ink-2)}
+@media (max-width:600px){
+  .wrap{padding:28px 16px 56px}
+  table{display:block;overflow-x:auto;white-space:nowrap}
+  .step{grid-template-columns:1fr}
+  .step .eff{padding-top:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="eyebrow">IsTakip &middot; Yol Haritası</div>
+  <h1>Analiz ve Geçiş Planı</h1>
+  <p class="lede">SQLite geçişi, Serilog entegrasyonu ve Form1 tasarımı için mevcut durum analizi.
+  Bu sayfa <b>hiçbir kod değişikliği yapılmadan</b> hazırlandı — onayınızdan sonra uygulanacak.</p>
+  <div class="meta">
+    <span><b>Tarih:</b> 14 Kasım 2026</span>
+    <span><b>Dal:</b> master</span>
+    <span><b>HEAD:</b> 57f4d27</span>
+    <span><b>Mod:</b> Yalnızca analiz</span>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="k">Commit edilmemiş</div><div class="v">1 dosya</div></div>
+    <div class="stat"><div class="k">Migration</div><div class="v">8</div></div>
+    <div class="stat"><div class="k">SQLite engeli</div><div class="v">4</div></div>
+    <div class="stat"><div class="k">Form</div><div class="v">12</div></div>
+    <div class="stat"><div class="k">Servis</div><div class="v">5</div></div>
+  </div>
+</header>
+
+<h2><span class="phase">AŞAMA 1</span> Git durumu ve mimari</h2>
+
+<p>Çalışma ağacında <b>tek</b> değişiklik var ve size ait:</p>
+<pre><code> M Forms/Form1.cs        (+1 satır — "// order pasif yapınca hata veriyor" notu)</code></pre>
+<p>Bu satıra dokunulmadı, geri alınmadı. Son commit <code>57f4d27 "Son"</code> ve öncesindeki
+8 commit incelendi. Uzak depoya herhangi bir işlem yapılmadı.</p>
+
+<div class="box">
+  <h3>Mimari — korunması gereken yapı</h3>
+  <table>
+    <thead><tr><th>Katman</th><th>Konum</th><th>Durum</th></tr></thead>
+    <tbody>
+      <tr><td>Entity</td><td class="n">Entities/ (11 sınıf)</td><td><span class="ok">Sade POCO</span> — SQL Server'a özel attribute yok</td></tr>
+      <tr><td>DbContext</td><td class="n">Context/IsTakipDbContext.cs</td><td><span class="ok">Uygun</span> — 11 DbSet, Fluent API ilişkiler</td></tr>
+      <tr><td>Bağlantı</td><td class="n">Context/DbConfiguration.cs</td><td><span class="crit">SQL Server'a bağlı</span> — SqlConnectionStringBuilder</td></tr>
+      <tr><td>Servis</td><td class="n">Services/ (5 sınıf)</td><td><span class="warn">Kendi DbContext'ini kuruyor</span> — DI yok</td></tr>
+      <tr><td>Form</td><td class="n">Forms/ (12 form)</td><td><span class="ok">Korunacak</span> — Krypton.Toolkit 105.26.7.201</td></tr>
+      <tr><td>Giriş noktası</td><td class="n">Program.cs</td><td><span class="warn">12 satır</span> — şema/migration işlemi yok</td></tr>
+      <tr><td>Migration</td><td class="n">Migrations/ (mig1–mig8)</td><td><span class="crit">SQL Server'a özel</span></td></tr>
+    </tbody>
+  </table>
+  <p>Servisler <code>new IsTakipDbContext()</code> ile kendi bağlamını açıyor — DI konteyneri yok.
+  <code>Microsoft.Extensions.Hosting</code> paketi referanslı ama hiçbir yerde kullanılmıyor
+  (<code>Betalgo.Ranul.OpenAI</code> paketleri de ölü referans). Bu, hem Serilog hem SQLite
+  geçişinde belirleyici olacak.</p>
+</div>
+
+<div class="callout crit">
+  <b>Güvenlik açığı (mevcut durum):</b> <code>appsettings.json</code> içinde <code>sa</code> hesabının
+  parolası düz metin olarak duruyor ve dosya git'te izleniyor. <code>DbConfiguration</code>
+  ortam değişkeni ve user-secrets desteğini zaten barındırıyor; parolanın dosyadan çıkarılması
+  bu geçişte ele alınmalı.
+</div>
+
+<h2><span class="phase">AŞAMA 2</span> Önceki düzeltmelerin kontrolü</h2>
+
+<p>Düzeltme panosundaki maddelerin kodda karşılığı tek tek arandı:</p>
+
+<table>
+  <thead><tr><th>Madde</th><th>Kodda</th><th>Not</th></tr></thead>
+  <tbody>
+    <tr><td>Oturum kullanıcısının taşınması</td><td><span class="ok">Tamam</span></td><td><code>Oturum</code> sınıfı; <code>Environment</code> hack'i kaldırıldı</td></tr>
+    <tr><td>Çift tıklama koruması</td><td><span class="ok">Tamam</span></td><td>5 formda <code>_islemSuruyor</code></td></tr>
+    <tr><td>Rol bazlı menü</td><td><span class="warn">Kısmi</span></td><td>Görsel gizleme var, yetki kontrolü yok</td></tr>
+    <tr><td>Metin doğrulama</td><td><span class="warn">Kısmi</span></td><td>Yalnızca 2 formda; tutar alanını bozuyor</td></tr>
+    <tr><td>Migration uygulaması</td><td><span class="crit">Yok</span></td><td>Hiçbir yerde <code>Migrate()</code> çağrılmıyor</td></tr>
+    <tr><td>Giriş hatası yönetimi</td><td><span class="crit">Bozuk</span></td><td>Yanlış şifrede NRE — deneme kilidi devre dışı</td></tr>
+    <tr><td>Kullanıcı ekleme</td><td><span class="crit">Bozuk</span></td><td>Şifre kontrolü her zaman hata veriyor</td></tr>
+  </tbody>
+</table>
+
+<div class="callout crit">
+  <b>Geçişe başlamadan önce kapatılması gereken 3 hata.</b> Bunlar yeni işin üstüne biner ve test
+  sırasında hangi hatanın neyden geldiği anlaşılmaz:
+  <ol style="margin:8px 0 0">
+    <li><code>Forms/Form1.cs:82</code> — <code>kullanici.UserRoles</code>, <code>basarili</code> kontrolünden önce okunuyor → yanlış şifrede NRE.</li>
+    <li><code>Forms/FormAyarlar.cs:288</code> — <code>Length &gt;= 4 || Length &lt;= 4</code> her zaman doğru → kullanıcı eklenemiyor.</li>
+    <li><code>Services/UserService.cs:34</code> — aynı mantık hatası sunucu tarafında.</li>
+  </ol>
+</div>
+
+<h2><span class="phase">AŞAMA 3</span> Serilog entegrasyonu — plan</h2>
+
+<p>Projede DI konteyneri yok; bu yüzden "host'a bağlama" yaklaşımı uygun değil.
+Önerilen yapı, mevcut mimariye en az dokunan seçenek:</p>
+
+<div class="box">
+  <h3>Önerilen tasarım</h3>
+  <ul>
+    <li><b>Tek giriş noktası:</b> <code>Services/LogService.cs</code> (statik). Uygulama kodu doğrudan
+        <code>Serilog.Log</code> ile konuşmaz; yarın başka bir hedef eklenirse tek yerden değişir.</li>
+    <li><b>Başlatma:</b> <code>Program.Main</code> içinde, <code>Application.Run</code>'dan önce
+        <code>LogService.Baslat()</code>; <code>Application.ApplicationExit</code>'te <code>Kapat()</code>
+        — açılış/kapanış kaydı buradan düşer.</li>
+    <li><b>Hedef:</b> <code>%LOCALAPPDATA%\IsTakip\Logs\istakip-yyyyMMdd.log</code>, günlük dosya,
+        düz metin şablonu (<code>{Timestamp:yyyy-MM-dd HH:mm:ss.fff} [{Level:u3}] [{Kategori}] {Message}</code>).</li>
+    <li><b>Saklama:</b> 30 gün, <code>retainedFileCountLimit: 30</code> ile otomatik silme.</li>
+    <li><b>Kategoriler:</b> Serilog seviyeleri + <code>LogService</code> içinde
+        <code>Olustur / Oku / Guncelle / Sil / Bilgi / Uyari / Hata / Kritik</code> sarmalayıcıları.</li>
+  </ul>
+</div>
+
+<div class="box">
+  <h3>Nereye log konacak</h3>
+  <table>
+    <thead><tr><th>Katman</th><th>Kayıt</th></tr></thead>
+    <tbody>
+      <tr><td>Servisler (5 sınıf)</td><td>Her <code>Add/Update/Delete/Ekle/Sil/DurumDegistir</code> sonrası CREATE/UPDATE/DELETE;
+        kayıt kimliği + tablo adı, <b>tutar/kişi bilgisi değil</b></td></tr>
+      <tr><td>Giriş</td><td>Başarılı giriş (kullanıcı adı), başarısız deneme sayacı, kilitlenme (WARNING)</td></tr>
+      <tr><td>26 <code>catch</code> bloğu</td><td>Hepsi <code>Hata(ex)</code> ile stack trace yazacak;
+        kullanıcıya gösterilen mesaj değişmeyecek</td></tr>
+      <tr><td>Program</td><td>Uygulama açıldı/kapandı, sürüm, çalışma klasörü</td></tr>
+    </tbody>
+  </table>
+  <p><b>Gizlilik:</b> <code>PasswordHash</code>, PIN (<code>txtNum</code>), müşteri telefonu/adresi ve
+  tutar değerleri loglanmayacak. Log çağrılarında yalnızca kimlik ve işlem türü geçecek.</p>
+</div>
+
+<p><b>Eklenecek paket:</b> <code>Serilog</code> + <code>Serilog.Sinks.File</code> — yalnızca 2 paket;
+<code>Serilog.Extensions.Hosting</code> gerekmez.</p>
+
+<h2><span class="phase">AŞAMA 4</span> MSSQL → SQLite — teknik analiz</h2>
+
+<div class="callout warn">
+  <b>Net sonuç:</b> mevcut 8 migration SQLite'ta <b>çalışmaz</b>. Geçiş, "sadece paketi değiştirmek"
+  değil, yeni bir migration tabanı oluşturmak demek. Aşağıda engeller tek tek listelendi.
+</div>
+
+<div class="box">
+  <h3>Engel 1 — Migration'lar SQL Server SQL'i üretiyor <span class="crit">Kritik</span></h3>
+  <p>mig1–mig8, SQL Server sağlayıcısıyla üretildiği için içlerinde T-SQL'e özel parçalar var:</p>
+  <ul>
+    <li>Kolon tipleri: <code>nvarchar(max)</code>, <code>bit</code>, <code>datetime2</code>, <code>decimal(18,2)</code></li>
+    <li>Kimlik kolonları: <code>.Annotation("SqlServer:Identity", "1, 1")</code></li>
+    <li><code>mig8</code> içinde 3 adet ham T-SQL: <code>IF NOT EXISTS (...) INSERT INTO [Roles] ...</code>,
+        <code>DELETE r FROM [Roles] r ...</code> — SQLite bu sözdizimini tanımaz.</li>
+  </ul>
+  <p><code>Migrate()</code> bu migration'ları SQLite üzerinde çalıştırmaya kalkarsa ilk ham SQL'de
+  <code>SqliteException</code> ile durur.</p>
+</div>
+
+<div class="box">
+  <h3>Engel 2 — DbConfiguration SQL Server'a kilitli <span class="crit">Kritik</span></h3>
+  <p><code>SqlConnectionStringBuilder</code>, <code>IntegratedSecurity</code>,
+  <code>ISTAKIP_DB_PASSWORD</code> mantığı ve <code>Microsoft.Data.SqlClient</code> referansı doğrudan
+  SqlServer'a bağlı. SQLite'ta bunların hiçbiri anlamlı değil — bağlantı yalnızca
+  <code>Data Source=&lt;yol&gt;</code>.</p>
+</div>
+
+<div class="box">
+  <h3>Engel 3 — Başlangıç akışı yok <span class="warn">Yüksek</span></h3>
+  <p><code>Program.cs</code> hiçbir şema işlemi yapmıyor; bu yüzden <b>mig8 bugün de büyük olasılıkla
+  uygulanmamış</b> (GelirKategorileri tablosu ve roller elle eklenmiş olabilir). SQLite'a geçerken
+  şemanın kim tarafından ve nasıl kurulacağı net bir karar gerektiriyor.</p>
+</div>
+
+<div class="box">
+  <h3>Engel 4 — Veri taşıma <span class="warn">Yüksek</span></h3>
+  <p>SQLite dosyası boş başlar. Mevcut MSSQL verisi (gelir, gider, müşteri, kullanıcı, roller,
+  kategoriler) için tek seferlik bir aktarım gerekir. Parola <b>hash'leri</b> taşınabilir
+  (<code>PasswordHasher</code> algoritması veritabanından bağımsız), yani kullanıcılar şifre
+  değiştirmek zorunda kalmaz.</p>
+</div>
+
+<div class="box">
+  <h3>Önerilen geçiş stratejisi <span class="ok">Öneri</span></h3>
+  <ol>
+    <li><b>Sağlayıcı soyutlaması:</b> <code>DbConfiguration</code>'a sağlayıcı anahtarı
+        (<code>SqlServer</code> | <code>Sqlite</code>) ekle; bağlantı kurma mantığını ikiye ayır.
+        MSSQL kolu <b>silinmez</b> — geri dönüş yolu açık kalır.</li>
+    <li><b>Yeni migration tabanı:</b> mevcut <code>Migrations/</code> klasörü <b>silinmez</b>;
+        ayrı bir klasörde (<code>Migrations/Sqlite</code>) SQLite için temiz bir başlangıç migration'ı
+        üretilir. Böylece MSSQL geçmişi de korunur.</li>
+    <li><b>Şema kurulumu:</b> SQLite modunda <code>Program.Main</code> içinde
+        <code>Database.Migrate()</code> çağrılır — <code>EnsureCreated</code> ile <b>birlikte kullanılmaz</b>.</li>
+    <li><b>Roller:</b> ham T-SQL yerine C# tarafında <code>Any()</code> kontrolü + <code>Add()</code>
+        ile eklenir; iki sağlayıcıda da çalışır.</li>
+    <li><b>Veri aktarımı:</b> ayrı, tek seferlik bir araç: MSSQL'den okur, SQLite'a yazar;
+        tablolar ilişki sırasına göre taşınır.</li>
+    <li><b>Doğrulama:</b> kayıt sayıları tablo tablo karşılaştırılır; aktarım sonrası MSSQL veritabanı
+        <b>salt okunur</b> olarak korunur.</li>
+  </ol>
+</div>
+
+<div class="callout">
+  <b>Yedekleme:</b> Geçiş öncesi <code>IsTakipDb</code> için bir <code>.bak</code> yedeği alınmalı.
+  Bu işlem veritabanı üzerinde çalıştığı için <b>onayınızla</b> yapılacak.
+</div>
+
+<h2><span class="phase">AŞAMA 5</span> Form1 tasarımı</h2>
+
+<p>İyi haber: onaylanan <code>login.html</code> tasarımı <b>zaten uygulanmış durumda</b>.</p>
+
+<table>
+  <thead><tr><th>Tasarım öğesi</th><th>Form1'de</th></tr></thead>
+  <tbody>
+    <tr><td>Pencere ölçüsü (1280×760, ortada)</td><td><span class="ok">Var</span> — <code>ClientSize = 1280×760</code></td></tr>
+    <tr><td>Sol koyu marka paneli, ayırıcı çizgiler</td><td><span class="ok">Var</span> — <code>0x26,0x31,0x43</code> tonları</td></tr>
+    <tr><td>Sağ form paneli (beyaz kart)</td><td><span class="ok">Var</span> — <code>pnlForm</code></td></tr>
+    <tr><td>Yeşil aksan (<code>#22C55E</code>)</td><td><span class="ok">Var</span> — giriş butonu ve kutular</td></tr>
+    <tr><td>4 haneli PIN girişi</td><td><span class="ok">Var</span> — <code>MaxPinLength = 4</code></td></tr>
+  </tbody>
+</table>
+
+<p><b>Geriye kalan iş</b> yeni tasarım değil, ince ayar: PIN kutularında Enter davranışı, hata mesajının
+tasarımdaki kırmızı şeride taşınması ve <code>txtKullaniciAdi.MaxLength</code>'in
+<code>TextSecurityService.Protect</code> tarafından 250'ye çekilmesinin engellenmesi.</p>
+
+<div class="callout crit">
+  Form1'deki hata bu aşamayı da etkiliyor: yanlış PIN girildiğinde ekranda tasarımın uyarı şeridi değil,
+  <code>NullReferenceException</code> metni görünüyor. Tasarım doğrulaması için önce bu düzeltilmeli.
+</div>
+
+<h2><span class="phase">AŞAMA 6</span> Build ve test durumu</h2>
+
+<table>
+  <thead><tr><th>Kontrol</th><th>Sonuç</th></tr></thead>
+  <tbody>
+    <tr><td>IDE tanılaması (<code>Error</code>)</td><td><span class="ok">Temiz</span> — açık dosyalarda hata yok</td></tr>
+    <tr><td><code>dotnet build</code></td><td><span class="warn">Çalıştırılamadı</span> — ortam komutları geçici olarak engelledi</td></tr>
+    <tr><td>Uygulama çalıştırma / UI testi</td><td><span class="warn">Yapılmadı</span> — kod değişikliği olmadan anlamlı değil</td></tr>
+    <tr><td>Veritabanı işlemi</td><td><span class="ok">Yapılmadı</span> — talimat gereği hiçbir DB işlemi denenmedi</td></tr>
+  </tbody>
+</table>
+
+<h2>Önerilen uygulama sırası</h2>
+
+<div class="step">
+  <div class="num">1</div>
+  <div>
+    <h3>Kritik hatalar + tutar alanı</h3>
+    <p>Form1 NRE, FormAyarlar/UserService şifre kontrolü, tutar alanındaki beyaz liste bozulması,
+    GiderKaydi'de doğrulama hatasında veri silinmesi.</p>
+  </div>
+  <div class="eff">~30 dk</div>
+</div>
+<div class="step">
+  <div class="num">2</div>
+  <div>
+    <h3>Serilog altyapısı</h3>
+    <p>Yeni <code>LogService</code>, <code>Program.cs</code> bağlantısı, 26 <code>catch</code> bloğu,
+    servis CRUD kayıtları, açılış/kapanış logu.</p>
+  </div>
+  <div class="eff">~2 saat</div>
+</div>
+<div class="step">
+  <div class="num">3</div>
+  <div>
+    <h3>DbConfiguration sağlayıcı soyutlaması</h3>
+    <p>SQL Server / SQLite ayrımı; mevcut davranış bozulmadan.</p>
+  </div>
+  <div class="eff">~1 saat</div>
+</div>
+<div class="step">
+  <div class="num">4</div>
+  <div>
+    <h3>SQLite migration tabanı + şema kurulumu</h3>
+    <p><code>Migrations/Sqlite</code>, <code>Program.Main</code> içinde kontrollü <code>Migrate()</code>,
+    C# tarafında rol tohumlaması.</p>
+  </div>
+  <div class="eff">~2 saat</div>
+</div>
+<div class="step">
+  <div class="num">5</div>
+  <div>
+    <h3>Veri aktarım aracı ve doğrulama</h3>
+    <p>Tek seferlik aktarım, tablo tablo kayıt sayısı karşılaştırması, MSSQL salt okunur.</p>
+  </div>
+  <div class="eff">~2 saat</div>
+</div>
+<div class="step">
+  <div class="num">6</div>
+  <div>
+    <h3>Form1 ince ayar + akış testleri</h3>
+    <p>Enter davranışı, uyarı şeridi, MaxLength; tüm formların uçtan uca denenmesi.</p>
+  </div>
+  <div class="eff">~1 saat</div>
+</div>
+
+<h2>Karar gereken noktalar</h2>
+
+<div class="ask">
+  <h3>1 · Sıra</h3>
+  <p>Önce 3 kritik hata mı kapatılsın, yoksa doğrudan Serilog/SQLite işine mi girilsin? <b>Önerim: önce hatalar.</b></p>
+</div>
+<div class="ask">
+  <h3>2 · SQLite tek hedef mi?</h3>
+  <p>MSSQL desteği ikinci seçenek olarak korunsun mu? <b>Önerim: evet</b> — <code>DbConfiguration</code>'da sağlayıcı anahtarı ile.</p>
+</div>
+<div class="ask">
+  <h3>3 · Veri aktarımı</h3>
+  <p>MSSQL'deki mevcut kayıtlar SQLite'a taşınsın mı, yoksa SQLite temiz kurulumla mı başlasın?</p>
+</div>
+<div class="ask">
+  <h3>4 · Log detayı</h3>
+  <p>CRUD kayıtlarında tutar/kişi bilgisi hiç yazılmasın mı, yoksa log dosyası yerelde kaldığı için
+  tutar da yazılsın mı? <b>Önerim: yazılmasın</b> — yalnızca kimlik ve işlem türü.</p>
+</div>
+<div class="ask">
+  <h3>5 · appsettings.json</h3>
+  <p><code>sa</code> parolası bu çalışmada dosyadan çıkarılsın mı? (Ortam değişkeni / user-secrets
+  desteği zaten hazır.)</p>
+</div>
+
+<div class="callout">
+  <b>Durum:</b> Analiz tamamlandı, <b>hiçbir dosya değiştirilmedi</b>, hiçbir commit atılmadı,
+  veritabanına erişilmedi. Onayınızla <b>1. adımdan</b> başlayıp her aşama sonunda build + rapor
+  ile ilerleyeceğim.
+</div>
+
+<footer>
+  IsTakip · yol haritası analizi · 14 Kasım 2026 · kod değişikliği içermez
+</footer>
+
+</div>
+</body>
+</html>

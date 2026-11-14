@@ -16,7 +16,7 @@ public class DashboardService
 
     public DashboardService()
     {
-        _context = new IsTakipDbContext();
+        _context = DbContextFactory.Olustur();
 
         _gelirs = _context.Gelirler;
         _giders = _context.Giderler;
@@ -29,7 +29,8 @@ public class DashboardService
 
         return await _gelirs
             .Where(g => g.Tarih >= baslangic && g.Tarih <= bitis)
-            .SumAsync(g => g.Tutar);
+            .Select(g => g.Tutar)
+            .ToplamAsync();
     }
 
     public async Task<int> GetCountofMonth()
@@ -56,7 +57,8 @@ public class DashboardService
 
         return await _giders
             .Where(g => g.Tarih >= baslangic && g.Tarih <= bitis)
-            .SumAsync(g => g.Miktar);
+            .Select(g => g.Miktar)
+            .ToplamAsync();
     }
 
     public async Task<List<(DateTime date, int count)>> GetGelirListByDateRange()
