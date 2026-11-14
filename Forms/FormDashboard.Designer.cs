@@ -393,15 +393,16 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            AutoScroll = true;
             BackColor = Color.White;
             ClientSize = new Size(1634, 906);
             Controls.Add(kryptonPanel9);
             Controls.Add(kryptonPanel6);
             Controls.Add(kryptonPanel5);
             Controls.Add(dashPanelHeader);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Margin = new Padding(3, 2, 3, 2);
             Name = "FormDashboard";
-            Text = "Dashboard";
             TopMost = true;
             Load += FormDashboard_Load;
             ((System.ComponentModel.ISupportInitialize)dashPanelHeader).EndInit();

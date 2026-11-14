@@ -91,7 +91,7 @@ namespace IsTakip.Forms
             kryptonPanel5.Margin = new Padding(3, 2, 3, 2);
             kryptonPanel5.Name = "kryptonPanel5";
             kryptonPanel5.PanelBackStyle = PaletteBackStyle.GridHeaderRowCustom3;
-            kryptonPanel5.Size = new Size(792, 125);
+            kryptonPanel5.Size = new Size(704, 125);
             kryptonPanel5.StateCommon.Color1 = Color.FromArgb(209, 226, 215);
             kryptonPanel5.StateCommon.Color2 = Color.FromArgb(255, 224, 192);
             kryptonPanel5.StateCommon.ColorAlign = PaletteRectangleAlign.Control;
@@ -103,7 +103,7 @@ namespace IsTakip.Forms
             // 
             btnGelirRapor.Location = new Point(226, 46);
             btnGelirRapor.Name = "btnGelirRapor";
-            btnGelirRapor.Size = new Size(319, 25);
+            btnGelirRapor.Size = new Size(231, 25);
             btnGelirRapor.StateCommon.Back.Color1 = Color.White;
             btnGelirRapor.StateCommon.Back.Color2 = Color.White;
             btnGelirRapor.StateCommon.Border.Color1 = Color.FromArgb(200, 200, 200);
@@ -123,19 +123,19 @@ namespace IsTakip.Forms
             // kryptonPanel2
             // 
             kryptonPanel2.Controls.Add(btnGiderRapor);
-            kryptonPanel2.Location = new Point(871, 11);
+            kryptonPanel2.Location = new Point(765, 11);
             kryptonPanel2.Margin = new Padding(3, 2, 3, 2);
             kryptonPanel2.Name = "kryptonPanel2";
             kryptonPanel2.PanelBackStyle = PaletteBackStyle.FormCustom3;
-            kryptonPanel2.Size = new Size(792, 125);
+            kryptonPanel2.Size = new Size(704, 125);
             kryptonPanel2.StateCommon.Color1 = Color.FromArgb(217, 227, 243);
             kryptonPanel2.TabIndex = 1;
             // 
             // btnGiderRapor
             // 
-            btnGiderRapor.Location = new Point(322, 46);
+            btnGiderRapor.Location = new Point(234, 46);
             btnGiderRapor.Name = "btnGiderRapor";
-            btnGiderRapor.Size = new Size(319, 25);
+            btnGiderRapor.Size = new Size(231, 25);
             btnGiderRapor.StateCommon.Back.Color1 = Color.White;
             btnGiderRapor.StateCommon.Back.Color2 = Color.White;
             btnGiderRapor.StateCommon.Border.Color1 = Color.FromArgb(200, 200, 200);
@@ -158,7 +158,7 @@ namespace IsTakip.Forms
             dashPanelHeader.Location = new Point(0, 0);
             dashPanelHeader.Margin = new Padding(3, 2, 3, 2);
             dashPanelHeader.Name = "dashPanelHeader";
-            dashPanelHeader.Size = new Size(1650, 128);
+            dashPanelHeader.Size = new Size(1562, 128);
             dashPanelHeader.StateCommon.Color1 = Color.FromArgb(224, 224, 224);
             dashPanelHeader.StateNormal.Color1 = SystemColors.ButtonFace;
             dashPanelHeader.TabIndex = 1;
@@ -167,16 +167,16 @@ namespace IsTakip.Forms
             // 
             kryptonDataGridView1.BorderStyle = BorderStyle.None;
             kryptonDataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            kryptonDataGridView1.Location = new Point(4, 4);
+            kryptonDataGridView1.Location = new Point(0, 0);
             kryptonDataGridView1.Margin = new Padding(4);
             kryptonDataGridView1.Name = "kryptonDataGridView1";
             kryptonDataGridView1.RowHeadersWidth = 51;
-            kryptonDataGridView1.Size = new Size(1547, 550);
+            kryptonDataGridView1.Size = new Size(1319, 514);
             kryptonDataGridView1.TabIndex = 0;
             // 
             // btnSonrakiSayfa
             // 
-            btnSonrakiSayfa.Location = new Point(1504, 855);
+            btnSonrakiSayfa.Location = new Point(1272, 824);
             btnSonrakiSayfa.Margin = new Padding(3, 2, 3, 2);
             btnSonrakiSayfa.Name = "btnSonrakiSayfa";
             btnSonrakiSayfa.Size = new Size(98, 23);
@@ -187,7 +187,7 @@ namespace IsTakip.Forms
             // 
             // btnOncekiSayfa
             // 
-            btnOncekiSayfa.Location = new Point(1401, 855);
+            btnOncekiSayfa.Location = new Point(1169, 824);
             btnOncekiSayfa.Margin = new Padding(3, 2, 3, 2);
             btnOncekiSayfa.Name = "btnOncekiSayfa";
             btnOncekiSayfa.Size = new Size(98, 23);
@@ -202,7 +202,7 @@ namespace IsTakip.Forms
             kryptonPanel6.Location = new Point(51, 291);
             kryptonPanel6.Margin = new Padding(4);
             kryptonPanel6.Name = "kryptonPanel6";
-            kryptonPanel6.Size = new Size(1555, 558);
+            kryptonPanel6.Size = new Size(1319, 513);
             kryptonPanel6.StateNormal.Color1 = Color.MintCream;
             kryptonPanel6.TabIndex = 3;
             // 
@@ -300,12 +300,12 @@ namespace IsTakip.Forms
             kryptonPanel1.Location = new Point(13, 13);
             kryptonPanel1.Margin = new Padding(4);
             kryptonPanel1.Name = "kryptonPanel1";
-            kryptonPanel1.Size = new Size(1650, 945);
+            kryptonPanel1.Size = new Size(1562, 945);
             kryptonPanel1.TabIndex = 2;
             // 
             // lblSayfaBilgi
             // 
-            lblSayfaBilgi.Location = new Point(1401, 883);
+            lblSayfaBilgi.Location = new Point(1169, 861);
             lblSayfaBilgi.Name = "lblSayfaBilgi";
             lblSayfaBilgi.Size = new Size(6, 2);
             lblSayfaBilgi.TabIndex = 7;
@@ -431,10 +431,12 @@ namespace IsTakip.Forms
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1669, 971);
+            AutoScroll = true;
+            ClientSize = new Size(1584, 971);
             Controls.Add(kryptonPanel5);
             Controls.Add(kryptonPanel2);
             Controls.Add(kryptonPanel1);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Margin = new Padding(3, 2, 3, 2);
             Name = "FormRapor";
             Text = "FormRapor";

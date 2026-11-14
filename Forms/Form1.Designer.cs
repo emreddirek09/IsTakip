@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             rootPanel = new Krypton.Toolkit.KryptonPanel();
             rightPanel = new Krypton.Toolkit.KryptonPanel();
             centerTable = new TableLayoutPanel();
@@ -74,8 +75,7 @@
             lblHero1 = new Krypton.Toolkit.KryptonLabel();
             lblBrandSub = new Krypton.Toolkit.KryptonLabel();
             lblBrandName = new Krypton.Toolkit.KryptonLabel();
-            brandTile = new Krypton.Toolkit.KryptonPanel();
-            lblBrandLetter = new Krypton.Toolkit.KryptonLabel();
+            kryptonPictureBox1 = new Krypton.Toolkit.KryptonPictureBox();
             ((System.ComponentModel.ISupportInitialize)rootPanel).BeginInit();
             rootPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)rightPanel).BeginInit();
@@ -86,8 +86,7 @@
             pnlAlert.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)brandPanel).BeginInit();
             brandPanel.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)brandTile).BeginInit();
-            brandTile.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)kryptonPictureBox1).BeginInit();
             SuspendLayout();
             // 
             // rootPanel
@@ -598,6 +597,7 @@
             // 
             // brandPanel
             // 
+            brandPanel.Controls.Add(kryptonPictureBox1);
             brandPanel.Controls.Add(lblFootVersion);
             brandPanel.Controls.Add(lblFootSep2);
             brandPanel.Controls.Add(lblFootServer);
@@ -614,7 +614,6 @@
             brandPanel.Controls.Add(lblHero1);
             brandPanel.Controls.Add(lblBrandSub);
             brandPanel.Controls.Add(lblBrandName);
-            brandPanel.Controls.Add(brandTile);
             brandPanel.Dock = DockStyle.Left;
             brandPanel.Location = new Point(0, 0);
             brandPanel.Name = "brandPanel";
@@ -632,7 +631,7 @@
             lblFootVersion.StateCommon.ShortText.Color1 = Color.FromArgb(139, 152, 171);
             lblFootVersion.StateCommon.ShortText.Font = new Font("Consolas", 8.5F);
             lblFootVersion.TabIndex = 16;
-            lblFootVersion.Values.Text = "v2.0";
+            lblFootVersion.Values.Text = "v1.0";
             // 
             // lblFootSep2
             // 
@@ -651,7 +650,7 @@
             lblFootServer.StateCommon.ShortText.Color1 = Color.FromArgb(139, 152, 171);
             lblFootServer.StateCommon.ShortText.Font = new Font("Consolas", 8.5F);
             lblFootServer.TabIndex = 14;
-            lblFootServer.Values.Text = "EMRE-EATZY";
+            lblFootServer.Values.Text = "BATTAL BATAR";
             // 
             // lblFootSep1
             // 
@@ -786,30 +785,17 @@
             lblBrandName.StateCommon.ShortText.Color1 = Color.FromArgb(248, 250, 252);
             lblBrandName.StateCommon.ShortText.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             lblBrandName.TabIndex = 1;
-            lblBrandName.Values.Text = "EATZY";
+            lblBrandName.Values.Text = "BB";
             // 
-            // brandTile
+            // kryptonPictureBox1
             // 
-            brandTile.Controls.Add(lblBrandLetter);
-            brandTile.Location = new Point(46, 44);
-            brandTile.Name = "brandTile";
-            brandTile.Size = new Size(46, 46);
-            brandTile.StateCommon.Color1 = Color.FromArgb(34, 197, 94);
-            brandTile.StateCommon.Color2 = Color.FromArgb(34, 197, 94);
-            brandTile.TabIndex = 0;
-            // 
-            // lblBrandLetter
-            // 
-            lblBrandLetter.AutoSize = false;
-            lblBrandLetter.Location = new Point(0, 0);
-            lblBrandLetter.Name = "lblBrandLetter";
-            lblBrandLetter.Size = new Size(46, 46);
-            lblBrandLetter.StateCommon.ShortText.Color1 = Color.FromArgb(6, 36, 15);
-            lblBrandLetter.StateCommon.ShortText.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
-            lblBrandLetter.StateCommon.ShortText.TextH = Krypton.Toolkit.PaletteRelativeAlign.Center;
-            lblBrandLetter.StateCommon.ShortText.TextV = Krypton.Toolkit.PaletteRelativeAlign.Center;
-            lblBrandLetter.TabIndex = 0;
-            lblBrandLetter.Values.Text = "E";
+            kryptonPictureBox1.Image = (Image)resources.GetObject("kryptonPictureBox1.Image");
+            kryptonPictureBox1.Location = new Point(46, 40);
+            kryptonPictureBox1.Name = "kryptonPictureBox1";
+            kryptonPictureBox1.Size = new Size(54, 50);
+            kryptonPictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            kryptonPictureBox1.TabIndex = 17;
+            kryptonPictureBox1.TabStop = false;
             // 
             // Form1
             // 
@@ -818,11 +804,12 @@
             BackColor = Color.FromArgb(238, 241, 245);
             ClientSize = new Size(1280, 760);
             Controls.Add(rootPanel);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Margin = new Padding(3, 4, 3, 4);
             MinimumSize = new Size(1120, 700);
             Name = "Form1";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Eatzy POS — Oturum Açma";
+            Text = "Oturum Açma";
             Load += Form1_Load;
             ((System.ComponentModel.ISupportInitialize)rootPanel).EndInit();
             rootPanel.ResumeLayout(false);
@@ -835,8 +822,7 @@
             pnlAlert.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)brandPanel).EndInit();
             brandPanel.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)brandTile).EndInit();
-            brandTile.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)kryptonPictureBox1).EndInit();
             ResumeLayout(false);
 
         }
@@ -845,8 +831,6 @@
 
         private Krypton.Toolkit.KryptonPanel rootPanel;
         private Krypton.Toolkit.KryptonPanel brandPanel;
-        private Krypton.Toolkit.KryptonPanel brandTile;
-        private Krypton.Toolkit.KryptonLabel lblBrandLetter;
         private Krypton.Toolkit.KryptonLabel lblBrandName;
         private Krypton.Toolkit.KryptonLabel lblBrandSub;
         private Krypton.Toolkit.KryptonLabel lblHero1;
@@ -891,5 +875,6 @@
         private System.Windows.Forms.Label lblFootnote;
         private Krypton.Toolkit.KryptonLabel kryptonLabel1;
         private Krypton.Toolkit.KryptonTextBox txtKullaniciAdi;
+        private Krypton.Toolkit.KryptonPictureBox kryptonPictureBox1;
     }
 }

@@ -28,17 +28,19 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.SuspendLayout();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormIleitis));
+            SuspendLayout();
             // 
-            // FormIletisim
+            // FormIleitis
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Name = "FormIletisim";
-            this.Text = "FormIletisim";
-            this.Load += new System.EventHandler(this.FormIletisim_Load);
-            this.ResumeLayout(false);
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            AutoScroll = true;
+            ClientSize = new Size(700, 422);
+            Icon = (Icon)resources.GetObject("$this.Icon");
+            Name = "FormIleitis";
+            Load += FormIletisim_Load;
+            ResumeLayout(false);
 
         }
 

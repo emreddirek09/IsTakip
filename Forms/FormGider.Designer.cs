@@ -287,12 +287,12 @@
             kryptonPanel1.Location = new Point(3, 2);
             kryptonPanel1.Margin = new Padding(4);
             kryptonPanel1.Name = "kryptonPanel1";
-            kryptonPanel1.Size = new Size(1650, 945);
+            kryptonPanel1.Size = new Size(1588, 979);
             kryptonPanel1.TabIndex = 2;
             // 
             // lblToplamKayit
             // 
-            lblToplamKayit.Location = new Point(1404, 892);
+            lblToplamKayit.Location = new Point(1182, 863);
             lblToplamKayit.Margin = new Padding(3, 2, 3, 2);
             lblToplamKayit.Name = "lblToplamKayit";
             lblToplamKayit.Size = new Size(6, 2);
@@ -301,7 +301,7 @@
             // 
             // btnSonrakiSayfa
             // 
-            btnSonrakiSayfa.Location = new Point(1504, 855);
+            btnSonrakiSayfa.Location = new Point(1282, 826);
             btnSonrakiSayfa.Margin = new Padding(3, 2, 3, 2);
             btnSonrakiSayfa.Name = "btnSonrakiSayfa";
             btnSonrakiSayfa.Size = new Size(98, 23);
@@ -312,7 +312,7 @@
             // 
             // btnOncekiSayfa
             // 
-            btnOncekiSayfa.Location = new Point(1404, 855);
+            btnOncekiSayfa.Location = new Point(1182, 826);
             btnOncekiSayfa.Margin = new Padding(3, 2, 3, 2);
             btnOncekiSayfa.Name = "btnOncekiSayfa";
             btnOncekiSayfa.Size = new Size(98, 23);
@@ -329,7 +329,7 @@
             kryptonDataGridView1.Margin = new Padding(4);
             kryptonDataGridView1.Name = "kryptonDataGridView1";
             kryptonDataGridView1.RowHeadersWidth = 100;
-            kryptonDataGridView1.Size = new Size(1547, 550);
+            kryptonDataGridView1.Size = new Size(1337, 550);
             kryptonDataGridView1.TabIndex = 0;
             kryptonDataGridView1.CellContentClick += kryptonDataGridView1_CellContentClick;
             // 
@@ -343,7 +343,7 @@
             dashPanelHeader.Location = new Point(0, 0);
             dashPanelHeader.Margin = new Padding(3, 2, 3, 2);
             dashPanelHeader.Name = "dashPanelHeader";
-            dashPanelHeader.Size = new Size(1650, 128);
+            dashPanelHeader.Size = new Size(1588, 128);
             dashPanelHeader.StateCommon.Color1 = Color.FromArgb(224, 224, 224);
             dashPanelHeader.StateNormal.Color1 = SystemColors.ButtonFace;
             dashPanelHeader.TabIndex = 1;
@@ -370,10 +370,12 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1669, 971);
+            AutoScroll = true;
+            ClientSize = new Size(1584, 971);
             Controls.Add(kryptonPanel1);
             Controls.Add(object_efaba7ed_5f2f_4b09_96bf_b3b6e4d53aad);
             Controls.Add(object_c89ac789_0459_49d4_9579_936fac272db2);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Margin = new Padding(3, 2, 3, 2);
             Name = "FormGilder";
             Load += FormGider_Load;

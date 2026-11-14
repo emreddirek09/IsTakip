@@ -87,7 +87,7 @@
             kryptonPanel1.Location = new Point(-8, 3);
             kryptonPanel1.Margin = new Padding(4);
             kryptonPanel1.Name = "kryptonPanel1";
-            kryptonPanel1.Size = new Size(1641, 923);
+            kryptonPanel1.Size = new Size(1590, 923);
             kryptonPanel1.TabIndex = 1;
             // 
             // giderPanel
@@ -96,7 +96,7 @@
             giderPanel.Controls.Add(btnGiderKategoriEkle);
             giderPanel.Controls.Add(txtGiderKategoriAdi);
             giderPanel.Controls.Add(lblGiderKategori);
-            giderPanel.Location = new Point(1055, 219);
+            giderPanel.Location = new Point(984, 219);
             giderPanel.Name = "giderPanel";
             giderPanel.PanelBackStyle = Krypton.Toolkit.PaletteBackStyle.ButtonNavigatorStack;
             giderPanel.Size = new Size(407, 440);
@@ -142,7 +142,7 @@
             gelirPanel.Controls.Add(BtnAracTipiEkle);
             gelirPanel.Controls.Add(txtGelirKategoriAdi);
             gelirPanel.Controls.Add(kryptonLabel4);
-            gelirPanel.Location = new Point(588, 219);
+            gelirPanel.Location = new Point(517, 219);
             gelirPanel.Name = "gelirPanel";
             gelirPanel.PanelBackStyle = Krypton.Toolkit.PaletteBackStyle.ButtonNavigatorStack;
             gelirPanel.Size = new Size(407, 440);
@@ -193,7 +193,7 @@
             kullaniciPanel.Controls.Add(comboKullaniciRole);
             kullaniciPanel.Controls.Add(kryptonLabel1);
             kullaniciPanel.ImeMode = ImeMode.Off;
-            kullaniciPanel.Location = new Point(128, 219);
+            kullaniciPanel.Location = new Point(57, 219);
             kullaniciPanel.Name = "kullaniciPanel";
             kullaniciPanel.PanelBackStyle = Krypton.Toolkit.PaletteBackStyle.ButtonNavigatorStack;
             kullaniciPanel.Size = new Size(407, 440);
@@ -275,7 +275,7 @@
             dashPanelHeader.Location = new Point(0, 0);
             dashPanelHeader.Margin = new Padding(3, 2, 3, 2);
             dashPanelHeader.Name = "dashPanelHeader";
-            dashPanelHeader.Size = new Size(1641, 128);
+            dashPanelHeader.Size = new Size(1590, 128);
             dashPanelHeader.StateCommon.Color1 = Color.FromArgb(224, 224, 224);
             dashPanelHeader.StateNormal.Color1 = SystemColors.ButtonFace;
             dashPanelHeader.TabIndex = 2;
@@ -283,7 +283,7 @@
             // kryptonPanel4
             // 
             kryptonPanel4.Controls.Add(kryptonButton3);
-            kryptonPanel4.Location = new Point(1055, 8);
+            kryptonPanel4.Location = new Point(984, 8);
             kryptonPanel4.Margin = new Padding(3, 2, 3, 2);
             kryptonPanel4.Name = "kryptonPanel4";
             kryptonPanel4.PanelBackStyle = Krypton.Toolkit.PaletteBackStyle.GridHeaderColumnCustom1;
@@ -303,7 +303,7 @@
             // kryptonPanel2
             // 
             kryptonPanel2.Controls.Add(kryptonButton2);
-            kryptonPanel2.Location = new Point(588, 8);
+            kryptonPanel2.Location = new Point(517, 8);
             kryptonPanel2.Margin = new Padding(3, 2, 3, 2);
             kryptonPanel2.Name = "kryptonPanel2";
             kryptonPanel2.PanelBackStyle = Krypton.Toolkit.PaletteBackStyle.FormCustom3;
@@ -323,7 +323,7 @@
             // kryptonPanel5
             // 
             kryptonPanel5.Controls.Add(kryptonButton1);
-            kryptonPanel5.Location = new Point(128, 5);
+            kryptonPanel5.Location = new Point(57, 5);
             kryptonPanel5.Margin = new Padding(3, 2, 3, 2);
             kryptonPanel5.Name = "kryptonPanel5";
             kryptonPanel5.PanelBackStyle = Krypton.Toolkit.PaletteBackStyle.GridHeaderRowCustom3;
@@ -348,8 +348,10 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1634, 906);
+            AutoScroll = true;
+            ClientSize = new Size(1584, 971);
             Controls.Add(kryptonPanel1);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "FormAyarlar";
             Load += FormAyarlar_Load;
             ((System.ComponentModel.ISupportInitialize)kryptonPanel1).EndInit();

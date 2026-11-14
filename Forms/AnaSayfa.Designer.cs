@@ -136,7 +136,7 @@ namespace IsTakip
             btnAyarlar.TabIndex = 7;
             btnAyarlar.TabStop = false;
             btnAyarlar.Values.DropDownArrowColor = Color.Empty;
-            btnAyarlar.Values.Text = MenuGetText.Ayarlar;
+            btnAyarlar.Values.Text = "⚙ Ayarlar";
             btnAyarlar.Click += btnAyarlar_Click;
             // 
             // btnBilgisayarım
@@ -152,7 +152,7 @@ namespace IsTakip
             btnBilgisayarım.TabIndex = 6;
             btnBilgisayarım.TabStop = false;
             btnBilgisayarım.Values.DropDownArrowColor = Color.Empty;
-            btnBilgisayarım.Values.Text = MenuGetText.Bilgisayarim;
+            btnBilgisayarım.Values.Text = "💻 Bilgisayarım";
             btnBilgisayarım.Click += btnBilgisayarım_Click;
             // 
             // pnlActiveIndicator
@@ -176,7 +176,7 @@ namespace IsTakip
             btnDashboard.TabIndex = 1;
             btnDashboard.TabStop = false;
             btnDashboard.Values.DropDownArrowColor = Color.Empty;
-            btnDashboard.Values.Text = MenuGetText.Dashboard;
+            btnDashboard.Values.Text = "⌂ Ana Sayfa";
             btnDashboard.Click += btnDashboard_Click;
             // 
             // btnGelir
@@ -192,7 +192,7 @@ namespace IsTakip
             btnGelir.TabIndex = 2;
             btnGelir.TabStop = false;
             btnGelir.Values.DropDownArrowColor = Color.Empty;
-            btnGelir.Values.Text = MenuGetText.Gelir;
+            btnGelir.Values.Text = "₺ Gelir";
             btnGelir.Click += btnGelir_Click;
             // 
             // btnGider
@@ -224,7 +224,7 @@ namespace IsTakip
             btnRapor.TabIndex = 4;
             btnRapor.TabStop = false;
             btnRapor.Values.DropDownArrowColor = Color.Empty;
-            btnRapor.Values.Text = MenuGetText.Rapor;
+            btnRapor.Values.Text = "▥ Rapor";
             btnRapor.Click += btnRapor_Click;
             // 
             // btnIletisim
@@ -240,7 +240,7 @@ namespace IsTakip
             btnIletisim.TabIndex = 5;
             btnIletisim.TabStop = false;
             btnIletisim.Values.DropDownArrowColor = Color.Empty;
-            btnIletisim.Values.Text = MenuGetText.Iletisim;
+            btnIletisim.Values.Text = "☎ İletişim";
             btnIletisim.Click += btnIletisim_Click;
             // 
             // pnlBottomArea
@@ -268,7 +268,7 @@ namespace IsTakip
             btnCikis.TabIndex = 0;
             btnCikis.TabStop = false;
             btnCikis.Values.DropDownArrowColor = Color.Empty;
-            btnCikis.Values.Text = MenuGetText.Cikis;
+            btnCikis.Values.Text = "↪ Çıkış";
             btnCikis.Click += btnCikis_Click;
             // 
             // pnlLogoArea
@@ -363,7 +363,7 @@ namespace IsTakip
             // lblDate
             // 
             lblDate.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            lblDate.Location = new Point(310, 30);
+            lblDate.Location = new Point(267, 30);
             lblDate.Name = "lblDate";
             lblDate.Size = new Size(82, 20);
             lblDate.TabIndex = 2;
@@ -372,7 +372,7 @@ namespace IsTakip
             // lblUser
             // 
             lblUser.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            lblUser.Location = new Point(802, 30);
+            lblUser.Location = new Point(785, 30);
             lblUser.Name = "lblUser";
             lblUser.Size = new Size(56, 20);
             lblUser.TabIndex = 3;
@@ -403,6 +403,7 @@ namespace IsTakip
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            AutoScroll = true;
             BackColor = Color.FromArgb(245, 247, 250);
             ClientSize = new Size(1440, 900);
             Controls.Add(mainArea);
