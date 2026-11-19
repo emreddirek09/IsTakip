@@ -38,6 +38,9 @@
             System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea3 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
             System.Windows.Forms.DataVisualization.Charting.Legend legend3 = new System.Windows.Forms.DataVisualization.Charting.Legend();
             System.Windows.Forms.DataVisualization.Charting.Series series3 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea4 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend4 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series4 = new System.Windows.Forms.DataVisualization.Charting.Series();
             dashPanelHeader = new Krypton.Toolkit.KryptonPanel();
             kryptonPanel3 = new Krypton.Toolkit.KryptonPanel();
             lblGunlukGider = new Krypton.Toolkit.KryptonLabel();
@@ -65,6 +68,9 @@
             kryptonPanel7 = new Krypton.Toolkit.KryptonPanel();
             chartKar = new System.Windows.Forms.DataVisualization.Charting.Chart();
             kryptonLabel2 = new Krypton.Toolkit.KryptonLabel();
+            kryptonPanel8 = new Krypton.Toolkit.KryptonPanel();
+            chartFinans = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            kryptonLabel3 = new Krypton.Toolkit.KryptonLabel();
             ((System.ComponentModel.ISupportInitialize)dashPanelHeader).BeginInit();
             dashPanelHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)kryptonPanel3).BeginInit();
@@ -89,6 +95,9 @@
             ((System.ComponentModel.ISupportInitialize)kryptonPanel7).BeginInit();
             kryptonPanel7.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)chartKar).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)kryptonPanel8).BeginInit();
+            kryptonPanel8.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)chartFinans).BeginInit();
             SuspendLayout();
             // 
             // dashPanelHeader
@@ -353,7 +362,7 @@
             kryptonPanel6.Location = new Point(745, 194);
             kryptonPanel6.Margin = new Padding(3, 2, 3, 2);
             kryptonPanel6.Name = "kryptonPanel6";
-            kryptonPanel6.Size = new Size(654, 350);
+            kryptonPanel6.Size = new Size(653, 350);
             kryptonPanel6.TabIndex = 3;
             // 
             // chart2HaftalikGiderIslemleri
@@ -424,6 +433,45 @@
             kryptonLabel2.TabIndex = 2;
             kryptonLabel2.Values.Text = "Günlük Toplam Kar";
             // 
+            // kryptonPanel8
+            // 
+            kryptonPanel8.Controls.Add(chartFinans);
+            kryptonPanel8.Controls.Add(kryptonLabel3);
+            kryptonPanel8.Location = new Point(745, 550);
+            kryptonPanel8.Margin = new Padding(3, 2, 3, 2);
+            kryptonPanel8.Name = "kryptonPanel8";
+            kryptonPanel8.Size = new Size(653, 350);
+            kryptonPanel8.TabIndex = 5;
+            // 
+            // chartFinans
+            // 
+            chartArea4.Name = "ChartArea1";
+            chartFinans.ChartAreas.Add(chartArea4);
+            legend4.Name = "Legend1";
+            chartFinans.Legends.Add(legend4);
+            chartFinans.Location = new Point(22, 51);
+            chartFinans.Margin = new Padding(3, 2, 3, 2);
+            chartFinans.Name = "chartFinans";
+            series4.ChartArea = "ChartArea1";
+            series4.Legend = "Legend1";
+            series4.Name = "Series1";
+            chartFinans.Series.Add(series4);
+            chartFinans.Size = new Size(615, 281);
+            chartFinans.TabIndex = 3;
+            chartFinans.Text = "chartFinans";
+            chartFinans.Click += chartFinans_Click;
+            // 
+            // kryptonLabel3
+            // 
+            kryptonLabel3.LabelStyle = Krypton.Toolkit.LabelStyle.AlternateControl;
+            kryptonLabel3.Location = new Point(22, 2);
+            kryptonLabel3.Margin = new Padding(3, 2, 3, 2);
+            kryptonLabel3.Name = "kryptonLabel3";
+            kryptonLabel3.Size = new Size(197, 29);
+            kryptonLabel3.StateCommon.ShortText.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            kryptonLabel3.TabIndex = 2;
+            kryptonLabel3.Values.Text = "Haftalık Finans Özeti";
+            // 
             // FormDashboard
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -431,6 +479,7 @@
             AutoScroll = true;
             BackColor = Color.White;
             ClientSize = new Size(1634, 906);
+            Controls.Add(kryptonPanel8);
             Controls.Add(kryptonPanel7);
             Controls.Add(kryptonPanel6);
             Controls.Add(kryptonPanel5);
@@ -471,6 +520,10 @@
             kryptonPanel7.ResumeLayout(false);
             kryptonPanel7.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)chartKar).EndInit();
+            ((System.ComponentModel.ISupportInitialize)kryptonPanel8).EndInit();
+            kryptonPanel8.ResumeLayout(false);
+            kryptonPanel8.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)chartFinans).EndInit();
             ResumeLayout(false);
 
         }
@@ -503,5 +556,8 @@
         private Krypton.Toolkit.KryptonPanel kryptonPanel7;
         private System.Windows.Forms.DataVisualization.Charting.Chart chartKar;
         private Krypton.Toolkit.KryptonLabel kryptonLabel2;
+        private Krypton.Toolkit.KryptonPanel kryptonPanel8;
+        private System.Windows.Forms.DataVisualization.Charting.Chart chartFinans;
+        private Krypton.Toolkit.KryptonLabel kryptonLabel3;
     }
 }

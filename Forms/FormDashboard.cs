@@ -44,6 +44,8 @@ public partial class FormDashboard : Form
                 // Ağır veritabanı veya grafik yükleme işlemleriniz burada çalışır
                 await GelirGrafikYukle();
                 await GiderGrafikYukle();
+                await HaftalikNetKar();
+                await HaftalikFinansGrafik();
             }
             catch (Exception)
             {
@@ -55,8 +57,6 @@ public partial class FormDashboard : Form
                 this.Enabled = true;
             }
         }
-
-
 
     }
 
@@ -324,8 +324,206 @@ public partial class FormDashboard : Form
         chart2HaftalikGiderIslemleri.DataBind();
     }
 
+    private async Task HaftalikNetKar()
+    {
+        var veriler = (await dashboardService.GetWeeklyNetKarList())
+            .OrderBy(x => x.date)
+            .ToList();
+
+        chartKar.Series.Clear();
+        chartKar.ChartAreas.Clear();
+        chartKar.Legends.Clear();
+
+        chartKar.BackColor = Color.FromArgb(15, 23, 42);
+        chartKar.AntiAliasing = AntiAliasingStyles.All;
+
+        // Grafik alanını sıfırdan oluştur
+        var area = new ChartArea("KarArea");
+
+        area.BackColor = Color.FromArgb(15, 23, 42);
+
+        // X ekseni
+        area.AxisX.Minimum = 0.5;
+        area.AxisX.Maximum = 7.5;
+        area.AxisX.Interval = 1;
+
+        area.AxisX.IsMarginVisible = false;
+        area.AxisX.MajorGrid.Enabled = false;
+        area.AxisX.MajorTickMark.Enabled = false;
+        area.AxisX.LineColor = Color.FromArgb(55, 65, 81);
+
+        area.AxisX.LabelStyle.ForeColor = Color.LightGray;
+        area.AxisX.LabelStyle.Font = new Font("Segoe UI", 9);
+
+        // Y ekseni
+        area.AxisY.Minimum = double.NaN;
+        area.AxisY.Maximum = double.NaN;
+        area.AxisY.IsStartedFromZero = true;
+
+        area.AxisY.MajorGrid.Enabled = true;
+        area.AxisY.MajorGrid.LineColor =
+            Color.FromArgb(45, 55, 72);
+
+        area.AxisY.MajorGrid.LineDashStyle =
+            ChartDashStyle.Dash;
+
+        area.AxisY.MajorTickMark.Enabled = false;
+        area.AxisY.LineColor = Color.Transparent;
+
+        area.AxisY.LabelStyle.ForeColor = Color.LightGray;
+        area.AxisY.LabelStyle.Font = new Font("Segoe UI", 9);
+        area.AxisY.LabelStyle.Format = "N0";
+
+        chartKar.ChartAreas.Add(area);
+
+        // Seri
+        var seri = new Series("Haftalık Net Kâr");
+
+        seri.ChartType = SeriesChartType.Column;
+        seri.ChartArea = "KarArea";
+
+        seri.XValueType = ChartValueType.Int32;
+        seri.YValueType = ChartValueType.Double;
+
+        seri["PointWidth"] = "0.45";
+
+        seri.IsValueShownAsLabel = true;
+        seri.LabelForeColor = Color.White;
+        seri.Font = new Font("Segoe UI", 9, FontStyle.Bold);
+
+        for (int i = 0; i < veriler.Count; i++)
+        {
+            var veri = veriler[i];
+
+            // Her günün kendi X konumu var
+            int index = seri.Points.AddXY(i + 1, veri.netKar);
+
+            var point = seri.Points[index];
+
+            point.AxisLabel = veri.date.ToString("dd.MM");
+
+            point.Color = veri.netKar >= 0
+                ? Color.FromArgb(38, 208, 170)
+                : Color.FromArgb(255, 99, 132);
+
+            point.ToolTip =
+                $"{veri.date:dd.MM.yyyy}\nNet Kâr: {veri.netKar:N2}";
+
+            // Sıfır değerlerinde etiket karmaşasını önle
+            if (veri.netKar == 0)
+            {
+                point.IsValueShownAsLabel = false;
+            }
+            else
+            {
+                point.Label = veri.netKar.ToString("N0");
+            }
+        }
+
+        chartKar.Series.Add(seri);
+
+        // X eksenini sıfır çizgisine taşımadan altta tut
+        area.AxisX.Crossing = double.NaN;
+
+        chartKar.Invalidate();
+    }
     private void chartKar_Click(object sender, EventArgs e)
     {
+        chartKar.DataBind();
+    }
+    private async Task HaftalikFinansGrafik()
+    {
+        var ozet = await dashboardService.GetHaftalikFinansOzeti();
 
+        chartFinans.Series.Clear();
+        chartFinans.ChartAreas.Clear();
+        chartFinans.Legends.Clear();
+        chartFinans.Titles.Clear();
+
+        Color arkaPlan = Color.FromArgb(15, 23, 42);
+        Color gelirRenk = Color.FromArgb(38, 208, 170);
+        Color giderRenk = Color.FromArgb(251, 113, 133);
+
+        chartFinans.BackColor = arkaPlan;
+        chartFinans.AntiAliasing = AntiAliasingStyles.All;
+        chartFinans.TextAntiAliasingQuality =
+            TextAntiAliasingQuality.High;
+          
+        var area = new ChartArea("FinansArea")
+        {
+            BackColor = arkaPlan
+        };
+
+        chartFinans.ChartAreas.Add(area);
+         
+        var seri = new Series("Finans")
+        {
+            ChartType = SeriesChartType.Doughnut,
+            ChartArea = "FinansArea",
+            IsValueShownAsLabel = false
+        };
+
+        seri["DoughnutRadius"] = "65";
+        seri["PieLabelStyle"] = "Disabled";
+        seri["PieStartAngle"] = "270";
+
+        decimal gelir = Math.Max(0, ozet.ToplamGelir);
+        decimal gider = Math.Max(0, ozet.ToplamGider);
+
+        if (gelir + gider > 0)
+        {
+            int gelirIndex = seri.Points.AddY(gelir);
+            seri.Points[gelirIndex].Color = gelirRenk;
+            seri.Points[gelirIndex].LegendText = "Gelir";
+            seri.Points[gelirIndex].ToolTip =
+                $"Toplam Gelir: {ozet.ToplamGelir:N2} ₺";
+
+            int giderIndex = seri.Points.AddY(gider);
+            seri.Points[giderIndex].Color = giderRenk;
+            seri.Points[giderIndex].LegendText = "Gider";
+            seri.Points[giderIndex].ToolTip =
+                $"Toplam Gider: {ozet.ToplamGider:N2} ₺";
+        }
+        else
+        {
+            int index = seri.Points.AddY(1);
+            seri.Points[index].Color =
+                Color.FromArgb(55, 65, 81);
+            seri.Points[index].LegendText = "Veri Yok";
+        }
+
+        chartFinans.Series.Add(seri);
+
+        // Açıklama
+        var legend = new Legend("FinansLegend")
+        {
+            Docking = Docking.Bottom,
+            Alignment = StringAlignment.Center,
+            BackColor = arkaPlan,
+            ForeColor = Color.White,
+            Font = new Font("Segoe UI", 10)
+        };
+
+        chartFinans.Legends.Add(legend);
+         
+
+        // Net kâr ve kâr marjı
+        var altBaslik = new Title
+        {
+            Text = $"Net Kâr: {ozet.NetKar:N2} ₺    |    Kâr Marjı: %{ozet.KarMarji:N1}",
+            Docking = Docking.Bottom,
+            Font = new Font("Segoe UI", 10, FontStyle.Bold),
+            ForeColor = ozet.NetKar >= 0
+                ? gelirRenk
+                : giderRenk
+        };
+
+        chartFinans.Titles.Add(altBaslik);
+
+        chartFinans.Invalidate();
+    }
+    private void chartFinans_Click(object sender, EventArgs e)
+    {
+        chart2HaftalikGiderIslemleri.DataBind();
     }
 }
