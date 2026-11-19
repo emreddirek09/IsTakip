@@ -323,4 +323,9 @@ public partial class FormDashboard : Form
     {
         chart2HaftalikGiderIslemleri.DataBind();
     }
+
+    private void chartKar_Click(object sender, EventArgs e)
+    {
+
+    }
 }

@@ -43,7 +43,7 @@ public class DashboardService
     }
     public async Task<int> GetCountofWeek()
     {
-        DateTime baslangic = DateTime.Today;
+        DateTime baslangic = DateTime.Today.AddDays(1);
         DateTime bitis = DateTime.Today.AddDays(-7);
         return await _gelirs
            .Where(g => g.Tarih >= bitis && g.Tarih <= baslangic)

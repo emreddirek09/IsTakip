@@ -59,8 +59,7 @@ public class GelirService
                 {
                     Id = x.Gelir.GelirId,
                     Tarih = x.Gelir.Tarih,
-
-                    // Filtreleme yapabilmek için ID'leri de DTO'ya taşıyoruz (GelirListeDto'ya bu property'leri eklemelisiniz)
+                     
                     AracTuruId = x.Gelir.AracTürüId,
                     OdemeYontemiId = x.Gelir.OdemeYöntemiId,
 
@@ -70,7 +69,9 @@ public class GelirService
                     YapilanIslem = x.Gelir.YapılanIslem,
                     OdemeYontemi = odeme != null ? odeme.OdemeTipiName : "Ödeme tipi bulunamadı",
                     Plaka = x.Gelir.Plaka,
-                    Tutar = x.Gelir.Tutar
+                    Tutar = x.Gelir.Tutar,
+                    UserId = x.Gelir.UserId
+
                 });
 
         // 2. Dinamik Filtreleri Ekle (ID'ler üzerinden tam eşleşme kontrolü)
@@ -99,6 +100,10 @@ public class GelirService
         if (!string.IsNullOrEmpty(filtreDto.Plaka))
         {
             query = query.Where(x => x.Plaka.Contains(filtreDto.Plaka));
+        }
+        if (Oturum.RolAdi == Enum.RoleEnum.Employe.ToString())
+        {
+            query = query.Where(x => x.UserId == Oturum.KullaniciId);
         }
 
         // 3. Toplam Kayıt Sayısını Al (Filtrelenmiş sorgu üzerinden)
@@ -184,7 +189,8 @@ public class GelirService
             OdemeYöntemiId = dto.OdemeYöntemiId,
             Plaka = dto.Plaka,
             YapılanIslem = dto.YapılanIslem,
-            Tarih = dto.OlusturmaTarihi
+            Tarih = dto.OlusturmaTarihi,
+            UserId = dto.UserId
         };
 
         await _gelirler.AddAsync(gelir);

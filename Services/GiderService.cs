@@ -67,7 +67,8 @@ public class GiderService
                     GiderKategoriName = x.Kategori != null ? x.Kategori.GiderTuru : "Kategori bulunamadı",
                     Aciklama = x.Gider.GiderAciklama,
                     OdemeYöntemiName = odeme != null ? odeme.OdemeTipiName : "Ödeme tipi bulunamadı",
-                    Tutar = x.Gider.Miktar
+                    Tutar = x.Gider.Miktar,
+                    UserId = x.Gider.UserId
                 });
 
         if (!string.IsNullOrEmpty(filtreDto.GiderKategoriId.ToString()) && filtreDto.GiderKategoriId != 1)
@@ -84,6 +85,10 @@ public class GiderService
         if (!string.IsNullOrEmpty(filtreDto.Aciklama))
         {
             query = query.Where(x => x.Aciklama != null && x.Aciklama.Contains(filtreDto.Aciklama));
+        }
+        if (Oturum.RolAdi == Enum.RoleEnum.Employe.ToString())
+        {
+            query = query.Where(x => x.UserId == Oturum.KullaniciId);
         }
 
         int toplamKayitSayisi = await query.CountAsync();
@@ -112,7 +117,8 @@ public class GiderService
             GiderAciklama = dto.Aciklama,
             Miktar = dto.Tutar,
             OdemeTipiId = dto.OdemeYöntemiId.Value,
-            Tarih = dto.OlusturmaTarihi
+            Tarih = dto.OlusturmaTarihi,
+            UserId = dto.UserId
         };
 
         await _giderler.AddAsync(gider);
@@ -151,7 +157,8 @@ public class GiderService
             GiderAciklama = dto.Aciklama,
             Miktar = dto.Tutar,
             OdemeTipiId = dto.OdemeYöntemiId.Value,
-            Tarih = dto.OlusturmaTarihi
+            Tarih = dto.OlusturmaTarihi,
+            UserId= dto.UserId
         });
         var sonuc = await _context.SaveChangesAsync();
 

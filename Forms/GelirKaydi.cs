@@ -52,7 +52,7 @@ namespace IsTakip
             txtTutar.Text = _duzenlenecekKayit.Tutar.ToString("0.00");
             txtMusteriTelefon.Text = _duzenlenecekKayit.MusteriTelefon.ToString();
 
-        
+
 
             comboAracTuru.SelectedIndex =
                 comboAracTuru.Items.Cast<AracTipiDto>()
@@ -129,7 +129,7 @@ namespace IsTakip
                 {
                     MessageBox.Show("Yapılan işlemi giriniz.");
                     txtYapilanIslem.Focus();
-                 
+
                 }
 
                 if (comboOdemeTipi.SelectedItem is not OdemeTipiDto odeme)
@@ -143,21 +143,21 @@ namespace IsTakip
                 {
                     MessageBox.Show("Müşteri adını giriniz.");
                     txtMüsteriAdi.Focus();
-                
+
                 }
 
                 if (!decimal.TryParse(txtTutar.Text, out decimal tutar))
                 {
                     MessageBox.Show("Geçerli bir tutar giriniz.");
                     txtTutar.Focus();
-                  
+
                 }
 
                 if (!long.TryParse(txtMusteriTelefon.Text, out long musteriTelefon))
                 {
                     MessageBox.Show("Geçerli bir müşteri telefon numarası giriniz.");
                     txtMusteriTelefon.Focus();
-                   
+
                 }
 
 
@@ -165,7 +165,7 @@ namespace IsTakip
                 {
 
                     AracTürüId = arac.Id,
-                    OdemeYöntemiId =odeme.Id,
+                    OdemeYöntemiId = odeme.Id,
                     Id = _duzenlenecekKayit?.Id ?? 0,
                     YapılanIslem = txtYapilanIslem.Text.Trim(),
                     MusteriAdı = txtMüsteriAdi.Text,
@@ -175,16 +175,17 @@ namespace IsTakip
                     Tutar = tutar,
                     MusteriId = _musteriBilgileri?.MusteriBilgileriId ?? 0,
                     OlusturmaTarihi = DateTime.Now,
-                    MusteriAdres = txtMusteriAdres.Text.Trim()
+                    MusteriAdres = txtMusteriAdres.Text.Trim(),
+                    UserId = Oturum.KullaniciId
                 };
 
 
                 TextSecurityService.Protect(txtYapilanIslem.TextBox);
-                TextSecurityService.Protect(txtMusteriAdres.RichTextBox);  
-                TextSecurityService.Protect(txtMüsteriHakkinda.RichTextBox);  
-                TextSecurityService.Protect(txtPlaka.TextBox);  
-                TextSecurityService.Protect(txtMusteriTelefon.TextBox);  
-                TextSecurityService.Protect(txtMüsteriAdi.TextBox);  
+                TextSecurityService.Protect(txtMusteriAdres.RichTextBox);
+                TextSecurityService.Protect(txtMüsteriHakkinda.RichTextBox);
+                TextSecurityService.Protect(txtPlaka.TextBox);
+                TextSecurityService.Protect(txtMusteriTelefon.TextBox);
+                TextSecurityService.Protect(txtMüsteriAdi.TextBox);
 
                 if (!islem)
                 {

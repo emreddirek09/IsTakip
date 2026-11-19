@@ -135,7 +135,7 @@ public partial class AnaForm : Form
             return Oturum.GorunenAd;
         }
 
-        return Environment.UserName;
+        return Oturum.GorunenAd;
     }
 
     private static string? KullaniciRole()
@@ -161,7 +161,7 @@ public partial class AnaForm : Form
                 "dd MMMM yyyy, dddd"
             );
 
-        OpenDashboard();
+        OpenGelir();
     }
 
     // =========================================================
@@ -436,7 +436,7 @@ public partial class AnaForm : Form
     {
 
         //admin haricindeki kullanıcılar için ayarlar ve rapor menüleri gizlenir
-        if (KullaniciRole() == RoleEnum.Staff.ToString())
+        if (KullaniciRole() == RoleEnum.Staff.ToString() || KullaniciRole() == RoleEnum.Employe.ToString())
         {
             switch (button.Text)
             {
@@ -967,7 +967,7 @@ EventArgs e)
     private void OpenDashboard()
     {
         SelectMenuButton(
-            btnDashboard
+            btnGelir
         );
 
         SetPageTitle(
@@ -980,7 +980,21 @@ EventArgs e)
         );
     }
 
+    private void OpenGelir()
+    {
+        SelectMenuButton(
+            btnGelir
+        );
 
+        SetPageTitle(
+           "Gelir",
+            "Gelir işlemleri ve satış kayıtları"
+        );
+
+        OpenChildForm(
+            new FormGelİr()
+        );
+    }
 
     private void btnDashboard_Click(
         object sender,

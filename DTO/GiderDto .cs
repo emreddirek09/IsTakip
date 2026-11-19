@@ -12,5 +12,6 @@ namespace IsTakip.DTO
         public string? Aciklama { get; set; }
         public int sayfaNumarasi { get; set; } = 1;
         public int sayfaBasinaKayit { get; set; } = 10;
+        public int UserId { get; set; } = 0;
     }
 }

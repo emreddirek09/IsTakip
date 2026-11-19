@@ -40,11 +40,7 @@ public partial class FormGelİr : Form
     {
         if (Oturum.RolAdi == RoleEnum.Admin.ToString() || Oturum.RolAdi == RoleEnum.Staff.ToString())
         {
-            var sonuc = await _gelirService.GetSayfaliGelirler(new GelirFiltreDto { sayfaNumarasi = AktifSayfa, sayfaBasinaKayit = _SayfaBasinaGosterim });
-            kryptonDataGridView1.DataSource = sonuc.Kayitlar;
-            toplamSayfa = (int)Math.Ceiling((double)sonuc.ToplamKayitSayisi / _SayfaBasinaGosterim);
-            if (toplamSayfa == 0) toplamSayfa = 1;
-            SayfaDurumunuGuncelle(sonuc.ToplamKayitSayisi);
+            
             lblTumGelir.Text =
                 $"{await _gelirService.TumGelir():0} ₺";
 
@@ -54,6 +50,11 @@ public partial class FormGelİr : Form
             lblKartGelir.Text =
                 $"{await _gelirService.KartGelir():0} ₺";
         }
+        var sonuc = await _gelirService.GetSayfaliGelirler(new GelirFiltreDto { sayfaNumarasi = AktifSayfa, sayfaBasinaKayit = _SayfaBasinaGosterim });
+        kryptonDataGridView1.DataSource = sonuc.Kayitlar;
+        toplamSayfa = (int)Math.Ceiling((double)sonuc.ToplamKayitSayisi / _SayfaBasinaGosterim);
+        if (toplamSayfa == 0) toplamSayfa = 1;
+        SayfaDurumunuGuncelle(sonuc.ToplamKayitSayisi);
     }
 
     private async void gelirKaydet_Click(object sender, EventArgs e)

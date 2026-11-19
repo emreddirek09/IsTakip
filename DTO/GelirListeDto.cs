@@ -13,4 +13,5 @@ public class GelirListeDto
     public string OdemeYontemi { get; set; } = string.Empty;
     public string Plaka { get; set; } = string.Empty;
     public decimal Tutar { get; set; }
+    public int UserId { get; set; }
 }

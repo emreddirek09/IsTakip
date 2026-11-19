@@ -1,6 +1,6 @@
 ﻿using IsTakip.DTO.Base;
 
-namespace IsTakip.DTO; // DTO (Data Transfer Object)
+namespace IsTakip.DTO;  
 
 public class GelirDto : BaseDto
 {
@@ -14,4 +14,5 @@ public class GelirDto : BaseDto
     public string Plaka { get; set; } = string.Empty;
     public string MusteriHakkinda { get; set; } = string.Empty;
     public string MusteriAdres { get; set; } = string.Empty;
+    public int UserId { get; set; }
 }

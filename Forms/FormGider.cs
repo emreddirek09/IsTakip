@@ -48,7 +48,6 @@ namespace IsTakip
         {
             if (Oturum.RolAdi == RoleEnum.Admin.ToString() || Oturum.RolAdi == RoleEnum.Staff.ToString())
             {
-               
 
                 lblToplamGider.Text =
                     $"{await GiderRepository.GetTotalGider():0} ₺";

@@ -27,7 +27,7 @@ namespace IsTakip.Forms
         }
         ParametreService _parametre = new ParametreService();
         GiderService _giderService = new GiderService();
-        private readonly GiderDto? _duzenlenecekKayit; 
+        private readonly GiderDto? _duzenlenecekKayit;
         private bool _islemSuruyor;
         private async void GiderKaydi_Load(object sender, EventArgs e)
         {
@@ -65,10 +65,10 @@ namespace IsTakip.Forms
             if (!TextSecurityService.IsValid(txtGiderAciklama.RichTextBox.Text) || !TextSecurityService.IsValid(txtTutar.Text))
             {
                 MessageBox.Show("Lütfen geçerli bir gider açıklaması ve tutar giriniz.");
-                txtGiderAciklama.RichTextBox.Clear(); 
+                txtGiderAciklama.RichTextBox.Clear();
                 return;
             }
-            await KayitIslemi(true); 
+            await KayitIslemi(true);
         }
 
         private async void txtGiderGuncelle_Click(object sender, EventArgs e)
@@ -76,10 +76,10 @@ namespace IsTakip.Forms
             if (!TextSecurityService.IsValid(txtGiderAciklama.RichTextBox.Text) || !TextSecurityService.IsValid(txtTutar.Text))
             {
                 MessageBox.Show("Lütfen geçerli bir gider açıklaması ve tutar giriniz.");
-                txtGiderAciklama.RichTextBox.Clear(); 
+                txtGiderAciklama.RichTextBox.Clear();
                 return;
             }
-            await KayitIslemi(false); 
+            await KayitIslemi(false);
         }
         private async Task KayitIslemi(bool islem)
         {
@@ -97,64 +97,65 @@ namespace IsTakip.Forms
             try
             {
 
-            if (comboGiderTuru.SelectedItem is not GiderKategoriDto giderKategori)
-            {
-                MessageBox.Show("Lütfen gider türünü seçiniz.");
-                comboGiderTuru.Focus();
-                return;
-            }
+                if (comboGiderTuru.SelectedItem is not GiderKategoriDto giderKategori)
+                {
+                    MessageBox.Show("Lütfen gider türünü seçiniz.");
+                    comboGiderTuru.Focus();
+                    return;
+                }
 
-            if (comboOdemeTipi.SelectedItem is not OdemeTipiDto odeme)
-            {
-                MessageBox.Show("Lütfen ödeme yöntemini seçiniz.");
-                comboOdemeTipi.Focus();
-                return;
-            }
+                if (comboOdemeTipi.SelectedItem is not OdemeTipiDto odeme)
+                {
+                    MessageBox.Show("Lütfen ödeme yöntemini seçiniz.");
+                    comboOdemeTipi.Focus();
+                    return;
+                }
 
-            if (string.IsNullOrWhiteSpace(txtGiderAciklama.Text))
-            {
-                MessageBox.Show("Gider açıklamasını giriniz.");
-                txtGiderAciklama.Focus();
-             
-            }
+                if (string.IsNullOrWhiteSpace(txtGiderAciklama.Text))
+                {
+                    MessageBox.Show("Gider açıklamasını giriniz.");
+                    txtGiderAciklama.Focus();
 
-            if (!decimal.TryParse(txtTutar.Text, out decimal tutar))
-            {
-                MessageBox.Show("Geçerli bir tutar giriniz.");
-                txtTutar.Focus();
-                
-            }
+                }
 
+                if (!decimal.TryParse(txtTutar.Text, out decimal tutar))
+                {
+                    MessageBox.Show("Geçerli bir tutar giriniz.");
+                    txtTutar.Focus();
 
-            var dto = new GiderDto
-            {
-                GiderKategoriId = giderKategori.Id,
-                OdemeYöntemiId = Convert.ToInt32(odeme.Id),
-                Id = _duzenlenecekKayit?.Id ?? 0,
-                Aciklama = txtGiderAciklama.Text.Trim(),
-                Tutar = tutar,
-                OlusturmaTarihi = DateTime.Now
-            };
+                }
 
 
-            if (islem)
-            {
-                sonuc = await _giderService.GiderEkle(dto);
-            }
-            else
-            {
-                sonuc = await _giderService.GiderGuncelle(dto);
-            }
+                var dto = new GiderDto
+                {
+                    GiderKategoriId = giderKategori.Id,
+                    OdemeYöntemiId = Convert.ToInt32(odeme.Id),
+                    Id = _duzenlenecekKayit?.Id ?? 0,
+                    Aciklama = txtGiderAciklama.Text.Trim(),
+                    Tutar = tutar,
+                    OlusturmaTarihi = DateTime.Now,
+                    UserId = Oturum.KullaniciId
+                };
 
-            // İşlem sonucu kullanıcıya bildirilir; aksi hâlde kaydet butonuna
-            // basıldığında hiçbir geri bildirim olmuyordu.
-            MessageBox.Show(
-                sonuc
-                    ? (islem ? "Gider kaydı başarıyla eklendi." : "Gider kaydı başarıyla güncellendi.")
-                    : (islem ? "Gider kaydı eklenemedi." : "Gider kaydı güncellenemedi."),
-                sonuc ? "Başarılı" : "Hata",
-                MessageBoxButtons.OK,
-                sonuc ? MessageBoxIcon.Information : MessageBoxIcon.Error);
+
+                if (islem)
+                {
+                    sonuc = await _giderService.GiderEkle(dto);
+                }
+                else
+                {
+                    sonuc = await _giderService.GiderGuncelle(dto);
+                }
+
+                // İşlem sonucu kullanıcıya bildirilir; aksi hâlde kaydet butonuna
+                // basıldığında hiçbir geri bildirim olmuyordu.
+                MessageBox.Show(
+                    sonuc
+                        ? (islem ? "Gider kaydı başarıyla eklendi." : "Gider kaydı başarıyla güncellendi.")
+                        : (islem ? "Gider kaydı eklenemedi." : "Gider kaydı güncellenemedi."),
+                    sonuc ? "Başarılı" : "Hata",
+                    MessageBoxButtons.OK,
+                    sonuc ? MessageBoxIcon.Information : MessageBoxIcon.Error);
             }
             catch (Exception ex)
             {
