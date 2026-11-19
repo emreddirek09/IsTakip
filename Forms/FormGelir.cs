@@ -1,8 +1,9 @@
 ﻿using IsTakip.DTO;
 using IsTakip.Entities;
 using IsTakip.Repositories;
+using IsTakip.Services;
 using Microsoft.EntityFrameworkCore;
-using System;
+using IsTakip.Enum;
 
 namespace IsTakip;
 
@@ -37,20 +38,22 @@ public partial class FormGelİr : Form
     }
     private async Task GetGelirOzetleri()
     {
-        var sonuc = await _gelirService.GetSayfaliGelirler(new GelirFiltreDto { sayfaNumarasi = AktifSayfa, sayfaBasinaKayit = _SayfaBasinaGosterim });
-        kryptonDataGridView1.DataSource = sonuc.Kayitlar;
-        toplamSayfa = (int)Math.Ceiling((double)sonuc.ToplamKayitSayisi / _SayfaBasinaGosterim);
-        if (toplamSayfa == 0) toplamSayfa = 1;
-        SayfaDurumunuGuncelle(sonuc.ToplamKayitSayisi);
-        lblTumGelir.Text =
-            $"{await _gelirService.TumGelir():0} ₺";
+        if (Oturum.RolAdi == RoleEnum.Admin.ToString() || Oturum.RolAdi == RoleEnum.Staff.ToString())
+        {
+            var sonuc = await _gelirService.GetSayfaliGelirler(new GelirFiltreDto { sayfaNumarasi = AktifSayfa, sayfaBasinaKayit = _SayfaBasinaGosterim });
+            kryptonDataGridView1.DataSource = sonuc.Kayitlar;
+            toplamSayfa = (int)Math.Ceiling((double)sonuc.ToplamKayitSayisi / _SayfaBasinaGosterim);
+            if (toplamSayfa == 0) toplamSayfa = 1;
+            SayfaDurumunuGuncelle(sonuc.ToplamKayitSayisi);
+            lblTumGelir.Text =
+                $"{await _gelirService.TumGelir():0} ₺";
 
-        lblNakitGelir.Text =
-            $"{await _gelirService.NakitGelir():0} ₺";
+            lblNakitGelir.Text =
+                $"{await _gelirService.NakitGelir():0} ₺";
 
-        lblKartGelir.Text =
-            $"{await _gelirService.KartGelir():0} ₺";
-
+            lblKartGelir.Text =
+                $"{await _gelirService.KartGelir():0} ₺";
+        }
     }
 
     private async void gelirKaydet_Click(object sender, EventArgs e)

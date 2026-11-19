@@ -77,6 +77,26 @@ namespace IsTakip.Migrations
                     b.ToTable("Gelirler");
                 });
 
+            modelBuilder.Entity("IsTakip.Entities.GelirKategori", b =>
+                {
+                    b.Property<int>("GelirKategoriId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("GelirKategoriId"));
+
+                    b.Property<string>("GelirTuru")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.HasKey("GelirKategoriId");
+
+                    b.ToTable("GelirKategorileri");
+                });
+
             modelBuilder.Entity("IsTakip.Entities.Gider", b =>
                 {
                     b.Property<int>("GiderId")
@@ -126,24 +146,30 @@ namespace IsTakip.Migrations
                     b.ToTable("GiderKategorileri");
                 });
 
-            modelBuilder.Entity("IsTakip.Entities.GelirKategori", b =>
+            modelBuilder.Entity("IsTakip.Entities.Lisans", b =>
                 {
-                    b.Property<int>("GelirKategoriId")
+                    b.Property<int>("LisansId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("GelirKategoriId"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("LisansId"));
 
-                    b.Property<string>("GelirTuru")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("ExpirationDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
-                    b.HasKey("GelirKategoriId");
+                    b.Property<string>("LisansKey")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
-                    b.ToTable("GelirKategorileri");
+                    b.HasKey("LisansId");
+
+                    b.ToTable("Lisanslar");
                 });
 
             modelBuilder.Entity("IsTakip.Entities.MusteriBilgileri", b =>

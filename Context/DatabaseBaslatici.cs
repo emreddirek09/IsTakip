@@ -10,7 +10,8 @@ public static class DatabaseBaslatici
     private static readonly (string Ad, string Aciklama)[] VarsayilanRoller =
     {
         ($"{RoleEnum.Admin}", "Tüm ayarlara erişimi olan yönetici" ),
-        ($"{RoleEnum.Staff}", "Günlük satış ve kayıt işlemleri")
+        ($"{RoleEnum.Staff}", "Günlük satış ve kayıt işlemleri"),
+        ($"{RoleEnum.Employe}", "Sadece kayıt işlemleri")
     };
      
     private static readonly (int Id, string Ad)[] VarsayilanOdemeTipleri =

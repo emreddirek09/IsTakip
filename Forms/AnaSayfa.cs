@@ -446,6 +446,9 @@ public partial class AnaForm : Form
                 case MenuGetText.Rapor:
                     button.Visible = false;
                     return;
+                case MenuGetText.Dashboard:
+                    button.Visible = false;
+                    return;
                 default:
                     break;
             }

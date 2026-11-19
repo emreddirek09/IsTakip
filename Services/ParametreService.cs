@@ -9,7 +9,7 @@ public class ParametreService
 {
     private readonly IsTakipDbContext _context;
     private readonly DbSet<AracTipi> _aracTipleri;
-    private readonly DbSet<OdemeTipi> _odemeTipleri; 
+    private readonly DbSet<OdemeTipi> _odemeTipleri;
     private readonly DbSet<GiderKategori> _giderKategorileri;
 
     public ParametreService()
@@ -17,7 +17,7 @@ public class ParametreService
         _context = DbContextFactory.Olustur();
 
         _aracTipleri = _context.AracTipleri;
-        _odemeTipleri = _context.OdemeTipleri; 
+        _odemeTipleri = _context.OdemeTipleri;
         _giderKategorileri = _context.GiderKategorileri;
     }
 
@@ -65,6 +65,9 @@ public class ParametreService
 
     public async Task<(bool Basarili, string Mesaj)> AracTipiEkleAsync(string ad)
     {
+        if (LisansKontrol.LisansStatus == false)
+            return (false, "Lisansınız bulunamadı. Lütfen lisansınızı kontrol ediniz.");
+
         ad = (ad ?? string.Empty).Trim();
 
         if (string.IsNullOrWhiteSpace(ad))
@@ -76,7 +79,7 @@ public class ParametreService
         if (varMi)
             return (false, $"'{ad}' tipi zaten kayıtlı.");
 
-        _aracTipleri.Add(new AracTipi { AracTipiName = ad});
+        _aracTipleri.Add(new AracTipi { AracTipiName = ad });
         await _context.SaveChangesAsync();
 
         return (true, "Araç tipi eklendi.");
@@ -84,6 +87,9 @@ public class ParametreService
 
     public async Task<(bool Basarili, string Mesaj)> AracTipiSilAsync(int id)
     {
+        if (LisansKontrol.LisansStatus == false)
+            return (false, "Lisansınız bulunamadı. Lütfen lisansınızı kontrol ediniz.");
+
         var kategori = await _aracTipleri.FirstOrDefaultAsync(k => k.AracTipiId == id);
 
         if (kategori is null)
@@ -94,7 +100,7 @@ public class ParametreService
 
         return (true, "Araç tipi silindi.");
     }
-     
+
     public async Task<List<GiderKategoriDto>> GetGiderKategorileriAsync()
     {
         return await _giderKategorileri
@@ -110,6 +116,9 @@ public class ParametreService
 
     public async Task<(bool Basarili, string Mesaj)> GiderKategoriEkleAsync(string ad)
     {
+        if (LisansKontrol.LisansStatus == false)
+            return (false, "Lisansınız bulunamadı. Lütfen lisansınızı kontrol ediniz.");
+
         ad = (ad ?? string.Empty).Trim();
 
         if (string.IsNullOrWhiteSpace(ad))
@@ -129,11 +138,14 @@ public class ParametreService
 
     public async Task<(bool Basarili, string Mesaj)> GiderKategoriSilAsync(int id)
     {
+        if (LisansKontrol.LisansStatus == false)
+            return (false, "Lisansınız bulunamadı. Lütfen lisansınızı kontrol ediniz.");
+
         var kategori = await _giderKategorileri.FirstOrDefaultAsync(k => k.GiderKategoriId == id);
 
         if (kategori is null)
             return (false, "Kategori bulunamadı.");
-         
+
         bool kullaniliyor = await _context.Giderler.AnyAsync(g => g.GiderKategoriId == id);
 
         if (kullaniliyor)
@@ -148,6 +160,9 @@ public class ParametreService
 
     public async Task<(bool Basarili, string Mesaj)> GiderKategoriDurumDegistirAsync(int id)
     {
+        if (LisansKontrol.LisansStatus == false)
+            return (false, "Lisansınız bulunamadı. Lütfen lisansınızı kontrol ediniz.");
+
         var kategori = await _giderKategorileri.FirstOrDefaultAsync(k => k.GiderKategoriId == id);
 
         if (kategori is null)

@@ -23,6 +23,9 @@ public class UserService
     public async Task<(bool Basarili, string Mesaj)> KullaniciEkleAsync(
         string kullaniciAdi, string sifre, int roleId)
     {
+        if (LisansKontrol.LisansStatus == false)
+            return (false, "Lisansınız bulunamadı. Lütfen lisansınızı kontrol ediniz.");
+
         kullaniciAdi = (kullaniciAdi ?? string.Empty).Trim();
 
         if (string.IsNullOrWhiteSpace(kullaniciAdi))
@@ -84,6 +87,9 @@ public class UserService
 
     public async Task<(bool Basarili, string Mesaj)> KullaniciSilAsync(int userId)
     {
+        if (LisansKontrol.LisansStatus == false)
+            return (false, "Lisansınız bulunamadı. Lütfen lisansınızı kontrol ediniz.");
+
         var kullanici = await _users
             .Include(u => u.UserRoles)
             .FirstOrDefaultAsync(u => u.UserId == userId);
@@ -99,6 +105,9 @@ public class UserService
      
     public async Task<(bool Basarili, string Mesaj)> KullaniciDurumDegistirAsync(int userId)
     {
+        if (LisansKontrol.LisansStatus == false)
+            return (false, "Lisansınız bulunamadı. Lütfen lisansınızı kontrol ediniz.");
+
         var kullanici = await _users.FirstOrDefaultAsync(u => u.UserId == userId);
 
         if (kullanici is null)

@@ -27,10 +27,7 @@ namespace IsTakip.Forms
         }
         ParametreService _parametre = new ParametreService();
         GiderService _giderService = new GiderService();
-        private readonly GiderDto? _duzenlenecekKayit;
-        private bool DuzenlemeModu => _duzenlenecekKayit != null;
-
-        // Çift tıklama koruması: kayıt isteği sürerken ikinci tıklama yok sayılır.
+        private readonly GiderDto? _duzenlenecekKayit; 
         private bool _islemSuruyor;
         private async void GiderKaydi_Load(object sender, EventArgs e)
         {
@@ -118,14 +115,14 @@ namespace IsTakip.Forms
             {
                 MessageBox.Show("Gider açıklamasını giriniz.");
                 txtGiderAciklama.Focus();
-                return;
+             
             }
 
             if (!decimal.TryParse(txtTutar.Text, out decimal tutar))
             {
                 MessageBox.Show("Geçerli bir tutar giriniz.");
                 txtTutar.Focus();
-                return;
+                
             }
 
 

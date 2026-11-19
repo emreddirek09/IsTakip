@@ -67,7 +67,7 @@
             btnGelirKaydiUpdate.DialogResult = DialogResult.Cancel;
             btnGelirKaydiUpdate.IsSelectable = false;
             btnGelirKaydiUpdate.Location = new Point(737, 1016);
-            btnGelirKaydiUpdate.Margin = new Padding(4, 4, 4, 4);
+            btnGelirKaydiUpdate.Margin = new Padding(4);
             btnGelirKaydiUpdate.Name = "btnGelirKaydiUpdate";
             btnGelirKaydiUpdate.PaletteMode = Krypton.Toolkit.PaletteMode.Microsoft365BlueLightMode;
             btnGelirKaydiUpdate.Size = new Size(90, 25);
@@ -105,7 +105,7 @@
             btnGelirKaydi.DialogResult = DialogResult.Cancel;
             btnGelirKaydi.IsSelectable = false;
             btnGelirKaydi.Location = new Point(737, 1016);
-            btnGelirKaydi.Margin = new Padding(4, 4, 4, 4);
+            btnGelirKaydi.Margin = new Padding(4);
             btnGelirKaydi.Name = "btnGelirKaydi";
             btnGelirKaydi.PaletteMode = Krypton.Toolkit.PaletteMode.Microsoft365BlueLightMode;
             btnGelirKaydi.Size = new Size(90, 25);
@@ -119,7 +119,7 @@
             // txtGiderAciklama
             // 
             txtGiderAciklama.Location = new Point(39, 244);
-            txtGiderAciklama.Margin = new Padding(4, 4, 4, 4);
+            txtGiderAciklama.Margin = new Padding(4);
             txtGiderAciklama.Name = "txtGiderAciklama";
             txtGiderAciklama.Size = new Size(410, 124);
             txtGiderAciklama.TabIndex = 18;
@@ -132,7 +132,7 @@
             kryptonPanel3.Controls.Add(kryptonPictureBox1);
             kryptonPanel3.Dock = DockStyle.Top;
             kryptonPanel3.Location = new Point(0, 0);
-            kryptonPanel3.Margin = new Padding(4, 4, 4, 4);
+            kryptonPanel3.Margin = new Padding(4);
             kryptonPanel3.Name = "kryptonPanel3";
             kryptonPanel3.Size = new Size(518, 116);
             kryptonPanel3.StateDisabled.Color1 = Color.FromArgb(0, 0, 192);
@@ -143,7 +143,7 @@
             // 
             kryptonLabel8.LabelStyle = Krypton.Toolkit.LabelStyle.NormalControl;
             kryptonLabel8.Location = new Point(172, 68);
-            kryptonLabel8.Margin = new Padding(4, 4, 4, 4);
+            kryptonLabel8.Margin = new Padding(4);
             kryptonLabel8.Name = "kryptonLabel8";
             kryptonLabel8.PaletteMode = Krypton.Toolkit.PaletteMode.SparklePurple;
             kryptonLabel8.Size = new Size(213, 21);
@@ -163,7 +163,7 @@
             // 
             lblYapılanIslem.LabelStyle = Krypton.Toolkit.LabelStyle.TitlePanel;
             lblYapılanIslem.Location = new Point(144, 10);
-            lblYapılanIslem.Margin = new Padding(4, 4, 4, 4);
+            lblYapılanIslem.Margin = new Padding(4);
             lblYapılanIslem.Name = "lblYapılanIslem";
             lblYapılanIslem.PaletteMode = Krypton.Toolkit.PaletteMode.ProfessionalSystem;
             lblYapılanIslem.Size = new Size(242, 44);
@@ -182,7 +182,7 @@
             // 
             kryptonPictureBox1.Image = (Image)resources.GetObject("kryptonPictureBox1.Image");
             kryptonPictureBox1.Location = new Point(25, 7);
-            kryptonPictureBox1.Margin = new Padding(4, 4, 4, 4);
+            kryptonPictureBox1.Margin = new Padding(4);
             kryptonPictureBox1.Name = "kryptonPictureBox1";
             kryptonPictureBox1.Size = new Size(112, 105);
             kryptonPictureBox1.TabIndex = 0;
@@ -204,7 +204,7 @@
             kryptonPanel2.Controls.Add(kryptonLabel4);
             kryptonPanel2.Controls.Add(kryptonLabel2);
             kryptonPanel2.Location = new Point(25, 133);
-            kryptonPanel2.Margin = new Padding(4, 4, 4, 4);
+            kryptonPanel2.Margin = new Padding(4);
             kryptonPanel2.Name = "kryptonPanel2";
             kryptonPanel2.Size = new Size(479, 525);
             kryptonPanel2.StateCommon.Color1 = Color.FromArgb(255, 224, 192);
@@ -218,7 +218,7 @@
             btnGiderKaydet.DialogResult = DialogResult.Cancel;
             btnGiderKaydet.IsSelectable = false;
             btnGiderKaydet.Location = new Point(371, 376);
-            btnGiderKaydet.Margin = new Padding(4, 4, 4, 4);
+            btnGiderKaydet.Margin = new Padding(4);
             btnGiderKaydet.Name = "btnGiderKaydet";
             btnGiderKaydet.PaletteMode = Krypton.Toolkit.PaletteMode.Microsoft365BlueLightMode;
             btnGiderKaydet.Size = new Size(90, 25);
@@ -238,7 +238,7 @@
             btnGiderGuncelle.DialogResult = DialogResult.Cancel;
             btnGiderGuncelle.IsSelectable = false;
             btnGiderGuncelle.Location = new Point(372, 376);
-            btnGiderGuncelle.Margin = new Padding(4, 4, 4, 4);
+            btnGiderGuncelle.Margin = new Padding(4);
             btnGiderGuncelle.Name = "btnGiderGuncelle";
             btnGiderGuncelle.PaletteMode = Krypton.Toolkit.PaletteMode.Microsoft365BlueLightMode;
             btnGiderGuncelle.Size = new Size(90, 25);
@@ -257,7 +257,7 @@
             kryptonButton3.ButtonStyle = Krypton.Toolkit.ButtonStyle.Alternate;
             kryptonButton3.DialogResult = DialogResult.OK;
             kryptonButton3.Location = new Point(39, 376);
-            kryptonButton3.Margin = new Padding(4, 4, 4, 4);
+            kryptonButton3.Margin = new Padding(4);
             kryptonButton3.Name = "kryptonButton3";
             kryptonButton3.Size = new Size(90, 25);
             kryptonButton3.StateDisabled.Border.Color1 = Color.Yellow;
@@ -271,7 +271,7 @@
             // 
             kryptonLabel9.LabelStyle = Krypton.Toolkit.LabelStyle.NormalControl;
             kryptonLabel9.Location = new Point(39, 206);
-            kryptonLabel9.Margin = new Padding(4, 4, 4, 4);
+            kryptonLabel9.Margin = new Padding(4);
             kryptonLabel9.Name = "kryptonLabel9";
             kryptonLabel9.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007BlueDarkMode;
             kryptonLabel9.Size = new Size(86, 27);
@@ -284,7 +284,7 @@
             // 
             kryptonLabel5.LabelStyle = Krypton.Toolkit.LabelStyle.NormalControl;
             kryptonLabel5.Location = new Point(251, 116);
-            kryptonLabel5.Margin = new Padding(4, 4, 4, 4);
+            kryptonLabel5.Margin = new Padding(4);
             kryptonLabel5.Name = "kryptonLabel5";
             kryptonLabel5.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007BlueDarkMode;
             kryptonLabel5.Size = new Size(65, 27);
@@ -296,7 +296,7 @@
             // txtTutar
             // 
             txtTutar.Location = new Point(251, 154);
-            txtTutar.Margin = new Padding(4, 4, 4, 4);
+            txtTutar.Margin = new Padding(4);
             txtTutar.Name = "txtTutar";
             txtTutar.Size = new Size(200, 23);
             txtTutar.TabIndex = 9;
@@ -305,7 +305,7 @@
             // 
             kryptonLabel4.LabelStyle = Krypton.Toolkit.LabelStyle.NormalControl;
             kryptonLabel4.Location = new Point(39, 116);
-            kryptonLabel4.Margin = new Padding(4, 4, 4, 4);
+            kryptonLabel4.Margin = new Padding(4);
             kryptonLabel4.Name = "kryptonLabel4";
             kryptonLabel4.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007BlueDarkMode;
             kryptonLabel4.Size = new Size(125, 27);
@@ -318,7 +318,7 @@
             // 
             kryptonLabel2.LabelStyle = Krypton.Toolkit.LabelStyle.NormalControl;
             kryptonLabel2.Location = new Point(39, 39);
-            kryptonLabel2.Margin = new Padding(4, 4, 4, 4);
+            kryptonLabel2.Margin = new Padding(4);
             kryptonLabel2.Name = "kryptonLabel2";
             kryptonLabel2.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007BlueDarkMode;
             kryptonLabel2.Size = new Size(94, 27);
@@ -332,7 +332,7 @@
             kryptonPanel1.Controls.Add(kryptonPanel3);
             kryptonPanel1.Controls.Add(kryptonPanel2);
             kryptonPanel1.Location = new Point(2, 5);
-            kryptonPanel1.Margin = new Padding(4, 4, 4, 4);
+            kryptonPanel1.Margin = new Padding(4);
             kryptonPanel1.Name = "kryptonPanel1";
             kryptonPanel1.Size = new Size(518, 667);
             kryptonPanel1.StateCommon.Color1 = Color.FromArgb(237, 229, 217);

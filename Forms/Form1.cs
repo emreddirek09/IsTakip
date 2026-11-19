@@ -1,4 +1,6 @@
-﻿using IsTakip.Services;
+﻿using IsTakip.DTO;
+using IsTakip.Entities;
+using IsTakip.Services;
 using Krypton.Toolkit;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
@@ -7,6 +9,7 @@ namespace IsTakip;
 public partial class Form1 : Form
 {
     private readonly UserService _userService = new();
+    private readonly LisansKontrol _lisansKontrol = new();
     private const int MaxPinLength = 4;
     private const int MaxDeneme = 3;
     private int denemeSayisi = 0;
@@ -43,7 +46,7 @@ public partial class Form1 : Form
         }
 
         LoginControl();
-         
+
     }
 
     private async void LoginControl()
@@ -85,7 +88,34 @@ public partial class Form1 : Form
 
             if (basarili)
             {
-                UyariGizle();  
+                UyariGizle();
+
+                if (kullanici.UserName == "Admin")
+                {
+                    await _lisansKontrol.AddLisans();
+                }
+                else
+                {
+                    var (lisans, gecerli) = await _lisansKontrol.LisansGecerliMi();
+                    if (!gecerli)
+                    {
+                        if (lisans == null)
+                        {
+                            SupportService.MesajGoster((false, "Lisans bilgisi bulunamadı. Lütfen sistem yöneticinize başvurun."));
+                             
+                        }
+                        else if (lisans.ExpirationDate < DateTime.Now)
+                        {
+                            SupportService.MesajGoster((false, "Lisans süresi dolmuş. Lütfen sistem yöneticinize başvurun.")); 
+
+                        }
+                        else
+                        {
+                            SupportService.MesajGoster((false, "Lisans süresi dolmuş. Lütfen sistem yöneticinize başvurun.")); 
+
+                        }
+                    }
+                }
 
                 Oturum.Baslat(secilenKullanici, _UserRoles);
                 AnaFormAc();

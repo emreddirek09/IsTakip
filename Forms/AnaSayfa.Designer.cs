@@ -363,7 +363,7 @@ namespace IsTakip
             // lblDate
             // 
             lblDate.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            lblDate.Location = new Point(267, 30);
+            lblDate.Location = new Point(181, 30);
             lblDate.Name = "lblDate";
             lblDate.Size = new Size(82, 20);
             lblDate.TabIndex = 2;
@@ -372,7 +372,7 @@ namespace IsTakip
             // lblUser
             // 
             lblUser.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            lblUser.Location = new Point(785, 30);
+            lblUser.Location = new Point(751, 30);
             lblUser.Name = "lblUser";
             lblUser.Size = new Size(56, 20);
             lblUser.TabIndex = 3;

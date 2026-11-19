@@ -59,6 +59,7 @@
             lblFormSub = new Krypton.Toolkit.KryptonLabel();
             lblFormTitle = new Krypton.Toolkit.KryptonLabel();
             brandPanel = new Krypton.Toolkit.KryptonPanel();
+            kryptonPictureBox1 = new Krypton.Toolkit.KryptonPictureBox();
             lblFootVersion = new Krypton.Toolkit.KryptonLabel();
             lblFootSep2 = new Panel();
             lblFootServer = new Krypton.Toolkit.KryptonLabel();
@@ -74,8 +75,6 @@
             lblHero2 = new Krypton.Toolkit.KryptonLabel();
             lblHero1 = new Krypton.Toolkit.KryptonLabel();
             lblBrandSub = new Krypton.Toolkit.KryptonLabel();
-            lblBrandName = new Krypton.Toolkit.KryptonLabel();
-            kryptonPictureBox1 = new Krypton.Toolkit.KryptonPictureBox();
             ((System.ComponentModel.ISupportInitialize)rootPanel).BeginInit();
             rootPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)rightPanel).BeginInit();
@@ -613,7 +612,6 @@
             brandPanel.Controls.Add(lblHero2);
             brandPanel.Controls.Add(lblHero1);
             brandPanel.Controls.Add(lblBrandSub);
-            brandPanel.Controls.Add(lblBrandName);
             brandPanel.Dock = DockStyle.Left;
             brandPanel.Location = new Point(0, 0);
             brandPanel.Name = "brandPanel";
@@ -621,6 +619,16 @@
             brandPanel.StateCommon.Color1 = Color.FromArgb(17, 24, 39);
             brandPanel.StateCommon.Color2 = Color.FromArgb(17, 24, 39);
             brandPanel.TabIndex = 0;
+            // 
+            // kryptonPictureBox1
+            // 
+            kryptonPictureBox1.Image = Properties.Resources.eatzy_logo;
+            kryptonPictureBox1.Location = new Point(46, 40);
+            kryptonPictureBox1.Name = "kryptonPictureBox1";
+            kryptonPictureBox1.Size = new Size(54, 50);
+            kryptonPictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            kryptonPictureBox1.TabIndex = 17;
+            kryptonPictureBox1.TabStop = false;
             // 
             // lblFootVersion
             // 
@@ -650,7 +658,7 @@
             lblFootServer.StateCommon.ShortText.Color1 = Color.FromArgb(139, 152, 171);
             lblFootServer.StateCommon.ShortText.Font = new Font("Consolas", 8.5F);
             lblFootServer.TabIndex = 14;
-            lblFootServer.Values.Text = "BATTAL BATAR";
+            lblFootServer.Values.Text = "Emre Direk";
             // 
             // lblFootSep1
             // 
@@ -776,27 +784,6 @@
             lblBrandSub.TabIndex = 2;
             lblBrandSub.Values.Text = "İŞ TAKİP TERMİNALİ";
             // 
-            // lblBrandName
-            // 
-            lblBrandName.AutoSize = false;
-            lblBrandName.Location = new Point(106, 46);
-            lblBrandName.Name = "lblBrandName";
-            lblBrandName.Size = new Size(240, 24);
-            lblBrandName.StateCommon.ShortText.Color1 = Color.FromArgb(248, 250, 252);
-            lblBrandName.StateCommon.ShortText.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            lblBrandName.TabIndex = 1;
-            lblBrandName.Values.Text = "BB";
-            // 
-            // kryptonPictureBox1
-            // 
-            kryptonPictureBox1.Image = (Image)resources.GetObject("kryptonPictureBox1.Image");
-            kryptonPictureBox1.Location = new Point(46, 40);
-            kryptonPictureBox1.Name = "kryptonPictureBox1";
-            kryptonPictureBox1.Size = new Size(54, 50);
-            kryptonPictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
-            kryptonPictureBox1.TabIndex = 17;
-            kryptonPictureBox1.TabStop = false;
-            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -831,7 +818,6 @@
 
         private Krypton.Toolkit.KryptonPanel rootPanel;
         private Krypton.Toolkit.KryptonPanel brandPanel;
-        private Krypton.Toolkit.KryptonLabel lblBrandName;
         private Krypton.Toolkit.KryptonLabel lblBrandSub;
         private Krypton.Toolkit.KryptonLabel lblHero1;
         private Krypton.Toolkit.KryptonLabel lblHero2;

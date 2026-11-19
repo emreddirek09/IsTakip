@@ -1,7 +1,9 @@
 ﻿using IsTakip.DTO;
 using IsTakip.Entities;
+using IsTakip.Enum;
 using IsTakip.Forms;
 using IsTakip.Repositories;
+using IsTakip.Services;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -44,25 +46,29 @@ namespace IsTakip
         }
         private async Task GetGiderOzetleri()
         {
-            var sonuc = await GiderRepository.GetAllWithDetails2(new GiderDto {sayfaNumarasi = AktifSayfa, sayfaBasinaKayit = _SayfaBasinaGosterim });
+            if (Oturum.RolAdi == RoleEnum.Admin.ToString() || Oturum.RolAdi == RoleEnum.Staff.ToString())
+            {
+               
+
+                lblToplamGider.Text =
+                    $"{await GiderRepository.GetTotalGider():0} ₺";
+
+                lblNakitGider.Text =
+                    $"{await GiderRepository.GetNakitGider():0} ₺";
+
+                lblKartGider.Text =
+                   $"{await GiderRepository.GetKartGider():0} ₺";
+
+                lblGunlukGider.Text =
+                    $"{await GiderRepository.GetTotalGiderByDateRange():0} ₺";
+
+            }
+
+            var sonuc = await GiderRepository.GetAllWithDetails2(new GiderDto { sayfaNumarasi = AktifSayfa, sayfaBasinaKayit = _SayfaBasinaGosterim });
             kryptonDataGridView1.DataSource = sonuc.Kayitlar;
             toplamSayfa = (int)Math.Ceiling((double)sonuc.ToplamKayitSayisi / _SayfaBasinaGosterim);
             if (toplamSayfa == 0) toplamSayfa = 1;
             SayfaDurumunuGuncelle(sonuc.ToplamKayitSayisi);
-
-            lblToplamGider.Text =
-                $"{await GiderRepository.GetTotalGider():0} ₺";
-
-            lblNakitGider.Text =
-                $"{await GiderRepository.GetNakitGider():0} ₺";
-
-            lblKartGider.Text =
-               $"{await GiderRepository.GetKartGider():0} ₺";
-
-            lblGunlukGider.Text =
-                $"{await GiderRepository.GetTotalGiderByDateRange():0} ₺";
-
-
         }
 
         private async void gelirKaydet_Click(object sender, EventArgs e)

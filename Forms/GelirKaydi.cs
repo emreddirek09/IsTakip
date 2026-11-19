@@ -129,7 +129,7 @@ namespace IsTakip
                 {
                     MessageBox.Show("Yapılan işlemi giriniz.");
                     txtYapilanIslem.Focus();
-                    return;
+                 
                 }
 
                 if (comboOdemeTipi.SelectedItem is not OdemeTipiDto odeme)
@@ -143,21 +143,21 @@ namespace IsTakip
                 {
                     MessageBox.Show("Müşteri adını giriniz.");
                     txtMüsteriAdi.Focus();
-                    return;
+                
                 }
 
                 if (!decimal.TryParse(txtTutar.Text, out decimal tutar))
                 {
                     MessageBox.Show("Geçerli bir tutar giriniz.");
                     txtTutar.Focus();
-                    return;
+                  
                 }
 
                 if (!long.TryParse(txtMusteriTelefon.Text, out long musteriTelefon))
                 {
                     MessageBox.Show("Geçerli bir müşteri telefon numarası giriniz.");
                     txtMusteriTelefon.Focus();
-                    return;
+                   
                 }
 
 
@@ -178,6 +178,13 @@ namespace IsTakip
                     MusteriAdres = txtMusteriAdres.Text.Trim()
                 };
 
+
+                TextSecurityService.Protect(txtYapilanIslem.TextBox);
+                TextSecurityService.Protect(txtMusteriAdres.RichTextBox);  
+                TextSecurityService.Protect(txtMüsteriHakkinda.RichTextBox);  
+                TextSecurityService.Protect(txtPlaka.TextBox);  
+                TextSecurityService.Protect(txtMusteriTelefon.TextBox);  
+                TextSecurityService.Protect(txtMüsteriAdi.TextBox);  
 
                 if (!islem)
                 {

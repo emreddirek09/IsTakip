@@ -119,6 +119,11 @@ public class GelirService
 
     public async Task Delete(int id)
     {
+        if (LisansKontrol.LisansStatus == false)
+        {
+            throw new Exception("Lisans geçerli değil. Gelir silme işlemi gerçekleştirilemez.");
+        }
+
         var gelir = _gelirler.AsNoTracking().FirstOrDefault(g => g.GelirId == id);
 
         if (gelir == null)
@@ -148,6 +153,12 @@ public class GelirService
 
     public async Task<bool> Add(GelirDto dto)
     {
+        if (LisansKontrol.LisansStatus == false)
+        {
+            SupportService.HataGoster("Lisans geçerli değil. Gelir ekleme işlemi gerçekleştirilemez."); 
+        }
+
+
         var musteri = await GetByMusteri(dto.MusteriAdı, dto.MusteriTelefon); //burada sorgulama sırasında musteri bilgileri yoksa yeni müşteri ekleniyor.
                                                                               //Eğer müşteri bilgileri varsa mevcut müşteri kullanılıyor. AsNoTracking yapıyoruz
 
@@ -194,6 +205,11 @@ public class GelirService
 
     public async Task<bool> Update(GelirDto dto)
     {
+        if (LisansKontrol.LisansStatus == false)
+        {
+            SupportService.HataGoster("Lisans geçerli değil. Gelir güncelleme işlemi gerçekleştirilemez."); 
+        }
+
         _musteriler.Update(new MusteriBilgileri
         {
             MusteriBilgileriId = dto.MusteriId,

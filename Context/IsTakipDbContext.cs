@@ -6,11 +6,9 @@ namespace IsTakip.Context;
 public class IsTakipDbContext : DbContext
 { 
     public DbSet<Gelir> Gelirler { get; set; }
-
     public DbSet<GiderKategori> GiderKategorileri { get; set; }
     public DbSet<GelirKategori> GelirKategorileri { get; set; }
     public DbSet<Gider> Giderler { get; set; }
-
     public DbSet<MusteriBilgileri> MusteriBilgileri { get; set; }
     public DbSet<MusteriHakkinda> MusteriHakkindalar { get; set; }
     public DbSet<AracTipi> AracTipleri { get; set; }
@@ -18,6 +16,7 @@ public class IsTakipDbContext : DbContext
     public DbSet<User> Users { get; set; }
     public DbSet<Role> Roles { get; set; }
     public DbSet<UserRole> UserRoles { get; set; }
+    public DbSet<Lisans> Lisanslar { get; set; }
 
 
 

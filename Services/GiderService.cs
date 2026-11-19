@@ -29,18 +29,18 @@ public class GiderService
             GiderKategoriName = gk.GiderTuru
         }).ToListAsync();
     }
- 
+
 
     public async Task<(List<GiderDto> Kayitlar, int ToplamKayitSayisi)> GetAllWithDetails2(GiderDto filtreDto)
     {
-       
+
         var skipMiktari = (filtreDto.sayfaNumarasi - 1) * filtreDto.sayfaBasinaKayit;
 
-     
+
         var query = _giderler
             .AsNoTracking()
 
-           
+
             .GroupJoin(
                 _context.GiderKategorileri.AsNoTracking(),
                 gider => gider.GiderKategoriId,
@@ -50,7 +50,7 @@ public class GiderService
                 x => x.Kategoriler.DefaultIfEmpty(),
                 (x, kategori) => new { x.Gider, Kategori = kategori })
 
-       
+
             .GroupJoin(
                 _context.OdemeTipleri.AsNoTracking(),
                 x => x.Gider.OdemeTipiId,
@@ -74,7 +74,7 @@ public class GiderService
         {
             query = query.Where(x => x.GiderKategoriId == filtreDto.GiderKategoriId);
         }
- 
+
 
         if (filtreDto.OdemeYöntemiId.HasValue && filtreDto.OdemeYöntemiId != 1)
         {
@@ -100,6 +100,12 @@ public class GiderService
 
     public async Task<bool> GiderEkle(GiderDto dto)
     {
+        if (LisansKontrol.LisansStatus == false)
+        {
+            throw new InvalidOperationException("Lisans geçerli değil. Gider ekleme işlemi yapılamaz.");
+        }
+
+
         var gider = new Gider
         {
             GiderKategoriId = dto.GiderKategoriId.Value,
@@ -117,6 +123,11 @@ public class GiderService
 
     public async Task Delete(int id)
     {
+        if (LisansKontrol.LisansStatus == false)
+        {
+            throw new InvalidOperationException("Lisans geçerli değil. Gider silme işlemi yapılamaz.");
+        }
+
         var gider = _giderler.AsNoTracking().FirstOrDefault(g => g.GiderId == id);
 
         if (gider == null)
@@ -127,6 +138,12 @@ public class GiderService
     }
     public async Task<bool> GiderGuncelle(GiderDto dto)
     {
+        if (LisansKontrol.LisansStatus == false)
+        {
+            throw new InvalidOperationException("Lisans geçerli değil. Gider güncelleme işlemi yapılamaz.");
+        }
+
+
         _giderler.Update(new Gider
         {
             GiderId = dto.Id,

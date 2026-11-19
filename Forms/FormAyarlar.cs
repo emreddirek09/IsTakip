@@ -203,7 +203,7 @@ public partial class FormAyarlar : Form
             {
                 comboKullaniciRole.SelectedIndex = -1;
                 btnKullaniciEkle.Enabled = false;
-                HataGoster("Kayıtlı rol bulunamadı. Kullanıcı ekleyebilmek için önce rol tanımlanmalıdır.");
+                SupportService.HataGoster("Kayıtlı rol bulunamadı. Kullanıcı ekleyebilmek için önce rol tanımlanmalıdır.");
             }
             else
             {
@@ -212,7 +212,7 @@ public partial class FormAyarlar : Form
         }
         catch (Exception ex)
         {
-            HataGoster("Roller yüklenirken hata oluştu:\n" + ex.Message);
+            SupportService.HataGoster("Roller yüklenirken hata oluştu:\n" + ex.Message);
         }
     }
 
@@ -231,7 +231,7 @@ public partial class FormAyarlar : Form
         }
         catch (Exception ex)
         {
-            HataGoster("Kullanıcılar yüklenirken hata oluştu:\n" + ex.Message);
+            SupportService.HataGoster("Kullanıcılar yüklenirken hata oluştu:\n" + ex.Message);
         }
     }
 
@@ -243,7 +243,7 @@ public partial class FormAyarlar : Form
         }
         catch (Exception ex)
         {
-            HataGoster("Araç tipleri yüklenirken hata oluştu:\n" + ex.Message);
+            SupportService.HataGoster("Araç tipleri yüklenirken hata oluştu:\n" + ex.Message);
         }
     }
 
@@ -255,7 +255,7 @@ public partial class FormAyarlar : Form
         }
         catch (Exception ex)
         {
-            HataGoster("Gider kategorileri yüklenirken hata oluştu:\n" + ex.Message);
+            SupportService.HataGoster("Gider kategorileri yüklenirken hata oluştu:\n" + ex.Message);
         }
     }
 
@@ -280,14 +280,14 @@ public partial class FormAyarlar : Form
 
             if (comboKullaniciRole.SelectedValue is not int roleId)
             {
-                HataGoster("Lütfen bir rol seçin.");
+                SupportService.HataGoster("Lütfen bir rol seçin.");
                 comboKullaniciRole.Focus();
                 return;
             }
 
             if (txtKullaniciSifre.Text.Length < MinSifreUzunlugu || txtKullaniciSifre.Text.Length > MinSifreUzunlugu)
             {
-                HataGoster($"Şifre en az {MinSifreUzunlugu} karakter olmalıdır.");
+                SupportService.HataGoster($"Şifre en az {MinSifreUzunlugu} karakter olmalıdır.");
                 txtKullaniciSifre.Focus();
                 return;
             }
@@ -296,7 +296,7 @@ public partial class FormAyarlar : Form
 
             if (!sonuc.Basarili)
             {
-                HataGoster(sonuc.Mesaj);
+                SupportService.HataGoster(sonuc.Mesaj);
                 return;
             }
 
@@ -305,11 +305,11 @@ public partial class FormAyarlar : Form
             comboKullaniciRole.SelectedIndex = -1;
 
             await KullanicilariYukleAsync();
-            BilgiGoster(sonuc.Mesaj);
+            SupportService.BilgiGoster(sonuc.Mesaj);
         }
         catch (Exception ex)
         {
-            HataGoster("Kullanıcı eklenirken hata oluştu:\n" + ex.Message);
+            SupportService.HataGoster("Kullanıcı eklenirken hata oluştu:\n" + ex.Message);
         }
         finally
         {
@@ -328,19 +328,19 @@ public partial class FormAyarlar : Form
             return;
 
         string kolon = DataGridViewKullaniciList.Columns[e.ColumnIndex].Name;
-        int id = SatirIdGetir(DataGridViewKullaniciList, e.RowIndex);
+        int id = SupportService.SatirIdGetir(DataGridViewKullaniciList, e.RowIndex, "colId");
 
         if (id <= 0)
             return;
 
-        string kullaniciAdi = SatirMetinGetir(
+        string kullaniciAdi = SupportService.SatirMetinGetir(
             DataGridViewKullaniciList, e.RowIndex, "colKullaniciAdi");
 
         // Kullanıcı kendi hesabını silemez/pasifleştiremez; aksi hâlde
         // oturum açıkken yetkisini kaybedip bir daha giriş yapamaz.
-        if (KendiHesabiMi(kullaniciAdi))
+        if (SupportService.KendiHesabiMi(kullaniciAdi))
         {
-            HataGoster("Açık oturumdaki hesabınız üzerinde bu işlemi yapamazsınız.");
+            SupportService.HataGoster("Açık oturumdaki hesabınız üzerinde bu işlemi yapamazsınız.");
             return;
         }
 
@@ -351,23 +351,23 @@ public partial class FormAyarlar : Form
         {
             if (kolon == ColSil)
             {
-                if (!SilmeOnayiVer($"'{kullaniciAdi}' kullanıcısı silinsin mi?"))
+                if (!SupportService.SilmeOnayiVer($"'{kullaniciAdi}' kullanıcısı silinsin mi?"))
                     return;
 
                 var sonuc = await _userService.KullaniciSilAsync(id);
                 await KullanicilariYukleAsync();
-                MesajGoster(sonuc);
+                SupportService.MesajGoster(sonuc);
             }
             else if (kolon == ColDurumDegistir)
             {
                 var sonuc = await _userService.KullaniciDurumDegistirAsync(id);
                 await KullanicilariYukleAsync();
-                MesajGoster(sonuc);
+                SupportService.MesajGoster(sonuc);
             }
         }
         catch (Exception ex)
         {
-            HataGoster("İşlem sırasında hata oluştu:\n" + ex.Message);
+            SupportService.HataGoster("İşlem sırasında hata oluştu:\n" + ex.Message);
         }
         finally
         {
@@ -378,12 +378,7 @@ public partial class FormAyarlar : Form
                 DataGridViewKullaniciList.Enabled = true;
             }
         }
-    }
-
-    // =========================================================
-    // GELİR KATEGORİSİ İŞLEMLERİ
-    // =========================================================
-
+    } 
     private async void BtnGelirKategoriEkle_Click(object sender, EventArgs e)
     {
         if (_islemSuruyor)
@@ -400,17 +395,17 @@ public partial class FormAyarlar : Form
 
             if (!sonuc.Basarili)
             {
-                HataGoster(sonuc.Mesaj);
+                SupportService.HataGoster(sonuc.Mesaj);
                 return;
             }
 
             txtGelirKategoriAdi.Clear();
             await AracTipiYukleAsync();
-            BilgiGoster(sonuc.Mesaj);
+            SupportService.BilgiGoster(sonuc.Mesaj);
         }
         catch (Exception ex)
         {
-            HataGoster("Gelir kategorisi eklenirken hata oluştu:\n" + ex.Message);
+            SupportService.HataGoster("Gelir kategorisi eklenirken hata oluştu:\n" + ex.Message);
         }
         finally
         {
@@ -429,12 +424,12 @@ public partial class FormAyarlar : Form
             return;
 
         string kolon = DataGridViewAracTipiList.Columns[e.ColumnIndex].Name;
-        int id = SatirIdGetir(DataGridViewAracTipiList, e.RowIndex);
+        int id = SupportService.SatirIdGetir(DataGridViewAracTipiList, e.RowIndex, "colId");
 
         if (id <= 0)
             return;
 
-        string aractipiAdi = SatirMetinGetir(DataGridViewAracTipiList, e.RowIndex, "colAd");
+        string aractipiAdi = SupportService.SatirMetinGetir(DataGridViewAracTipiList, e.RowIndex, "colAd");
 
         _islemSuruyor = true;
         DataGridViewAracTipiList.Enabled = false;
@@ -443,17 +438,17 @@ public partial class FormAyarlar : Form
         {
             if (kolon == ColSil)
             {
-                if (!SilmeOnayiVer($"'{aractipiAdi}' araç tipi silinsin mi?"))
+                if (!SupportService.SilmeOnayiVer($"'{aractipiAdi}' araç tipi silinsin mi?"))
                     return;
 
                 var sonuc = await _parametreService.AracTipiSilAsync(id);
                 await AracTipiYukleAsync();
-                MesajGoster(sonuc);
+                SupportService.MesajGoster(sonuc);
             } 
         }
         catch (Exception ex)
         {
-            HataGoster("İşlem sırasında hata oluştu:\n" + ex.Message);
+            SupportService.HataGoster("İşlem sırasında hata oluştu:\n" + ex.Message);
         }
         finally
         {
@@ -465,11 +460,7 @@ public partial class FormAyarlar : Form
             }
         }
     }
-
-    // =========================================================
-    // GİDER KATEGORİSİ İŞLEMLERİ
-    // =========================================================
-
+     
     private async void btnGiderKategoriEkle_Click(object sender, EventArgs e)
     {
         if (_islemSuruyor)
@@ -486,17 +477,17 @@ public partial class FormAyarlar : Form
 
             if (!sonuc.Basarili)
             {
-                HataGoster(sonuc.Mesaj);
+                SupportService.HataGoster(sonuc.Mesaj);
                 return;
             }
 
             txtGiderKategoriAdi.Clear();
             await GiderKategorileriniYukleAsync();
-            BilgiGoster(sonuc.Mesaj);
+            SupportService.BilgiGoster(sonuc.Mesaj);
         }
         catch (Exception ex)
         {
-            HataGoster("Gider kategorisi eklenirken hata oluştu:\n" + ex.Message);
+            SupportService.HataGoster("Gider kategorisi eklenirken hata oluştu:\n" + ex.Message);
         }
         finally
         {
@@ -515,12 +506,12 @@ public partial class FormAyarlar : Form
             return;
 
         string kolon = DataGridViewGiderKategriList.Columns[e.ColumnIndex].Name;
-        int id = SatirIdGetir(DataGridViewGiderKategriList, e.RowIndex);
+        int id = SupportService.SatirIdGetir(DataGridViewGiderKategriList, e.RowIndex, "colId");
 
         if (id <= 0)
             return;
 
-        string kategoriAdi = SatirMetinGetir(DataGridViewGiderKategriList, e.RowIndex, "colAd");
+        string kategoriAdi = SupportService.SatirMetinGetir(DataGridViewGiderKategriList, e.RowIndex, "colAd");
 
         _islemSuruyor = true;
         DataGridViewGiderKategriList.Enabled = false;
@@ -529,23 +520,23 @@ public partial class FormAyarlar : Form
         {
             if (kolon == ColSil)
             {
-                if (!SilmeOnayiVer($"'{kategoriAdi}' gider kategorisi silinsin mi?"))
+                if (!SupportService.SilmeOnayiVer($"'{kategoriAdi}' gider kategorisi silinsin mi?"))
                     return;
 
                 var sonuc = await _parametreService.GiderKategoriSilAsync(id);
                 await GiderKategorileriniYukleAsync();
-                MesajGoster(sonuc);
+                SupportService.MesajGoster(sonuc);
             }
             else if (kolon == ColDurumDegistir)
             {
                 var sonuc = await _parametreService.GiderKategoriDurumDegistirAsync(id);
                 await GiderKategorileriniYukleAsync();
-                MesajGoster(sonuc);
+                SupportService.MesajGoster(sonuc);
             }
         }
         catch (Exception ex)
         {
-            HataGoster("İşlem sırasında hata oluştu:\n" + ex.Message);
+            SupportService.HataGoster("İşlem sırasında hata oluştu:\n" + ex.Message);
         }
         finally
         {
@@ -557,51 +548,5 @@ public partial class FormAyarlar : Form
             }
         }
     }
-
-    // =========================================================
-    // YARDIMCILAR
-    // =========================================================
-
-    private static int SatirIdGetir(KryptonDataGridView grid, int satirIndex)
-    {
-        object? deger = grid.Rows[satirIndex].Cells[ColId].Value;
-        return deger is null || deger == DBNull.Value ? 0 : Convert.ToInt32(deger);
-    }
-
-    private static string SatirMetinGetir(KryptonDataGridView grid, int satirIndex, string kolonAdi)
-    {
-        object? deger = grid.Rows[satirIndex].Cells[kolonAdi].Value;
-        return deger is null || deger == DBNull.Value ? string.Empty : deger.ToString() ?? string.Empty;
-    }
-
-    /// <summary>İşlem yapılan satır, o an oturum açmış kullanıcıya mı ait?</summary>
-    private static bool KendiHesabiMi(string kullaniciAdi)
-    {
-        return !string.IsNullOrWhiteSpace(Oturum.KullaniciAdi)
-            && string.Equals(Oturum.KullaniciAdi, kullaniciAdi, StringComparison.OrdinalIgnoreCase);
-    }
-
-    private static bool SilmeOnayiVer(string mesaj)
-    {
-        return MessageBox.Show(mesaj, "Silme Onayı", MessageBoxButtons.YesNo,
-            MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes;
-    }
-
-    private static void MesajGoster((bool Basarili, string Mesaj) sonuc)
-    {
-        if (sonuc.Basarili)
-            BilgiGoster(sonuc.Mesaj);
-        else
-            HataGoster(sonuc.Mesaj);
-    }
-
-    private static void BilgiGoster(string mesaj)
-    {
-        MessageBox.Show(mesaj, "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
-    }
-
-    private static void HataGoster(string mesaj)
-    {
-        MessageBox.Show(mesaj, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-    }
+   
 }

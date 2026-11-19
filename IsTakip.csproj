@@ -7,7 +7,7 @@
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
     <UserSecretsId>istakip-db-secrets-3f8a2c41</UserSecretsId>
-    <ApplicationIcon>BB.ico</ApplicationIcon>
+    <ApplicationIcon>eatzy.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
@@ -38,7 +38,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="BB.ico" />
+    <Content Include="eatzy.ico" />
   </ItemGroup>
 
   <ItemGroup>
