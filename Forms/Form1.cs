@@ -93,6 +93,7 @@ public partial class Form1 : Form
                 if (kullanici.UserName == "Admin")
                 {
                     await _lisansKontrol.AddLisans();
+                    SupportService.MesajGoster((true, "30 gün için Lisans başarıyla eklendi."));
                 }
                 else
                 {
@@ -102,6 +103,7 @@ public partial class Form1 : Form
                         if (lisans == null)
                         {
                             SupportService.MesajGoster((false, "Lisans bilgisi bulunamadı. Lütfen sistem yöneticinize başvurun."));
+                            return;
                              
                         }
                         else if (lisans.ExpirationDate < DateTime.Now)
@@ -118,6 +120,7 @@ public partial class Form1 : Form
                 }
 
                 Oturum.Baslat(secilenKullanici, _UserRoles);
+                Oturum.KullaniciId = kullanici.UserId;
                 AnaFormAc();
 
                 return;

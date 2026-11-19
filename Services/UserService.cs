@@ -102,7 +102,7 @@ public class UserService
 
         return (true, "Kullanıcı silindi.");
     }
-     
+
     public async Task<(bool Basarili, string Mesaj)> KullaniciDurumDegistirAsync(int userId)
     {
         if (LisansKontrol.LisansStatus == false)
