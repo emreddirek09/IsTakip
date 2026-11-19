@@ -14,4 +14,8 @@ public class User
 
     public ICollection<UserRole> UserRoles { get; set; }
         = new List<UserRole>();
+    public ICollection<Gider> Giderler { get; set; }
+        = new List<Gider>();
+    public ICollection<Gelir> Gelirler { get; set; }
+        = new List<Gelir>();
 }

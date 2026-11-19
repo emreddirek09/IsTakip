@@ -9,5 +9,6 @@ public class Gider
     public int OdemeTipiId { get; set; }
     public decimal Miktar { get; set; }
     public DateTime Tarih { get; set; }
+    public int UserId { get; set; }
+    public User User { get; set; } = null!;
 }
-

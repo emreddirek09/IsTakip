@@ -74,6 +74,10 @@ public class IsTakipDbContext : DbContext
             .HasIndex(r => r.RoleName)
             .IsUnique();
 
+        modelBuilder.Entity<OdemeTipi>()
+            .HasIndex(o => o.OdemeTipiId)
+            .IsUnique();
+
         // Primary Keys
         modelBuilder.Entity<Gelir>()
             .HasKey(g => g.GelirId);

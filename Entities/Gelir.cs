@@ -19,4 +19,6 @@ public class Gelir
     public int MusteriId { get; set; }
 
     public MusteriBilgileri Musteri { get; set; } = null!;
+    public int UserId { get; set; }
+    public User User { get; set; } = null!;
 }
