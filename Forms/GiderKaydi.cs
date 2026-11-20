@@ -30,10 +30,7 @@ namespace IsTakip.Forms
         private readonly GiderDto? _duzenlenecekKayit;
         private bool _islemSuruyor;
         private async void GiderKaydi_Load(object sender, EventArgs e)
-        {
-            TextSecurityService.Protect(txtGiderAciklama.RichTextBox);
-            TextSecurityService.Protect(txtTutar.TextBox);
-
+        { 
 
             comboOdemeTipi.DataSource = await _parametre.GetAllOdemeTipleri();
             comboOdemeTipi.DisplayMember = nameof(OdemeTipiDto.OdemeTipiName);
@@ -61,24 +58,12 @@ namespace IsTakip.Forms
                     .FindIndex(x => x.OdemeTipiName == _duzenlenecekKayit.OdemeYöntemiName);
         }
         private async void txtGiderKaydet_Click(object sender, EventArgs e)
-        {
-            if (!TextSecurityService.IsValid(txtGiderAciklama.RichTextBox.Text) || !TextSecurityService.IsValid(txtTutar.Text))
-            {
-                MessageBox.Show("Lütfen geçerli bir gider açıklaması ve tutar giriniz.");
-                txtGiderAciklama.RichTextBox.Clear();
-                return;
-            }
+        { 
             await KayitIslemi(true);
         }
 
         private async void txtGiderGuncelle_Click(object sender, EventArgs e)
-        {
-            if (!TextSecurityService.IsValid(txtGiderAciklama.RichTextBox.Text) || !TextSecurityService.IsValid(txtTutar.Text))
-            {
-                MessageBox.Show("Lütfen geçerli bir gider açıklaması ve tutar giriniz.");
-                txtGiderAciklama.RichTextBox.Clear();
-                return;
-            }
+        { 
             await KayitIslemi(false);
         }
         private async Task KayitIslemi(bool islem)
@@ -99,30 +84,30 @@ namespace IsTakip.Forms
 
                 if (comboGiderTuru.SelectedItem is not GiderKategoriDto giderKategori)
                 {
-                    MessageBox.Show("Lütfen gider türünü seçiniz.");
+                    SupportService.MesajGoster((false, "Lütfen gider türünü seçiniz."));
                     comboGiderTuru.Focus();
                     return;
                 }
 
                 if (comboOdemeTipi.SelectedItem is not OdemeTipiDto odeme)
                 {
-                    MessageBox.Show("Lütfen ödeme yöntemini seçiniz.");
+                    SupportService.MesajGoster((false, "Lütfen ödeme yöntemini seçiniz."));
                     comboOdemeTipi.Focus();
                     return;
                 }
 
                 if (string.IsNullOrWhiteSpace(txtGiderAciklama.Text))
                 {
-                    MessageBox.Show("Gider açıklamasını giriniz.");
+                    SupportService.MesajGoster((false, "Gider açıklamasını giriniz."));
                     txtGiderAciklama.Focus();
-
+                    return; 
                 }
 
                 if (!decimal.TryParse(txtTutar.Text, out decimal tutar))
                 {
-                    MessageBox.Show("Geçerli bir tutar giriniz.");
+                    SupportService.MesajGoster((false, "Geçerli bir tutar giriniz."));
                     txtTutar.Focus();
-
+                    return;
                 }
 
 
@@ -141,26 +126,18 @@ namespace IsTakip.Forms
                 if (islem)
                 {
                     sonuc = await _giderService.GiderEkle(dto);
+                    SupportService.MesajGoster((sonuc, sonuc ? "Gider kaydı başarıyla eklendi." : "Gider kaydı eklenemedi."));
+                    this.Close();
                 }
                 else
                 {
                     sonuc = await _giderService.GiderGuncelle(dto);
-                }
-
-                // İşlem sonucu kullanıcıya bildirilir; aksi hâlde kaydet butonuna
-                // basıldığında hiçbir geri bildirim olmuyordu.
-                MessageBox.Show(
-                    sonuc
-                        ? (islem ? "Gider kaydı başarıyla eklendi." : "Gider kaydı başarıyla güncellendi.")
-                        : (islem ? "Gider kaydı eklenemedi." : "Gider kaydı güncellenemedi."),
-                    sonuc ? "Başarılı" : "Hata",
-                    MessageBoxButtons.OK,
-                    sonuc ? MessageBoxIcon.Information : MessageBoxIcon.Error);
+                    SupportService.MesajGoster((sonuc, sonuc ? "Gider kaydı başarıyla güncellendi." : "Gider kaydı güncellenemedi."));
+                } 
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Gider kaydı sırasında hata oluştu:\n{ex.Message}", "Hata",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                SupportService.MesajGoster((false, $"Gider kaydı sırasında hata oluştu:\n{ex.Message}"));
             }
             finally
             {

@@ -17,6 +17,7 @@ public static class Oturum
     {
         KullaniciAdi = null;
         RolAdi = null;
+        KullaniciId = 0;    
     }
 
     public static string GorunenAd => KullaniciAdi ?? string.Empty;

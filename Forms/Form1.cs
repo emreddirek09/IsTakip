@@ -35,18 +35,8 @@ public partial class Form1 : Form
     }
 
     private void btnGirisYap_Click(object sender, EventArgs e)
-    {
-        if (!TextSecurityService.IsValid(txtKullaniciAdi.Text) || !TextSecurityService.IsValid(txtNum.Text))
-        {
-            MessageBox.Show("Lütfen geçerli bir kullanıcı adı ve şifre giriniz.");
-            SifreTemizle();
-            txtKullaniciAdi.Clear();
-            txtKullaniciAdi.Focus();
-            return;
-        }
-
+    { 
         LoginControl();
-
     }
 
     private async void LoginControl()
@@ -60,10 +50,7 @@ public partial class Form1 : Form
         try
         {
             string? secilenKullanici = txtKullaniciAdi.Text?.Trim();
-
-            TextSecurityService.Protect(txtKullaniciAdi.TextBox);
-            TextSecurityService.Protect(txtNum.TextBox);
-
+             
             if (string.IsNullOrEmpty(secilenKullanici))
             {
                 UyariGoster("Lütfen kullanıcı adını seçiniz.");
@@ -82,9 +69,15 @@ public partial class Form1 : Form
             btnGirisYap.Enabled = false;
 
             var (kullanici, basarili) = await _userService.KullaniciGirisKontrolAsync(secilenKullanici, txtNum.Text);
-            string _UserRoles = kullanici.UserRoles.Select(ur => ur.Role.RoleName).FirstOrDefault();
+            if (kullanici is null)
+            {
+                UyariGoster("Kullanıcı bulunamadı. Yönetici ile iletişime geçiniz.");
+                SifreTemizle();
+                return;
+            }
 
-            //  order pasif yapınca hata veriyor
+            string _UserRoles = kullanici.UserRoles.Select(ur => ur.Role.RoleName == null ? string.Empty : ur.Role.RoleName).FirstOrDefault();
+
 
             if (basarili)
             {
@@ -92,8 +85,8 @@ public partial class Form1 : Form
 
                 if (kullanici.UserName == "Admin")
                 {
-                    await _lisansKontrol.AddLisans();
-                    SupportService.MesajGoster((true, "30 gün için Lisans başarıyla eklendi."));
+                   var (success, message) = await _lisansKontrol.AddLisans();
+                    SupportService.MesajGoster((success, message));
                 }
                 else
                 {
@@ -104,16 +97,16 @@ public partial class Form1 : Form
                         {
                             SupportService.MesajGoster((false, "Lisans bilgisi bulunamadı. Lütfen sistem yöneticinize başvurun."));
                             return;
-                             
+
                         }
                         else if (lisans.ExpirationDate < DateTime.Now)
                         {
-                            SupportService.MesajGoster((false, "Lisans süresi dolmuş. Lütfen sistem yöneticinize başvurun.")); 
+                            SupportService.MesajGoster((false, "Lisans süresi dolmuş. Lütfen sistem yöneticinize başvurun."));
 
                         }
                         else
                         {
-                            SupportService.MesajGoster((false, "Lisans süresi dolmuş. Lütfen sistem yöneticinize başvurun.")); 
+                            SupportService.MesajGoster((false, "Lisans süresi dolmuş. Lütfen sistem yöneticinize başvurun."));
 
                         }
                     }

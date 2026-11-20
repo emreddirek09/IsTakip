@@ -17,15 +17,41 @@ public class LisansKontrol
 
     public async Task<(LisansDto? Lisans, bool Gecerli)> LisansGecerliMi()
     {
-        var lisans = await _lisanslar.FirstOrDefaultAsync();
-        if (lisans == null)
+        try
         {
-            LisansStatus = false;
-            return (null, false);
-        }
-        if (!lisans.IsActive)
-        {
-            LisansStatus = false;
+            var lisans = await _lisanslar.FirstOrDefaultAsync();
+            if (lisans == null)
+            {
+                LisansStatus = false;
+                return (null, false);
+            }
+            if (!lisans.IsActive)
+            {
+                LisansStatus = false;
+                return (new LisansDto
+                {
+                    LisansId = lisans.LisansId,
+                    LisansKey = lisans.LisansKey,
+                    ExpirationDate = lisans.ExpirationDate,
+                    IsActive = lisans.IsActive,
+                    CreatedDate = lisans.CreatedDate,
+                    ResponseMessage = "Lisans aktif değil."
+                }, false);
+            }
+            if (DateTime.Now > lisans.ExpirationDate)
+            {
+                LisansStatus = false;
+                return (new LisansDto
+                {
+                    LisansId = lisans.LisansId,
+                    LisansKey = lisans.LisansKey,
+                    ExpirationDate = lisans.ExpirationDate,
+                    IsActive = lisans.IsActive,
+                    CreatedDate = lisans.CreatedDate,
+                    ResponseMessage = "Lisans süresi dolmuş. Lütfen lisansınızı yenileyin."
+                }, false); // Lisans süresi dolmuşsa geçersiz sayılır
+            }
+            LisansStatus = true;
             return (new LisansDto
             {
                 LisansId = lisans.LisansId,
@@ -33,48 +59,61 @@ public class LisansKontrol
                 ExpirationDate = lisans.ExpirationDate,
                 IsActive = lisans.IsActive,
                 CreatedDate = lisans.CreatedDate,
-                ResponseMessage = "Lisans aktif değil."
-            }, false);
+                ResponseMessage = "Lisans geçerli."
+            }, true); 
         }
-        if (DateTime.Now > lisans.ExpirationDate)
+        catch (Exception)
         {
+            throw;
+        }
+        finally
+        { 
             LisansStatus = false;
-            return (new LisansDto
-            {
-                LisansId = lisans.LisansId,
-                LisansKey = lisans.LisansKey,
-                ExpirationDate = lisans.ExpirationDate,
-                IsActive = lisans.IsActive,
-                CreatedDate = lisans.CreatedDate,
-                ResponseMessage = "Lisans süresi dolmuş. Lütfen lisansınızı yenileyin."
-            }, false); // Lisans süresi dolmuşsa geçersiz sayılır
+            _context.Dispose();
         }
-        LisansStatus = true;
-        return (new LisansDto
-        {
-            LisansId = lisans.LisansId,
-            LisansKey = lisans.LisansKey,
-            ExpirationDate = lisans.ExpirationDate,
-            IsActive = lisans.IsActive,
-            CreatedDate = lisans.CreatedDate,
-            ResponseMessage = "Lisans geçerli."
-        }, true); // Lisans geçerli
+
     }
 
 
-    public async Task<bool> AddLisans()
+    public async Task<(bool Success, string Response)> AddLisans()
     {
-        var lisans = new Lisans
+        try
         {
-            LisansKey = new Random().Next(1000, 9999).ToString(),
-            ExpirationDate = DateTime.Now.AddDays(30),
-            IsActive = true,
-            CreatedDate = DateTime.Now
-        };
-        await _lisanslar.AddAsync(lisans);
-        await _context.SaveChangesAsync();
-        LisansStatus = true;
-        return true;
+            var lisans = new Lisans
+            {
+                LisansKey = new Random().Next(1000, 9999).ToString(),
+                ExpirationDate = DateTime.Now.AddDays(30),
+                IsActive = true,
+                CreatedDate = DateTime.Now
+            };
+            if (!_lisanslar.Any())
+            {
+                await _lisanslar.AddAsync(lisans);
+                await _context.SaveChangesAsync();
+                LisansStatus = true;
+
+                return (true, "Lisans başarıyla eklendi.");
+            }
+            TimeSpan kalanSure = _lisanslar.FirstOrDefault()?.ExpirationDate - DateTime.Now ?? TimeSpan.Zero;
+
+            if (kalanSure <= TimeSpan.Zero)
+            {
+                return (false, "Lisans süresi dolmuş.");
+            }
+
+            string formatli = $"{kalanSure.Days:D2}:{kalanSure.Hours:D2}:{kalanSure.Minutes:D2}";
+            return (false, $"Lisans kalan süre {formatli} mevcut.");
+        }
+        catch (Exception)
+        {
+
+            throw;
+        }
+        finally
+        {
+            _context.Dispose();
+        }
+
     }
 
 }

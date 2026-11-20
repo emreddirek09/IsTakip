@@ -1184,7 +1184,8 @@ EventArgs e)
             btnRapor,
             btnIletisim,
             btnBilgisayarım,
-            btnCikis
+            btnCikis,
+            btnAyarlar
         };
 
         foreach (KryptonButton button in buttons)

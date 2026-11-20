@@ -76,20 +76,7 @@ namespace IsTakip
         {
             await KayitIslemi(DuzenlemeModu);
         }
-
-        private void TextKontrol()
-        {
-            if (string.IsNullOrWhiteSpace(txtMüsteriAdi.Text) ||
-                string.IsNullOrWhiteSpace(txtMusteriTelefon.Text) ||
-                string.IsNullOrWhiteSpace(txtYapilanIslem.Text) ||
-                string.IsNullOrWhiteSpace(txtPlaka.Text) ||
-                string.IsNullOrWhiteSpace(txtTutar.Text) ||
-                comboAracTuru.SelectedIndex == -1 ||
-                comboOdemeTipi.SelectedIndex == -1)
-            {
-                MessageBox.Show("Lütfen tüm alanları doldurunuz.");
-            }
-        }
+         
 
         private void KayıtTemizle()
         {
@@ -120,44 +107,45 @@ namespace IsTakip
             {
                 if (comboAracTuru.SelectedItem is not AracTipiDto arac)
                 {
-                    MessageBox.Show("Lütfen araç türünü seçiniz.");
+                    SupportService.MesajGoster((false, "Lütfen araç türünü seçiniz."));
                     comboAracTuru.Focus();
                     return;
                 }
 
                 if (string.IsNullOrWhiteSpace(txtYapilanIslem.Text))
                 {
-                    MessageBox.Show("Yapılan işlemi giriniz.");
+                    SupportService.MesajGoster((false, "Yapılan işlemi giriniz."));
                     txtYapilanIslem.Focus();
+                    return;
 
                 }
 
                 if (comboOdemeTipi.SelectedItem is not OdemeTipiDto odeme)
                 {
-                    MessageBox.Show("Lütfen ödeme yöntemini seçiniz.");
+                    SupportService.MesajGoster((false, "Lütfen ödeme yöntemini seçiniz."));
                     comboOdemeTipi.Focus();
                     return;
                 }
 
                 if (string.IsNullOrWhiteSpace(txtMüsteriAdi.Text))
                 {
-                    MessageBox.Show("Müşteri adını giriniz.");
+                    SupportService.MesajGoster((false, "Müşteri adını giriniz."));
                     txtMüsteriAdi.Focus();
-
+                    return;
                 }
 
                 if (!decimal.TryParse(txtTutar.Text, out decimal tutar))
                 {
-                    MessageBox.Show("Geçerli bir tutar giriniz.");
+                    SupportService.MesajGoster((false, "Geçerli bir tutar giriniz."));
                     txtTutar.Focus();
-
+                    return;
                 }
 
                 if (!long.TryParse(txtMusteriTelefon.Text, out long musteriTelefon))
                 {
-                    MessageBox.Show("Geçerli bir müşteri telefon numarası giriniz.");
+                    SupportService.MesajGoster((false, "Geçerli bir müşteri telefon numarası giriniz."));
                     txtMusteriTelefon.Focus();
-
+                    return;
                 }
 
 
@@ -177,15 +165,7 @@ namespace IsTakip
                     OlusturmaTarihi = DateTime.Now,
                     MusteriAdres = txtMusteriAdres.Text.Trim(),
                     UserId = Oturum.KullaniciId
-                };
-
-
-                TextSecurityService.Protect(txtYapilanIslem.TextBox);
-                TextSecurityService.Protect(txtMusteriAdres.RichTextBox);
-                TextSecurityService.Protect(txtMüsteriHakkinda.RichTextBox);
-                TextSecurityService.Protect(txtPlaka.TextBox);
-                TextSecurityService.Protect(txtMusteriTelefon.TextBox);
-                TextSecurityService.Protect(txtMüsteriAdi.TextBox);
+                }; 
 
                 if (!islem)
                 {
@@ -198,34 +178,24 @@ namespace IsTakip
 
                 if (basarili)
                 {
-                    MessageBox.Show(
-                        islem ? "Gelir kaydı başarıyla güncellendi." : "Gelir kaydı başarıyla eklendi.",
-                        "Başarılı",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Information);
-
+                    SupportService.MesajGoster((true, islem ? "Gelir kaydı başarıyla güncellendi." : "Gelir kaydı başarıyla eklendi."));
+                    if (islem)
+                    {
+                        this.Close();
+                    }
                 }
                 else
                 {
-                    MessageBox.Show(
-                        islem ? "Gelir kaydı güncellenemedi." : "Gelir kaydı eklenemedi.",
-                        "Hata",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Error);
+                    SupportService.MesajGoster((false, islem ? "Gelir kaydı güncellenemedi." : "Gelir kaydı eklenemedi."));
+                     
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    $"Gelir kaydı eklenirken hata oluştu:\n{ex.Message}",
-                    "Hata",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
+                SupportService.MesajGoster((false, $"Gelir kaydı eklenirken hata oluştu:\n{ex.Message}"));                 
             }
             finally
-            {
-                // Form yalnızca kayıt başarılıysa temizlenir. Doğrulama hatasında
-                // (return ile çıkılan yollarda) kullanıcının girdiği veriler korunur.
+            { 
                 if (basarili)
                 {
                     KayıtTemizle();
