@@ -36,12 +36,10 @@ public partial class FormDashboard : Form
         using (FormLoading loading = new FormLoading("Grafikler hazırlanıyor..."))
         {
             if (Disposing || IsDisposed) return; // Form kapanmışsa işlemi durdur
-            loading.Show(this); // Ana formu kitlemeden üstünde gösterir
-            this.Enabled = false; // Arkadaki formun tıklanmasını engeller
+            loading.Show(this); // Ana formu kitlemeden üstünde gösterir 
 
             try
-            {
-                // Ağır veritabanı veya grafik yükleme işlemleriniz burada çalışır
+            { 
                 await GelirGrafikYukle();
                 await GiderGrafikYukle();
                 await HaftalikNetKar();
@@ -52,8 +50,7 @@ public partial class FormDashboard : Form
                 return;
             }
             finally
-            {
-                // İşlem bittiğinde form otomatik kapanır ve ekran normale döner
+            { 
                 this.Enabled = true;
             }
         }
@@ -525,5 +522,10 @@ public partial class FormDashboard : Form
     private void chartFinans_Click(object sender, EventArgs e)
     {
         chart2HaftalikGiderIslemleri.DataBind();
+    }
+
+    protected override void OnFormClosed(FormClosedEventArgs e)
+    {
+        base.OnFormClosed(e);
     }
 }

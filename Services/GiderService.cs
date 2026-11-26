@@ -26,7 +26,8 @@ public class GiderService
         return await _giderKategoriler.Select(gk => new GiderKategoriDto
         {
             Id = gk.GiderKategoriId,
-            GiderKategoriName = gk.GiderTuru
+            GiderKategoriName = gk.GiderTuru,
+            IsActive = gk.IsActive
         }).ToListAsync();
     }
 
@@ -71,13 +72,13 @@ public class GiderService
                     UserId = x.Gider.UserId
                 });
 
-        if (!string.IsNullOrEmpty(filtreDto.GiderKategoriId.ToString()) && filtreDto.GiderKategoriId != 1)
+        if (!string.IsNullOrEmpty(filtreDto.GiderKategoriId.ToString()))
         {
             query = query.Where(x => x.GiderKategoriId == filtreDto.GiderKategoriId);
         }
 
 
-        if (filtreDto.OdemeYöntemiId.HasValue && filtreDto.OdemeYöntemiId != 1)
+        if (filtreDto.OdemeYöntemiId.HasValue)
         {
             query = query.Where(x => x.OdemeYöntemiId == filtreDto.OdemeYöntemiId.Value);
         }
@@ -107,7 +108,8 @@ public class GiderService
     {
         if (LisansKontrol.LisansStatus == false)
         {
-            throw new InvalidOperationException("Lisans geçerli değil. Gider ekleme işlemi yapılamaz.");
+            SupportService.HataGoster("Lisans geçerli değil. Gider ekleme işlemi gerçekleştirilemez.");
+            return false;
         }
 
 
@@ -131,7 +133,8 @@ public class GiderService
     {
         if (LisansKontrol.LisansStatus == false)
         {
-            throw new InvalidOperationException("Lisans geçerli değil. Gider silme işlemi yapılamaz.");
+            SupportService.HataGoster("Lisans geçerli değil. Gider silme işlemi gerçekleştirilemez.");
+            return;
         }
 
         var gider = _giderler.AsNoTracking().FirstOrDefault(g => g.GiderId == id);
@@ -158,7 +161,7 @@ public class GiderService
             Miktar = dto.Tutar,
             OdemeTipiId = dto.OdemeYöntemiId.Value,
             Tarih = dto.OlusturmaTarihi,
-            UserId= dto.UserId
+            UserId = dto.UserId
         });
         var sonuc = await _context.SaveChangesAsync();
 

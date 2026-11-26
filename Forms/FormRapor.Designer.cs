@@ -50,6 +50,8 @@ namespace IsTakip.Forms
             comboGiderOdemeYontemi = new KryptonComboBox();
             comboGiderTuru = new KryptonComboBox();
             kryptonPanel1 = new KryptonPanel();
+            btnExcel = new KryptonButton();
+            btnToPdf = new KryptonButton();
             lblSayfaBilgi = new KryptonLabel();
             gelirPanelFiltre = new KryptonPanel();
             btnFiltreTemizle = new KryptonButton();
@@ -290,6 +292,8 @@ namespace IsTakip.Forms
             // 
             // kryptonPanel1
             // 
+            kryptonPanel1.Controls.Add(btnExcel);
+            kryptonPanel1.Controls.Add(btnToPdf);
             kryptonPanel1.Controls.Add(giderPanelFiltre);
             kryptonPanel1.Controls.Add(lblSayfaBilgi);
             kryptonPanel1.Controls.Add(gelirPanelFiltre);
@@ -302,6 +306,28 @@ namespace IsTakip.Forms
             kryptonPanel1.Name = "kryptonPanel1";
             kryptonPanel1.Size = new Size(1562, 945);
             kryptonPanel1.TabIndex = 2;
+            // 
+            // btnExcel
+            // 
+            btnExcel.Location = new Point(156, 824);
+            btnExcel.Margin = new Padding(3, 2, 3, 2);
+            btnExcel.Name = "btnExcel";
+            btnExcel.Size = new Size(98, 23);
+            btnExcel.TabIndex = 9;
+            btnExcel.Values.DropDownArrowColor = Color.Empty;
+            btnExcel.Values.Text = "Excel";
+            btnExcel.Click += btnExcel_Click;
+            // 
+            // btnToPdf
+            // 
+            btnToPdf.Location = new Point(53, 824);
+            btnToPdf.Margin = new Padding(3, 2, 3, 2);
+            btnToPdf.Name = "btnToPdf";
+            btnToPdf.Size = new Size(98, 23);
+            btnToPdf.TabIndex = 8;
+            btnToPdf.Values.DropDownArrowColor = Color.Empty;
+            btnToPdf.Values.Text = "PDF";
+            btnToPdf.Click += btnToPdf_Click;
             // 
             // lblSayfaBilgi
             // 
@@ -504,5 +530,7 @@ namespace IsTakip.Forms
         private KryptonComboBox kryptonComboBox2;
         private KryptonComboBox comboGiderOdemeYontemi;
         private KryptonComboBox comboGiderTuru;
+        private KryptonButton btnExcel;
+        private KryptonButton btnToPdf;
     }
 }

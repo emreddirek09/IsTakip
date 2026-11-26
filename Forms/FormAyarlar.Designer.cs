@@ -38,7 +38,7 @@
             gelirPanel = new Krypton.Toolkit.KryptonPanel();
             DataGridViewAracTipiList = new Krypton.Toolkit.KryptonDataGridView();
             BtnAracTipiEkle = new Krypton.Toolkit.KryptonButton();
-            txtGelirKategoriAdi = new Krypton.Toolkit.KryptonTextBox();
+            txtAracTipiAdi = new Krypton.Toolkit.KryptonTextBox();
             kryptonLabel4 = new Krypton.Toolkit.KryptonLabel();
             kullaniciPanel = new Krypton.Toolkit.KryptonPanel();
             DataGridViewKullaniciList = new Krypton.Toolkit.KryptonDataGridView();
@@ -140,7 +140,7 @@
             // 
             gelirPanel.Controls.Add(DataGridViewAracTipiList);
             gelirPanel.Controls.Add(BtnAracTipiEkle);
-            gelirPanel.Controls.Add(txtGelirKategoriAdi);
+            gelirPanel.Controls.Add(txtAracTipiAdi);
             gelirPanel.Controls.Add(kryptonLabel4);
             gelirPanel.Location = new Point(517, 219);
             gelirPanel.Name = "gelirPanel";
@@ -167,12 +167,12 @@
             BtnAracTipiEkle.Values.Text = "Ekle";
             BtnAracTipiEkle.Click += BtnGelirKategoriEkle_Click;
             // 
-            // txtGelirKategoriAdi
+            // txtAracTipiAdi
             // 
-            txtGelirKategoriAdi.Location = new Point(19, 60);
-            txtGelirKategoriAdi.Name = "txtGelirKategoriAdi";
-            txtGelirKategoriAdi.Size = new Size(184, 23);
-            txtGelirKategoriAdi.TabIndex = 9;
+            txtAracTipiAdi.Location = new Point(19, 60);
+            txtAracTipiAdi.Name = "txtAracTipiAdi";
+            txtAracTipiAdi.Size = new Size(184, 23);
+            txtAracTipiAdi.TabIndex = 9;
             // 
             // kryptonLabel4
             // 
@@ -407,7 +407,7 @@
         private Krypton.Toolkit.KryptonLabel lblGiderKategori;
         private Krypton.Toolkit.KryptonDataGridView DataGridViewAracTipiList;
         private Krypton.Toolkit.KryptonButton BtnAracTipiEkle;
-        private Krypton.Toolkit.KryptonTextBox txtGelirKategoriAdi;
+        private Krypton.Toolkit.KryptonTextBox txtAracTipiAdi;
         private Krypton.Toolkit.KryptonLabel kryptonLabel4;
     }
 }

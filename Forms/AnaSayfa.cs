@@ -1170,8 +1170,7 @@ EventArgs e)
     protected override void OnFormClosed(
         FormClosedEventArgs e)
     {
-        CloseActiveChildForm();
-
+        CloseActiveChildForm(); 
         base.OnFormClosed(e);
     }
     private void UpdateSidebarButtonWidths()

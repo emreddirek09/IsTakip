@@ -59,7 +59,7 @@ public class GelirService
                 {
                     Id = x.Gelir.GelirId,
                     Tarih = x.Gelir.Tarih,
-                     
+
                     AracTuruId = x.Gelir.AracTürüId,
                     OdemeYontemiId = x.Gelir.OdemeYöntemiId,
 
@@ -74,20 +74,17 @@ public class GelirService
 
                 });
 
-        // 2. Dinamik Filtreleri Ekle (ID'ler üzerinden tam eşleşme kontrolü)
         if (!string.IsNullOrEmpty(filtreDto.MusteriAdi))
         {
             query = query.Where(x => x.MusteriAdi.Contains(filtreDto.MusteriAdi));
         }
 
-        // ARTIK METİN DEĞİL, DOĞRUDAN ID KARŞILAŞTIRIYORUZ
-        if (filtreDto.AracTuru.HasValue && filtreDto.AracTuru != 1)
+        if (filtreDto.AracTuru.HasValue)
         {
             query = query.Where(x => x.AracTuruId == filtreDto.AracTuru.Value);
         }
 
-        // ARTIK METİN DEĞİL, DOĞRUDAN ID KARŞILAŞTIRIYORUZ
-        if (filtreDto.OdemeYontemi.HasValue && filtreDto.OdemeYontemi != 1)
+        if (filtreDto.OdemeYontemi.HasValue)
         {
             query = query.Where(x => x.OdemeYontemiId == filtreDto.OdemeYontemi.Value);
         }
@@ -106,11 +103,9 @@ public class GelirService
             query = query.Where(x => x.UserId == Oturum.KullaniciId);
         }
 
-        // 3. Toplam Kayıt Sayısını Al (Filtrelenmiş sorgu üzerinden)
         var toplamKayitSayisi = await query.CountAsync();
         int skipMiktari = (filtreDto.sayfaNumarasi - 1) * filtreDto.sayfaBasinaKayit;
 
-        // 4. Sıralama, Sayfalama ve Listeyi Çekme
         var kayitlar = await query
             .OrderByDescending(x => x.Tarih)
             .Skip(skipMiktari)
@@ -126,7 +121,8 @@ public class GelirService
     {
         if (LisansKontrol.LisansStatus == false)
         {
-            throw new Exception("Lisans geçerli değil. Gelir silme işlemi gerçekleştirilemez.");
+            SupportService.HataGoster("Lisans geçerli değil. Gelir silme işlemi gerçekleştirilemez.");
+            return;
         }
 
         var gelir = _gelirler.AsNoTracking().FirstOrDefault(g => g.GelirId == id);
@@ -160,7 +156,8 @@ public class GelirService
     {
         if (LisansKontrol.LisansStatus == false)
         {
-            SupportService.HataGoster("Lisans geçerli değil. Gelir ekleme işlemi gerçekleştirilemez."); 
+            SupportService.HataGoster("Lisans geçerli değil. Gelir ekleme işlemi gerçekleştirilemez.");
+            return false;
         }
 
 
@@ -213,7 +210,8 @@ public class GelirService
     {
         if (LisansKontrol.LisansStatus == false)
         {
-            SupportService.HataGoster("Lisans geçerli değil. Gelir güncelleme işlemi gerçekleştirilemez."); 
+            SupportService.HataGoster("Lisans geçerli değil. Gelir güncelleme işlemi gerçekleştirilemez.");
+            return false;
         }
 
         _musteriler.Update(new MusteriBilgileri

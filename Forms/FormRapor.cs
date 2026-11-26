@@ -1,4 +1,5 @@
 ﻿using IsTakip.DTO;
+using IsTakip.Export;
 using IsTakip.Repositories;
 using IsTakip.Services;
 using Krypton.Toolkit;
@@ -15,6 +16,7 @@ public partial class FormRapor : Form
     private int _toplamSayfa = 1;
     private const int SayfaBasinaGosterim = 20;
     private bool _yukleniyor = false;
+    private string _raporTuru = "Gelir Raporları";
 
     public FormRapor()
     {
@@ -29,8 +31,7 @@ public partial class FormRapor : Form
         GelirPaneliniGoster();
         await GetGelirListesi();
     }
-
-    // ===================== FİLTRE VERİLERİ =====================
+     
     private async Task FiltreVerileriniYukle()
     {
         try
@@ -42,9 +43,7 @@ public partial class FormRapor : Form
             comboOdemeTuru.DataSource = await _parametreService.GetAllOdemeTipleri();
             comboOdemeTuru.DisplayMember = nameof(OdemeTipiDto.OdemeTipiName);
             comboOdemeTuru.ValueMember = nameof(OdemeTipiDto.Id);
-
-            // DataSource atanınca ilk eleman otomatik seçilir ve filtre yanlışlıkla uygulanır.
-            // Bu yüzden seçimi temizliyoruz.
+             
             comboAracTuru.SelectedIndex = -1;
             comboOdemeTuru.SelectedIndex = -1;
         }
@@ -78,8 +77,7 @@ public partial class FormRapor : Form
                 "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
-
-    // ===================== GRID AYARLARI =====================
+     
     private void GelirGridViewAyarla()
     {
         var grid = kryptonDataGridView1;
@@ -221,8 +219,7 @@ public partial class FormRapor : Form
             FillWeight = 50
         });
     }
-
-    // ===================== FİLTRE DTO =====================
+     
     private GelirFiltreDto FiltreOlustur()
     {
         return new GelirFiltreDto
@@ -247,8 +244,7 @@ public partial class FormRapor : Form
             Aciklama = string.IsNullOrWhiteSpace(txtGiderIcerik.Text) ? null : txtGiderIcerik.Text.Trim()
         };
     }
-
-    // ===================== LİSTELEME =====================
+     
     private async Task GetGelirListesi()
     {
         if (_yukleniyor) return;
@@ -262,8 +258,7 @@ public partial class FormRapor : Form
 
             _toplamSayfa = (int)Math.Ceiling((double)sonuc.ToplamKayitSayisi / SayfaBasinaGosterim);
             if (_toplamSayfa < 1) _toplamSayfa = 1;
-
-            // Filtre sonrası sayfa sayısı azaldıysa son sayfaya çek
+             
             if (_aktifSayfa > _toplamSayfa)
             {
                 _aktifSayfa = _toplamSayfa;
@@ -299,8 +294,7 @@ public partial class FormRapor : Form
 
             _toplamSayfa = (int)Math.Ceiling((double)sonuc.ToplamKayitSayisi / SayfaBasinaGosterim);
             if (_toplamSayfa < 1) _toplamSayfa = 1;
-
-            // Filtre sonrası sayfa sayısı azaldıysa son sayfaya çek
+             
             if (_aktifSayfa > _toplamSayfa)
             {
                 _aktifSayfa = _toplamSayfa;
@@ -321,19 +315,17 @@ public partial class FormRapor : Form
             _yukleniyor = false;
         }
     }
-
-    // Sayfa butonlarını ve bilgi etiketini günceller
+     
     private void SayfaDurumunuGuncelle(int toplamKayit)
     {
         btnOncekiSayfa.Enabled = _aktifSayfa > 1;
         btnSonrakiSayfa.Enabled = _aktifSayfa < _toplamSayfa;
         lblSayfaBilgi.Text = $"Sayfa {_aktifSayfa} / {_toplamSayfa}   (Toplam {toplamKayit} kayıt)";
     }
-
-    // ===================== BUTON OLAYLARI =====================
+     
     private async void btnListele_Click(object sender, EventArgs e)
     {
-        _aktifSayfa = 1; // yeni filtre = ilk sayfadan başla
+        _aktifSayfa = 1; 
         await GetGelirListesi();
     }
 
@@ -367,12 +359,12 @@ public partial class FormRapor : Form
         }
     }
 
-
-    // ===================== GELİR / GİDER PANEL GEÇİŞİ =====================
+     
     private async void GelirPaneliniGoster()
     {
         gelirPanelFiltre.Visible = true;
         giderPanelFiltre.Visible = false;
+        _raporTuru = btnGelirRapor.Text;
         GelirGridViewAyarla();
         await FiltreVerileriniYukle();
         await GetGelirListesi();
@@ -382,7 +374,7 @@ public partial class FormRapor : Form
     {
         gelirPanelFiltre.Visible = false;
         giderPanelFiltre.Visible = true;
-
+        _raporTuru = btnGiderRapor.Text;
         GiderGridViewAyarla();
         await GiderFiltreVerileriniYukle();
         await GetGiderListesi();
@@ -406,5 +398,48 @@ public partial class FormRapor : Form
         _aktifSayfa = 1;
 
         await GetGiderListesi();
+    }
+
+    private void btnToPdf_Click(object sender, EventArgs e)
+    {
+        try
+        {
+            using (FormLoading loading = new FormLoading("Rapor oluşturuluyor..."))
+            { 
+                loading.Show();
+                GridToReport.PdfReport(kryptonDataGridView1, _raporTuru);
+            }
+        }
+        catch (Exception)
+        {
+            throw;
+        }
+        finally
+        {
+            this.Enabled = true;
+        }
+
+    }
+
+    private void btnExcel_Click(object sender, EventArgs e)
+    {
+        try
+        {
+            using (FormLoading loading = new FormLoading("Rapor oluşturuluyor..."))
+            { 
+                loading.Show();                
+                GridToReport.ExcelReport(kryptonDataGridView1, _raporTuru);
+            }
+        }
+        catch (Exception)
+        {
+
+            throw;
+        }
+        finally
+        {
+            this.Enabled = true;
+        }
+
     }
 }

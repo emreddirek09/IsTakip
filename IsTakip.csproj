@@ -13,6 +13,7 @@
   <ItemGroup>
     <PackageReference Include="Betalgo.Ranul.OpenAI" Version="9.2.6" />
     <PackageReference Include="Betalgo.Ranul.OpenAI.Contracts" Version="9.2.6" />
+    <PackageReference Include="ClosedXML" Version="0.105.1" />
     <PackageReference Include="Krypton.Toolkit" Version="105.26.7.201" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.12" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.12">
@@ -29,6 +30,8 @@
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.12" />
     <PackageReference Include="Microsoft.Extensions.Identity.Core" Version="10.0.14" />
     <PackageReference Include="Microsoft.Graph" Version="6.6.0" />
+    <PackageReference Include="NEST" Version="7.17.5" />
+    <PackageReference Include="QuestPDF" Version="2026.9.2" />
     <PackageReference Include="System.Management" Version="10.0.14" />
     <PackageReference Include="WinForms.DataVisualization" Version="1.10.2" />
   </ItemGroup>

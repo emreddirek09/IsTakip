@@ -391,7 +391,7 @@ public partial class FormAyarlar : Form
 
         try
         {
-            var sonuc = await _parametreService.AracTipiEkleAsync(txtGelirKategoriAdi.Text);
+            var sonuc = await _parametreService.AracTipiEkleAsync(txtAracTipiAdi.Text);
 
             if (!sonuc.Basarili)
             {
@@ -399,7 +399,7 @@ public partial class FormAyarlar : Form
                 return;
             }
 
-            txtGelirKategoriAdi.Clear();
+            txtAracTipiAdi.Clear();
             await AracTipiYukleAsync();
             SupportService.BilgiGoster(sonuc.Mesaj);
         }

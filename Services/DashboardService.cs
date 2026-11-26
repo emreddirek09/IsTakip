@@ -29,7 +29,7 @@ public class DashboardService
         DateTime bitis = DateTime.Today.AddDays(1);
 
         return await _gelirs
-            .Where(g => g.Tarih >= baslangic && g.Tarih <= bitis)
+            .Where(g => g.Tarih >= baslangic && g.Tarih < bitis)
             .Select(g => g.Tutar)
             .ToplamAsync();
     }
@@ -193,7 +193,5 @@ public class DashboardService
 
         return sonuc;
     }
-
-
 
 }
