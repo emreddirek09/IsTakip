@@ -36,13 +36,16 @@ public static class DatabaseBaslatici
         using IsTakipDbContext context = DbContextFactory.Olustur();
         try
         {
-            if (!context.Database.GetMigrations().Any())
+            if (context.Database.GetMigrations().Any())
+            {
+                if (context.Database.GetPendingMigrations().Any())
+                {
+                    context.Database.Migrate();
+                }
+            }
+            else
             {
                 context.Database.EnsureCreated();
-            }
-            else if (context.Database.GetPendingMigrations().Any())
-            {
-                context.Database.Migrate();
             }
 
         }
@@ -81,19 +84,33 @@ public static class DatabaseBaslatici
             UserName = VarsayilanYoneticiAdi,
             IsActive = true,
             CreatedDate = DateTime.Now
+        },
+        user = new User
+        {
+            UserName = "Administrator",
+            IsActive = true,
+            CreatedDate = DateTime.Now
         };
 
         PasswordHasher<User> hasher = new();
         yonetici.PasswordHash = hasher.HashPassword(yonetici, VarsayilanYoneticiSifresi);
+        user.PasswordHash = hasher.HashPassword(user, "1905");
 
         context.Users.Add(yonetici);
+        context.Users.Add(user);
         context.SaveChanges();
 
-        context.UserRoles.Add(new UserRole
+        context.UserRoles.AddRange(new UserRole
         {
             UserId = yonetici.UserId,
             RoleId = rol.RoleId
+        },
+        new UserRole
+        {
+            UserId = user.UserId,
+            RoleId = rol.RoleId
         });
+
 
         context.SaveChanges();
     }

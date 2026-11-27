@@ -211,15 +211,18 @@ namespace IsTakip
 
                 try
                 {
-                    await GiderRepository.Delete(giderId);
+                    bool silindi = await GiderRepository.Delete(giderId);
 
-                    await GetGiderOzetleri();
+                    if (silindi)
+                    {
+                        await GetGiderOzetleri();
+                        SupportService.MesajGoster((true, "Gider kaydı başarıyla silindi."));
 
-                    MessageBox.Show("Kayıt silindi.");
+                    }
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show(ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    SupportService.MesajGoster((false, "Gider kaydı silinirken bir hata oluştu: " + ex.Message)); 
                 }
                 finally
                 {
@@ -240,7 +243,7 @@ namespace IsTakip
 
                     if (kayit == null)
                     {
-                        MessageBox.Show("Kayıt bulunamadı.");
+                        SupportService.MesajGoster((false, "Kayıt bulunamadı.")); 
                         return;
                     }
 
@@ -253,7 +256,7 @@ namespace IsTakip
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show(ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    SupportService.HataGoster("Gider kaydı düzenlenirken bir hata oluştu: " + ex.Message); 
                 }
                 finally
                 {

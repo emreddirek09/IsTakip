@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 namespace IsTakip.Context;
 
 public class IsTakipDbContext : DbContext
-{ 
+{
     public DbSet<Gelir> Gelirler { get; set; }
     public DbSet<GiderKategori> GiderKategorileri { get; set; }
     public DbSet<GelirKategori> GelirKategorileri { get; set; }
@@ -51,7 +51,7 @@ public class IsTakipDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        base.OnModelCreating(modelBuilder); 
+        base.OnModelCreating(modelBuilder);
 
         modelBuilder.Entity<UserRole>()
             .HasKey(ur => new { ur.UserId, ur.RoleId });
@@ -88,13 +88,25 @@ public class IsTakipDbContext : DbContext
         modelBuilder.Entity<MusteriHakkinda>()
             .HasKey(mh => mh.MusteriHakkindaId);
 
-         
+
         modelBuilder.Entity<Gelir>()
             .HasOne(g => g.Musteri)
             .WithMany(m => m.Gelirler)
             .HasForeignKey(g => g.MusteriId)
             .OnDelete(DeleteBehavior.Restrict);
-         
+
+        modelBuilder.Entity<Gelir>()
+            .HasOne(g => g.User)
+            .WithMany(u => u.Gelirler)
+            .HasForeignKey(g => g.UserId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<Gider>()
+            .HasOne(g => g.User)
+            .WithMany(u => u.Giderler)
+            .HasForeignKey(g => g.UserId)
+            .OnDelete(DeleteBehavior.Restrict);
+
 
         modelBuilder.Entity<MusteriHakkinda>()
             .HasOne(mh => mh.Musteri)

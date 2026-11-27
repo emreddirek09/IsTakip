@@ -1,7 +1,9 @@
-﻿using IsTakip.DTO;
-using IsTakip.Entities;
+﻿ 
+using IsTakip.Enum;
 using IsTakip.Services;
 using Krypton.Toolkit;
+using Serilog;
+using Serilog.Events;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace IsTakip;
@@ -22,6 +24,7 @@ public partial class Form1 : Form
 
     public Form1()
     {
+        Loglama.Baslat();   
         InitializeComponent();
     }
 
@@ -35,7 +38,7 @@ public partial class Form1 : Form
     }
 
     private void btnGirisYap_Click(object sender, EventArgs e)
-    { 
+    {
         LoginControl();
     }
 
@@ -50,7 +53,7 @@ public partial class Form1 : Form
         try
         {
             string? secilenKullanici = txtKullaniciAdi.Text?.Trim();
-             
+
             if (string.IsNullOrEmpty(secilenKullanici))
             {
                 UyariGoster("Lütfen kullanıcı adını seçiniz.");
@@ -73,6 +76,7 @@ public partial class Form1 : Form
             {
                 UyariGoster("Kullanıcı bulunamadı. Yönetici ile iletişime geçiniz.");
                 SifreTemizle();
+                txtKullaniciAdi.Clear();
                 return;
             }
 
@@ -83,37 +87,46 @@ public partial class Form1 : Form
             {
                 UyariGizle();
 
-                if (kullanici.UserName == "Admin")
+                if (kullanici.UserName == RoleEnum.Administrator.ToString())
                 {
-                   var (success, message) = await _lisansKontrol.AddLisans();
+                    var _sonuc = await _lisansKontrol.LisansGuncelle();
+                    SupportService.MesajGoster(_sonuc);
+                    SifreTemizle();
+                    return;
+                }
+                if (kullanici.UserName == RoleEnum.Admin.ToString())
+                {
+                    var (success, message) = await _lisansKontrol.AddLisans();
                     SupportService.MesajGoster((success, message));
                 }
-                else
+
+                var (lisans, gecerli) = await _lisansKontrol.LisansGecerliMi();
+                if (!gecerli)
                 {
-                    var (lisans, gecerli) = await _lisansKontrol.LisansGecerliMi();
-                    if (!gecerli)
+                    if (lisans == null)
                     {
-                        if (lisans == null)
-                        {
-                            SupportService.MesajGoster((false, "Lisans bilgisi bulunamadı. Lütfen sistem yöneticinize başvurun."));
-                            return;
+                        SupportService.MesajGoster((false, "Lisans bilgisi bulunamadı. Lütfen sistem yöneticinize başvurun."));
+                        return;
 
-                        }
-                        else if (lisans.ExpirationDate < DateTime.Now)
-                        {
-                            SupportService.MesajGoster((false, "Lisans süresi dolmuş. Lütfen sistem yöneticinize başvurun."));
+                    }
+                    else if (lisans.ExpirationDate < DateTime.Now)
+                    {
+                        SupportService.MesajGoster((false, "Lisans süresi dolmuş. Lütfen sistem yöneticinize başvurun."));
+                        return;
 
-                        }
-                        else
-                        {
-                            SupportService.MesajGoster((false, "Lisans süresi dolmuş. Lütfen sistem yöneticinize başvurun."));
+                    }
+                    else
+                    {
+                        SupportService.MesajGoster((false, "Lisans süresi dolmuş. Lütfen sistem yöneticinize başvurun."));
+                        return;
 
-                        }
                     }
                 }
 
+
                 Oturum.Baslat(secilenKullanici, _UserRoles);
                 Oturum.KullaniciId = kullanici.UserId;
+                Log.Information("Giriş yapan kullanıcı: {KullaniciAdi} | Rol: {RolAdi}", Oturum.KullaniciAdi, Oturum.RolAdi);
                 AnaFormAc();
 
                 return;
@@ -132,7 +145,6 @@ public partial class Form1 : Form
                 UyariGoster("Çok fazla hatalı deneme. Terminal kilitlendi.");
             }
 
-            // Kullanıcı adı korunur: yalnızca şifre temizlenir.
             SifreTemizle();
         }
         catch (Exception ex)
@@ -183,7 +195,7 @@ public partial class Form1 : Form
 
         _anaForm = null;
         Oturum.Bitir();
-
+        Loglama.Kapat();
         if (IsDisposed)
         {
             return;
@@ -255,8 +267,10 @@ public partial class Form1 : Form
 
     private void btnLogout_Click(object sender, EventArgs e)
     {
+        Log.Information("Çıkış yapan kullanıcı: {KullaniciAdi} | Rol: {RolAdi}", Oturum.KullaniciAdi, Oturum.RolAdi);
         Oturum.Bitir();
         Application.Exit();
+        Loglama.Kapat();
     }
 
     private void SifreTemizle()

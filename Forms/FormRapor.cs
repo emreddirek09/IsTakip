@@ -1,8 +1,10 @@
-﻿using IsTakip.DTO;
+﻿using Azure.Core;
+using IsTakip.DTO;
 using IsTakip.Export;
 using IsTakip.Repositories;
 using IsTakip.Services;
 using Krypton.Toolkit;
+using System.Diagnostics;
 
 namespace IsTakip.Forms;
 
@@ -31,7 +33,7 @@ public partial class FormRapor : Form
         GelirPaneliniGoster();
         await GetGelirListesi();
     }
-     
+
     private async Task FiltreVerileriniYukle()
     {
         try
@@ -43,7 +45,7 @@ public partial class FormRapor : Form
             comboOdemeTuru.DataSource = await _parametreService.GetAllOdemeTipleri();
             comboOdemeTuru.DisplayMember = nameof(OdemeTipiDto.OdemeTipiName);
             comboOdemeTuru.ValueMember = nameof(OdemeTipiDto.Id);
-             
+
             comboAracTuru.SelectedIndex = -1;
             comboOdemeTuru.SelectedIndex = -1;
         }
@@ -77,7 +79,7 @@ public partial class FormRapor : Form
                 "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
-     
+
     private void GelirGridViewAyarla()
     {
         var grid = kryptonDataGridView1;
@@ -219,7 +221,7 @@ public partial class FormRapor : Form
             FillWeight = 50
         });
     }
-     
+
     private GelirFiltreDto FiltreOlustur()
     {
         return new GelirFiltreDto
@@ -244,7 +246,7 @@ public partial class FormRapor : Form
             Aciklama = string.IsNullOrWhiteSpace(txtGiderIcerik.Text) ? null : txtGiderIcerik.Text.Trim()
         };
     }
-     
+
     private async Task GetGelirListesi()
     {
         if (_yukleniyor) return;
@@ -258,7 +260,7 @@ public partial class FormRapor : Form
 
             _toplamSayfa = (int)Math.Ceiling((double)sonuc.ToplamKayitSayisi / SayfaBasinaGosterim);
             if (_toplamSayfa < 1) _toplamSayfa = 1;
-             
+
             if (_aktifSayfa > _toplamSayfa)
             {
                 _aktifSayfa = _toplamSayfa;
@@ -294,7 +296,7 @@ public partial class FormRapor : Form
 
             _toplamSayfa = (int)Math.Ceiling((double)sonuc.ToplamKayitSayisi / SayfaBasinaGosterim);
             if (_toplamSayfa < 1) _toplamSayfa = 1;
-             
+
             if (_aktifSayfa > _toplamSayfa)
             {
                 _aktifSayfa = _toplamSayfa;
@@ -315,17 +317,17 @@ public partial class FormRapor : Form
             _yukleniyor = false;
         }
     }
-     
+
     private void SayfaDurumunuGuncelle(int toplamKayit)
     {
         btnOncekiSayfa.Enabled = _aktifSayfa > 1;
         btnSonrakiSayfa.Enabled = _aktifSayfa < _toplamSayfa;
         lblSayfaBilgi.Text = $"Sayfa {_aktifSayfa} / {_toplamSayfa}   (Toplam {toplamKayit} kayıt)";
     }
-     
+
     private async void btnListele_Click(object sender, EventArgs e)
     {
-        _aktifSayfa = 1; 
+        _aktifSayfa = 1;
         await GetGelirListesi();
     }
 
@@ -359,7 +361,7 @@ public partial class FormRapor : Form
         }
     }
 
-     
+
     private async void GelirPaneliniGoster()
     {
         gelirPanelFiltre.Visible = true;
@@ -400,46 +402,59 @@ public partial class FormRapor : Form
         await GetGiderListesi();
     }
 
-    private void btnToPdf_Click(object sender, EventArgs e)
+    private async void btnToPdf_Click(object sender, EventArgs e)
     {
+        if (Disposing || IsDisposed)
+            return;
+
+        btnToPdf.Enabled = false;
+        using var loading = new FormLoading("Rapor oluşturuluyor...");
+        loading.Show(this);
+        loading.Refresh();
+
         try
-        {
-            using (FormLoading loading = new FormLoading("Rapor oluşturuluyor..."))
-            { 
-                loading.Show();
+        { 
+            await Task.Run(() =>
+            {
                 GridToReport.PdfReport(kryptonDataGridView1, _raporTuru);
-            }
-        }
-        catch (Exception)
-        {
-            throw;
+            });
         }
         finally
         {
-            this.Enabled = true;
+            if (!loading.IsDisposed)
+            {
+                loading.Close();
+            }
+            btnToPdf.Enabled = true;
         }
-
     }
+ 
 
-    private void btnExcel_Click(object sender, EventArgs e)
-    {
+    private async void btnExcel_Click(object sender, EventArgs e)
+    { 
+
+        if (Disposing || IsDisposed)
+            return;
+
+        btnToPdf.Enabled = false;
+        using var loading = new FormLoading("Rapor oluşturuluyor...");
+        loading.Show(this);
+        loading.Refresh();
+
         try
         {
-            using (FormLoading loading = new FormLoading("Rapor oluşturuluyor..."))
-            { 
-                loading.Show();                
+            await Task.Run(() =>
+            {
                 GridToReport.ExcelReport(kryptonDataGridView1, _raporTuru);
-            }
-        }
-        catch (Exception)
-        {
-
-            throw;
+            });
         }
         finally
         {
-            this.Enabled = true;
+            if (!loading.IsDisposed)
+            {
+                loading.Close();
+            }
+            btnToPdf.Enabled = true;
         }
-
     }
 }

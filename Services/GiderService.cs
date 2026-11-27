@@ -2,6 +2,7 @@
 using IsTakip.Context;
 using IsTakip.DTO;
 using IsTakip.Entities;
+using IsTakip.Enum;
 using IsTakip.Services;
 using Microsoft.EntityFrameworkCore;
 
@@ -129,27 +130,39 @@ public class GiderService
         return sonuc > 0;
     }
 
-    public async Task Delete(int id)
+    public async Task<bool> Delete(int id)
     {
         if (LisansKontrol.LisansStatus == false)
         {
             SupportService.HataGoster("Lisans geçerli değil. Gider silme işlemi gerçekleştirilemez.");
-            return;
+            return false;
+        }
+        else if (Oturum.RolAdi == Enum.RoleEnum.Employe.ToString())
+        {
+            SupportService.HataGoster("Gider silme işlemi gerçekleştiremez.");
+            return false;
         }
 
         var gider = _giderler.AsNoTracking().FirstOrDefault(g => g.GiderId == id);
 
         if (gider == null)
-            return;
+            return false;
 
         _giderler.Remove(gider);
         await _context.SaveChangesAsync();
+        return true;
     }
     public async Task<bool> GiderGuncelle(GiderDto dto)
     {
         if (LisansKontrol.LisansStatus == false)
         {
-            throw new InvalidOperationException("Lisans geçerli değil. Gider güncelleme işlemi yapılamaz.");
+            SupportService.HataGoster("Lisans geçerli değil. Gider güncelleme işlemi gerçekleştirilemez.");
+            return false;
+        }
+        else if (Oturum.RolAdi == Enum.RoleEnum.Employe.ToString())
+        {
+            SupportService.HataGoster("Gider güncelleme işlemi gerçekleştiremez.");
+            return false;
         }
 
 

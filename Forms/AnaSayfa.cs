@@ -3,6 +3,7 @@ using IsTakip.Enum;
 using IsTakip.Forms;
 using IsTakip.Services;
 using Krypton.Toolkit;
+using Serilog;
 using System.Reflection;
 
 namespace IsTakip;
@@ -68,13 +69,13 @@ public partial class AnaForm : Form
             ConfigureTheme();
             ConfigureMenuButtons();
             ConfigureHamburgerButton();
-
+            Loglama.Baslat();
             lblUser.Text = $"Hoş geldiniz, {KullaniciGorunenAd()}";
 
         }
         catch (Exception ex)
         {
-            MessageBox.Show($"Uygulama başlatılırken bir hata oluştu: {ex.Message}", "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            SupportService.HataGoster($"Uygulama başlatılırken bir hata oluştu: {ex.Message}"); 
         }
 
     }
@@ -1157,7 +1158,7 @@ EventArgs e)
         }
 
         _cikisSuruyor = true;
-
+        logClose();
         Oturum.Bitir();
         CloseActiveChildForm();
         Close();
@@ -1172,6 +1173,7 @@ EventArgs e)
     {
         CloseActiveChildForm(); 
         base.OnFormClosed(e);
+        logClose();
     }
     private void UpdateSidebarButtonWidths()
     {
@@ -1195,6 +1197,13 @@ EventArgs e)
     private void AnaForm_FormClosing(object sender, FormClosingEventArgs e)
     {
         Oturum.Bitir();
+        logClose();
+    }
+
+    private void logClose()
+    {
+        Log.Information("Çıkış yapan kullanıcı: {KullaniciAdi} | Rol: {RolAdi}", Oturum.KullaniciAdi, Oturum.RolAdi);
+        Loglama.Kapat();
     }
 
 }

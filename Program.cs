@@ -1,5 +1,7 @@
 using IsTakip.Context;
 using IsTakip.Forms;
+using IsTakip.Services;
+using Serilog;
 
 namespace IsTakip
 {
@@ -8,25 +10,83 @@ namespace IsTakip
         [STAThread]
         static void Main()
         {
+            Loglama.Baslat();
 
-            ApplicationConfiguration.Initialize();
-             
+            // Yakalanmamış hatalar günlüğe yazılsın.
+            Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
+
+            Application.ThreadException += (_, e) =>
+                Log.Error(e.Exception, "Yakalanmamış arayüz hatası");
+
+            AppDomain.CurrentDomain.UnhandledException += (_, e) =>
+                Log.Fatal(e.ExceptionObject as Exception, "Yakalanmamış uygulama hatası");
+
+            TaskScheduler.UnobservedTaskException += (_, e) =>
+            {
+                Log.Error(e.Exception, "Gözlemlenmemiş asenkron görev hatası");
+                e.SetObserved();
+            };
+
             try
             {
-                DatabaseBaslatici.Hazirla();
+                DbConfiguration.Baslat();
+
+                Log.Information(
+                    "Uygulama başlatılıyor. Sürüm: {Surum} | Sağlayıcı: {Saglayici} | Günlük klasörü: {LogKlasoru}",
+                    typeof(Program).Assembly.GetName().Version,
+                    VeritabaniAyarlari.Saglayici.ToString(),
+                    Loglama.LogKlasoru);
+
+                ApplicationConfiguration.Initialize();
+
+                if (!VeritabaniHazirla())
+                {
+                    return;
+                }
+
+                Application.Run(new Form1());
+
+                Log.Information("Uygulama normal şekilde kapatıldı.");
             }
             catch (Exception ex)
             {
+                Log.Fatal(ex, "Uygulama beklenmeyen bir hatayla sonlandı.");
+
+                MessageBox.Show(
+                    "Uygulama beklenmeyen bir hatayla sonlandı:\n" + ex.Message,
+                    "Beklenmeyen Hata",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+            finally
+            {
+                Loglama.Kapat();
+            }
+        }
+
+        /// <summary>
+        /// Veritabanını hazırlar; başarısız olursa hatayı günlüğe yazıp kullanıcıya gösterir.
+        /// </summary>
+        private static bool VeritabaniHazirla()
+        {
+            try
+            {
+                DatabaseBaslatici.Hazirla();
+                Log.Information("Veritabanı hazır.");
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Log.Fatal(ex, "Veritabanı hazırlanamadı. Uygulama başlatılamıyor.");
+
                 MessageBox.Show(
                     "Veritabanı hazırlanamadı:\n" + ex.Message,
                     "Başlatma Hatası",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
 
-                return;
+                return false;
             }
-
-            Application.Run(new Form1());
         }
     }
 }

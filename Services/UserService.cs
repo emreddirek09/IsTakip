@@ -53,15 +53,16 @@ public class UserService
             UserName = kullaniciAdi,
             IsActive = true,
             CreatedDate = DateTime.Now
-        };
+        };  
+
 
         var hasher = new PasswordHasher<User>();
         yeniKullanici.PasswordHash = hasher.HashPassword(yeniKullanici, sifre);
-
+ 
         yeniKullanici.UserRoles.Add(new UserRole { RoleId = roleId });
-
+ 
         _users.Add(yeniKullanici);
-        await _context.SaveChangesAsync();
+         await _context.SaveChangesAsync();
 
         return (true, "Kullanıcı eklendi.");
     }
@@ -70,7 +71,7 @@ public class UserService
     {
         return await _users
             .AsNoTracking()
-            .Where(u => u.UserName != RoleEnum.Admin.ToString())
+            .Where(u => u.UserName != RoleEnum.Admin.ToString() && u.UserName != RoleEnum.Administrator.ToString())
             .OrderBy(u => u.UserName)
             .Select(u => new UserListeDto
             {

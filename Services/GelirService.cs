@@ -1,6 +1,8 @@
-﻿using IsTakip.Context;
+﻿using Betalgo.Ranul.OpenAI.ObjectModels.RealtimeModels;
+using IsTakip.Context;
 using IsTakip.DTO;
 using IsTakip.Entities;
+using IsTakip.Enum;
 using IsTakip.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Graph.Drives.Item.Items.Item.Workbook.Functions.IsNumber;
@@ -124,6 +126,11 @@ public class GelirService
             SupportService.HataGoster("Lisans geçerli değil. Gelir silme işlemi gerçekleştirilemez.");
             return;
         }
+        if (Oturum.RolAdi == Enum.RoleEnum.Employe.ToString())
+        {
+            SupportService.HataGoster("Gelir silme işlemi gerçekleştiremez.");
+            return;
+        }
 
         var gelir = _gelirler.AsNoTracking().FirstOrDefault(g => g.GelirId == id);
 
@@ -213,31 +220,42 @@ public class GelirService
             SupportService.HataGoster("Lisans geçerli değil. Gelir güncelleme işlemi gerçekleştirilemez.");
             return false;
         }
-
-        _musteriler.Update(new MusteriBilgileri
+        else if (Oturum.RolAdi == Enum.RoleEnum.Employe.ToString())
         {
-            MusteriBilgileriId = dto.MusteriId,
-            MusteriAdı = dto.MusteriAdı,
-            MusteriTelefon = dto.MusteriTelefon,
-            MusteriAdres = dto.MusteriAdres
-        });
+            SupportService.HataGoster("Gelir güncelleme işlemi gerçekleştiremez.");
+            return false;
+        }
 
-        _gelirler.Update(new Gelir
+        var mevcutMusteri = await _musteriler.FirstOrDefaultAsync(m => m.MusteriBilgileriId == dto.MusteriId);
+        if (mevcutMusteri == null)
         {
-            GelirId = dto.Id,
-            Tutar = dto.Tutar,
-            AracTürüId = dto.AracTürüId,
-            OdemeYöntemiId = dto.OdemeYöntemiId,
-            Plaka = dto.Plaka,
-            YapılanIslem = dto.YapılanIslem,
-            Tarih = dto.OlusturmaTarihi,
-            MusteriId = dto.MusteriId
-        });
+            SupportService.HataGoster("Güncellenecek müşteri kaydı bulunamadı.");
+            return false;
+        }
+
+        var mevcutGelir = await _gelirler.FirstOrDefaultAsync(g => g.GelirId == dto.Id);
+        if (mevcutGelir == null)
+        {
+            SupportService.HataGoster("Güncellenecek gelir kaydı bulunamadı.");
+            return false;
+        }
+
+        mevcutMusteri.MusteriAdı = dto.MusteriAdı;
+        mevcutMusteri.MusteriTelefon = dto.MusteriTelefon;
+        mevcutMusteri.MusteriAdres = dto.MusteriAdres;
+
+        mevcutGelir.Tutar = dto.Tutar;
+        mevcutGelir.AracTürüId = dto.AracTürüId;
+        mevcutGelir.OdemeYöntemiId = dto.OdemeYöntemiId;
+        mevcutGelir.Plaka = dto.Plaka;
+        mevcutGelir.YapılanIslem = dto.YapılanIslem;
+        mevcutGelir.Tarih = dto.OlusturmaTarihi;
+        mevcutGelir.MusteriId = dto.MusteriId;
+        // mevcutGelir.UserId korunur
 
         var sonuc = await _context.SaveChangesAsync();
 
         return sonuc > 0;
-
     }
 
 

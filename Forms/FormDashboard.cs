@@ -33,24 +33,33 @@ public partial class FormDashboard : Form
         lblGunlukGider.Text =
            $"{await dashboardService.GetTodayTotalGider():0} ₺";
 
-        using (FormLoading loading = new FormLoading("Grafikler hazırlanıyor..."))
-        {
-            if (Disposing || IsDisposed) return; // Form kapanmışsa işlemi durdur
-            loading.Show(this); // Ana formu kitlemeden üstünde gösterir 
+        if (Disposing || IsDisposed)
+            return;
 
-            try
-            { 
-                await GelirGrafikYukle();
-                await GiderGrafikYukle();
-                await HaftalikNetKar();
-                await HaftalikFinansGrafik();
-            }
-            catch (Exception)
+        using var loading = new FormLoading("Grafikler hazırlanıyor...");
+        loading.Show(this);
+        loading.Refresh();
+
+        try
+        {
+            await GelirGrafikYukle();
+            await GiderGrafikYukle();
+            await HaftalikNetKar();
+            await HaftalikFinansGrafik();
+        }
+        catch (Exception ex)
+        {
+            SupportService.HataGoster($"Grafikler yüklenirken hata oluştu: {ex.Message}");
+        }
+        finally
+        {
+            if (!loading.IsDisposed)
             {
-                return;
+                loading.Close();
             }
-            finally
-            { 
+
+            if (!Disposing && !IsDisposed)
+            {
                 this.Enabled = true;
             }
         }

@@ -1,4 +1,5 @@
-﻿using Krypton.Toolkit; 
+﻿using Krypton.Toolkit;
+using Serilog;
 
 namespace IsTakip.Services;
 
@@ -43,6 +44,9 @@ public class SupportService
 
     public static void HataGoster(string mesaj)
     {
+        // Uygulamadaki tüm kullanıcı hataları buradan geçtiği için tek noktadan günlüğe yazılır.
+        Log.Warning("Kullanıcıya hata gösterildi: {Mesaj}", mesaj);
+
         MessageBox.Show(mesaj, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Warning);
     }
 }

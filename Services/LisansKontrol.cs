@@ -65,15 +65,31 @@ public class LisansKontrol
         catch (Exception)
         {
             throw;
-        }
-        finally
-        { 
-            LisansStatus = false;
-            _context.Dispose();
-        }
+        } 
 
     }
 
+    public async Task<(bool Success, string Response)> LisansGuncelle()
+    {
+        try
+        {
+            var lisans = await _lisanslar.FirstOrDefaultAsync();
+            if (lisans == null)
+            {
+                return (false, "Lisans bulunamadı.");
+            } 
+            lisans.ExpirationDate = DateTime.Now.AddDays(365); 
+            lisans.IsActive = true;
+            _lisanslar.Update(lisans);
+            await _context.SaveChangesAsync();
+            LisansStatus = true;
+            return (true, "Lisans 365 gün olarak başarıyla güncellendi.");
+        }
+        catch (Exception)
+        {
+            throw;
+        } 
+    }
 
     public async Task<(bool Success, string Response)> AddLisans()
     {
@@ -108,11 +124,7 @@ public class LisansKontrol
         {
 
             throw;
-        }
-        finally
-        {
-            _context.Dispose();
-        }
+        } 
 
     }
 

@@ -1,4 +1,5 @@
-﻿using ClosedXML.Excel;
+﻿using System.Globalization;
+using ClosedXML.Excel;
 using QuestPDF.Fluent;
 using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;
@@ -7,12 +8,14 @@ namespace IsTakip.Export;
 
 public class GridToReport
 {
+    private static readonly CultureInfo TrCulture = new("tr-TR");
+
     public static void ExcelReport(DataGridView grid, string raporTuru)
     {
-        string dosyaYolu = GetDownloadsDosyaYolu($"Rapor-{DateTime.Now:yyyyMMdd-HHmmss}.xlsx");
-
         if (grid.Rows.Count == 0)
             return;
+
+        string dosyaYolu = GetDownloadsDosyaYolu($"{raporTuru}-{DateTime.Now:yyyyMMdd-HHmmss}.xlsx");
 
         using var workbook = new XLWorkbook();
         var worksheet = workbook.Worksheets.Add("Veriler");
@@ -41,8 +44,8 @@ public class GridToReport
                 if (!col.Visible) continue;
 
                 sutunIndex++;
-                var deger = row.Cells[col.Index].Value;
-                worksheet.Cell(satirIndex, sutunIndex).Value = deger?.ToString() ?? string.Empty;
+                var cell = worksheet.Cell(satirIndex, sutunIndex);
+                ExcelHucreDegeriYaz(cell, row.Cells[col.Index].Value);
             }
             satirIndex++;
         }
@@ -50,9 +53,10 @@ public class GridToReport
         worksheet.Columns().AdjustToContents();
         workbook.SaveAs(dosyaYolu);
     }
+
     public static void PdfReport(DataGridView grid, string raporTuru)
     {
-        string dosyaYolu = GetDownloadsDosyaYolu($"Rapor-{DateTime.Now:yyyyMMdd-HHmmss}.pdf");
+        string dosyaYolu = GetDownloadsDosyaYolu($"{raporTuru}-{DateTime.Now:yyyyMMdd-HHmmss}.pdf");
 
         QuestPDF.Settings.License = LicenseType.Community;
 
@@ -65,7 +69,7 @@ public class GridToReport
             .Cast<DataGridViewRow>()
             .Where(r => !r.IsNewRow)
             .Select(r => visibleColumns
-                .Select(c => r.Cells[c.Index].Value?.ToString() ?? string.Empty)
+                .Select(c => PdfHucreMetniBicimlendir(r.Cells[c.Index], c))
                 .ToList())
             .ToList();
 
@@ -105,12 +109,23 @@ public class GridToReport
                     // Tablo satırları
                     foreach (var row in rowsData)
                     {
-                        foreach (var cellText in row)
+                        for (int i = 0; i < row.Count; i++)
                         {
-                            table.Cell()
+                            var col = visibleColumns[i];
+                            var cellContainer = table.Cell()
                                 .Border(0.5f).BorderColor(Colors.Grey.Lighten1)
-                                .Padding(4)
-                                .Text(cellText);
+                                .Padding(4);
+
+                            if (col.DefaultCellStyle?.Alignment == DataGridViewContentAlignment.MiddleRight ||
+                                col.DefaultCellStyle?.Alignment == DataGridViewContentAlignment.TopRight ||
+                                col.DefaultCellStyle?.Alignment == DataGridViewContentAlignment.BottomRight)
+                            {
+                                cellContainer.AlignRight().Text(row[i]);
+                            }
+                            else
+                            {
+                                cellContainer.AlignLeft().Text(row[i]);
+                            }
                         }
                     }
                 });
@@ -128,6 +143,7 @@ public class GridToReport
         })
         .GeneratePdf(dosyaYolu);
     }
+
     public static string GetDownloadsDosyaYolu(string dosyaAdi)
     {
         string downloadsKlasoru = Path.Combine(
@@ -138,5 +154,83 @@ public class GridToReport
         Directory.CreateDirectory(downloadsKlasoru);
 
         return Path.Combine(downloadsKlasoru, dosyaAdi);
+    }
+
+    private static void ExcelHucreDegeriYaz(IXLCell cell, object? deger)
+    {
+        if (deger == null || deger == DBNull.Value)
+        {
+            cell.Value = Blank.Value;
+            return;
+        }
+
+        switch (deger)
+        {
+            case decimal dec:
+                cell.Value = dec;
+                cell.Style.NumberFormat.Format = "#,##0.00";
+                break;
+            case double dbl:
+                cell.Value = dbl;
+                cell.Style.NumberFormat.Format = "#,##0.00";
+                break;
+            case float flt:
+                cell.Value = (double)flt;
+                cell.Style.NumberFormat.Format = "#,##0.00";
+                break;
+            case int i:
+                cell.Value = i;
+                cell.Style.NumberFormat.Format = "#,##0";
+                break;
+            case long l:
+                cell.Value = l;
+                cell.Style.NumberFormat.Format = "#,##0";
+                break;
+            case DateTime dt:
+                cell.Value = dt;
+                cell.Style.NumberFormat.Format = dt.TimeOfDay == TimeSpan.Zero
+                    ? "dd.MM.yyyy"
+                    : "dd.MM.yyyy HH:mm";
+                break;
+            case DateOnly dOnly:
+                cell.Value = dOnly.ToDateTime(TimeOnly.MinValue);
+                cell.Style.NumberFormat.Format = "dd.MM.yyyy";
+                break;
+            case bool b:
+                cell.Value = b;
+                break;
+            default:
+                cell.Value = deger.ToString() ?? string.Empty;
+                break;
+        }
+    }
+
+    private static string PdfHucreMetniBicimlendir(DataGridViewCell cell, DataGridViewColumn col)
+    {
+        var deger = cell.Value;
+        if (deger == null || deger == DBNull.Value)
+            return string.Empty;
+
+        var format = !string.IsNullOrWhiteSpace(cell.InheritedStyle?.Format)
+            ? cell.InheritedStyle.Format
+            : col.DefaultCellStyle?.Format;
+
+        if (deger is IFormattable formattable && !string.IsNullOrWhiteSpace(format))
+        {
+            return formattable.ToString(format, TrCulture);
+        }
+
+        return deger switch
+        {
+            DateTime dt => dt.ToString(
+                dt.TimeOfDay == TimeSpan.Zero ? "dd.MM.yyyy" : "dd.MM.yyyy HH:mm",
+                TrCulture),
+            DateOnly dOnly => dOnly.ToDateTime(TimeOnly.MinValue)
+                .ToString("dd.MM.yyyy", TrCulture),
+            decimal dec => dec.ToString("N2", TrCulture),
+            double dbl => dbl.ToString("N2", TrCulture),
+            float flt => flt.ToString("N2", TrCulture),
+            _ => deger.ToString() ?? string.Empty
+        };
     }
 }
