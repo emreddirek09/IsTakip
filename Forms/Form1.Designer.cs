@@ -618,17 +618,7 @@
             brandPanel.Size = new Size(520, 760);
             brandPanel.StateCommon.Color1 = Color.FromArgb(17, 24, 39);
             brandPanel.StateCommon.Color2 = Color.FromArgb(17, 24, 39);
-            brandPanel.TabIndex = 0;
-            // 
-            // kryptonPictureBox1
-            // 
-            kryptonPictureBox1.Image = Properties.Resources.eatzy_logo;
-            kryptonPictureBox1.Location = new Point(46, 40);
-            kryptonPictureBox1.Name = "kryptonPictureBox1";
-            kryptonPictureBox1.Size = new Size(54, 50);
-            kryptonPictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
-            kryptonPictureBox1.TabIndex = 17;
-            kryptonPictureBox1.TabStop = false;
+            brandPanel.TabIndex = 0; 
             // 
             // lblFootVersion
             // 

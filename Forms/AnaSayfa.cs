@@ -8,7 +8,7 @@ using System.Reflection;
 
 namespace IsTakip;
 
-public partial class AnaForm : Form
+public partial class AnaForm : BaseForm
 {
     private Form _activeChildForm;
     private KryptonButton _activeMenuButton;
@@ -428,6 +428,7 @@ public partial class AnaForm : Form
         ConfigureMenuButton(btnBilgisayarım, MenuGetText.Bilgisayarim);
         ConfigureMenuButton(btnIletisim, MenuGetText.Iletisim);
         ConfigureMenuButton(btnAyarlar, MenuGetText.Ayarlar);
+        ConfigureMenuButton(btnSistemKontrol, MenuGetText.Sistem);
         ConfigureMenuButton(btnCikis, MenuGetText.Cikis);
     }
 
@@ -435,8 +436,7 @@ public partial class AnaForm : Form
         KryptonButton button,
         string text)
     {
-
-        //admin haricindeki kullanıcılar için ayarlar ve rapor menüleri gizlenir
+         
         if (KullaniciRole() == RoleEnum.Staff.ToString() || KullaniciRole() == RoleEnum.Employe.ToString())
         {
             switch (button.Text)
@@ -444,12 +444,15 @@ public partial class AnaForm : Form
                 case MenuGetText.Ayarlar:
                     button.Visible = false;
                     return;
+                case MenuGetText.Sistem:
+                    button.Visible = false;
+                    return;
                 case MenuGetText.Rapor:
                     button.Visible = false;
                     return;
                 case MenuGetText.Dashboard:
                     button.Visible = false;
-                    return;
+                    return;  
                 default:
                     break;
             }
@@ -1111,6 +1114,25 @@ EventArgs e)
     }
 
     // =========================================================
+    // SİSTEM KONTROL
+    // =========================================================
+    private void btnSistemKontrol_Click(object sender, EventArgs e)
+    {
+        SelectMenuButton(
+            btnSistemKontrol
+        );
+
+        SetPageTitle(
+            "Sistem Kontrol Merkezi",
+            "Veritabanı, servisler ve uygulama sağlığı"
+        );
+
+        OpenChildForm(
+            new FormSistemKontrol()
+        );
+    }
+
+    // =========================================================
     // İLETİŞİM
     // =========================================================
 
@@ -1186,7 +1208,8 @@ EventArgs e)
             btnIletisim,
             btnBilgisayarım,
             btnCikis,
-            btnAyarlar
+            btnAyarlar,
+            btnSistemKontrol
         };
 
         foreach (KryptonButton button in buttons)
@@ -1203,7 +1226,10 @@ EventArgs e)
     private void logClose()
     {
         Log.Information("Çıkış yapan kullanıcı: {KullaniciAdi} | Rol: {RolAdi}", Oturum.KullaniciAdi, Oturum.RolAdi);
-        Loglama.Kapat();
+
+        // Not: Loglama.Kapat() burada çağrılmaz. Çıkış sonrası kullanıcı yeniden giriş
+        // yapabildiği için günlükleyici açık kalmalı; akış Program.Main'in finally
+        // bloğunda (uygulama tamamen kapanırken) tek seferlik yapılır.
     }
 
 }

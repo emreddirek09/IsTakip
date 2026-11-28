@@ -1,14 +1,13 @@
 ﻿ 
 using IsTakip.Enum;
+using IsTakip.Forms;
 using IsTakip.Services;
 using Krypton.Toolkit;
-using Serilog;
-using Serilog.Events;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+using Serilog; 
 
 namespace IsTakip;
 
-public partial class Form1 : Form
+public partial class Form1 : BaseForm
 {
     private readonly UserService _userService = new();
     private readonly LisansKontrol _lisansKontrol = new();
@@ -195,7 +194,7 @@ public partial class Form1 : Form
 
         _anaForm = null;
         Oturum.Bitir();
-        Loglama.Kapat();
+        // Günlükleyici, kullanıcı yeniden giriş yapabileceği için açık bırakılır.
         if (IsDisposed)
         {
             return;

@@ -11,11 +11,11 @@ public static class MenuGetText
     public const string Bilgisayarim = "💻 Bilgisayarım";
     public const string Iletisim = "☎ İletişim";
     public const string Ayarlar = "⚙ Ayarlar";
+    public const string Sistem = "🛠 Sistem Kontrol";
     public const string Cikis = "↪ Çıkış";
-
-    //button sayısı kadar point oluşturuyoruz. 8 button için 8 point.
+     
     public static List<Point> MenuLocations { get; } =
-    Enumerable.Range(0, 8)
+    Enumerable.Range(0, 9)
         .Select(i => new Point(0, 15 + (i * 55)))
         .ToList();
 }

@@ -7,7 +7,7 @@
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
     <UserSecretsId>istakip-db-secrets-3f8a2c41</UserSecretsId>
-    <ApplicationIcon>eatzy.ico</ApplicationIcon>
+    <ApplicationIcon>logo.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
@@ -41,9 +41,11 @@
     <EditorConfigFiles Remove="E:\VS\IsTakipSistemi\IsTakip\.editorconfig" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Content Include="eatzy.ico" />
-  </ItemGroup>
+	<ItemGroup>
+		<Content Include="Resources\logo.ico">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
 
   <ItemGroup>
     <None Include="E:\VS\IsTakipSistemi\IsTakip\.editorconfig" />

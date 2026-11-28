@@ -53,6 +53,7 @@ namespace IsTakip
             sidebar = new Krypton.Toolkit.KryptonPanel();
             pnlMenuArea = new Krypton.Toolkit.KryptonPanel();
             btnAyarlar = new Krypton.Toolkit.KryptonButton();
+            btnSistemKontrol = new Krypton.Toolkit.KryptonButton();
             btnBilgisayarım = new Krypton.Toolkit.KryptonButton();
             pnlActiveIndicator = new Panel();
             btnDashboard = new Krypton.Toolkit.KryptonButton();
@@ -108,6 +109,7 @@ namespace IsTakip
             // pnlMenuArea
             // 
             pnlMenuArea.Controls.Add(btnAyarlar);
+            pnlMenuArea.Controls.Add(btnSistemKontrol);
             pnlMenuArea.Controls.Add(btnBilgisayarım);
             pnlMenuArea.Controls.Add(pnlActiveIndicator);
             pnlMenuArea.Controls.Add(btnDashboard);
@@ -138,6 +140,22 @@ namespace IsTakip
             btnAyarlar.Values.DropDownArrowColor = Color.Empty;
             btnAyarlar.Values.Text = "⚙ Ayarlar";
             btnAyarlar.Click += btnAyarlar_Click;
+            //
+            // btnSistemKontrol
+            //
+            btnSistemKontrol.IsSelectable = false;
+            btnSistemKontrol.Location = new Point(0, 400);
+            btnSistemKontrol.Name = "btnSistemKontrol";
+            btnSistemKontrol.Size = new Size(250, 54);
+            btnSistemKontrol.StateCommon.Back.Color1 = Color.FromArgb(17, 24, 39);
+            btnSistemKontrol.StateCommon.Back.Color2 = Color.FromArgb(17, 24, 39);
+            btnSistemKontrol.StateCommon.Border.DrawBorders = Krypton.Toolkit.PaletteDrawBorders.None;
+            btnSistemKontrol.StateCommon.Content.ShortText.Color1 = Color.FromArgb(203, 213, 225);
+            btnSistemKontrol.TabIndex = 9;
+            btnSistemKontrol.TabStop = false;
+            btnSistemKontrol.Values.DropDownArrowColor = Color.Empty;
+            btnSistemKontrol.Values.Text = "🛠 Sistem Kontrol";
+            btnSistemKontrol.Click += btnSistemKontrol_Click;
             // 
             // btnBilgisayarım
             // 
@@ -435,5 +453,6 @@ namespace IsTakip
         private System.Windows.Forms.Panel pnlActiveIndicator;
         private Krypton.Toolkit.KryptonButton btnBilgisayarım;
         private Krypton.Toolkit.KryptonButton btnAyarlar;
+        private Krypton.Toolkit.KryptonButton btnSistemKontrol;
     }
 }

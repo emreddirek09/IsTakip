@@ -6,72 +6,99 @@ using QuestPDF.Infrastructure;
 
 namespace IsTakip.Export;
 
+/// <summary>
+/// Bir ızgaradan alınan, UI thread'inden bağımsız rapor verisi.
+/// DataGridView yalnızca UI thread'inde okunabildiği için dışa aktarma
+/// işleminden önce bu anlık görüntü alınır.
+/// </summary>
+public sealed class RaporTablo
+{
+    public List<string> Basliklar { get; } = new();
+    public List<List<object?>> Satirlar { get; } = new();
+    public List<string?> Formatlar { get; } = new();
+    public List<bool> SagHizali { get; } = new();
+}
+
 public class GridToReport
 {
     private static readonly CultureInfo TrCulture = new("tr-TR");
 
-    public static void ExcelReport(DataGridView grid, string raporTuru)
+    /// <summary>
+    /// Görünür sütunları ve satırları UI thread'inde okuyup rapor verisi üretir.
+    /// </summary>
+    public static RaporTablo TabloOlustur(DataGridView grid)
     {
-        if (grid.Rows.Count == 0)
-            return;
+        var tablo = new RaporTablo();
+
+        var kolonlar = grid.Columns
+            .Cast<DataGridViewColumn>()
+            .Where(c => c.Visible)
+            .ToList();
+
+        foreach (var kolon in kolonlar)
+        {
+            tablo.Basliklar.Add(kolon.HeaderText);
+            tablo.Formatlar.Add(kolon.DefaultCellStyle?.Format);
+            tablo.SagHizali.Add(kolon.DefaultCellStyle?.Alignment is
+                DataGridViewContentAlignment.MiddleRight or
+                DataGridViewContentAlignment.TopRight or
+                DataGridViewContentAlignment.BottomRight);
+        }
+
+        foreach (DataGridViewRow satir in grid.Rows)
+        {
+            if (satir.IsNewRow) continue;
+
+            tablo.Satirlar.Add(kolonlar
+                .Select(k => satir.Cells[k.Index].Value)
+                .ToList());
+        }
+
+        return tablo;
+    }
+
+    public static string? ExcelReport(RaporTablo tablo, string raporTuru)
+    {
+        if (tablo.Satirlar.Count == 0)
+            return null;
 
         string dosyaYolu = GetDownloadsDosyaYolu($"{raporTuru}-{DateTime.Now:yyyyMMdd-HHmmss}.xlsx");
 
         using var workbook = new XLWorkbook();
         var worksheet = workbook.Worksheets.Add("Veriler");
 
-        int kolonSayisi = 0;
-
         // Görünür sütun başlıklarını yaz
-        foreach (DataGridViewColumn col in grid.Columns)
+        for (int i = 0; i < tablo.Basliklar.Count; i++)
         {
-            if (!col.Visible) continue;
-
-            kolonSayisi++;
-            worksheet.Cell(1, kolonSayisi).Value = col.HeaderText;
-            worksheet.Cell(1, kolonSayisi).Style.Font.Bold = true;
+            worksheet.Cell(1, i + 1).Value = tablo.Basliklar[i];
+            worksheet.Cell(1, i + 1).Style.Font.Bold = true;
         }
 
         // Satırları yaz
-        int satirIndex = 2;
-        foreach (DataGridViewRow row in grid.Rows)
+        for (int satir = 0; satir < tablo.Satirlar.Count; satir++)
         {
-            if (row.IsNewRow) continue;
+            var hucreler = tablo.Satirlar[satir];
 
-            int sutunIndex = 0;
-            foreach (DataGridViewColumn col in grid.Columns)
+            for (int sutun = 0; sutun < hucreler.Count; sutun++)
             {
-                if (!col.Visible) continue;
-
-                sutunIndex++;
-                var cell = worksheet.Cell(satirIndex, sutunIndex);
-                ExcelHucreDegeriYaz(cell, row.Cells[col.Index].Value);
+                ExcelHucreDegeriYaz(worksheet.Cell(satir + 2, sutun + 1), hucreler[sutun]);
             }
-            satirIndex++;
         }
 
         worksheet.Columns().AdjustToContents();
         workbook.SaveAs(dosyaYolu);
+
+        return dosyaYolu;
     }
 
-    public static void PdfReport(DataGridView grid, string raporTuru)
+    public static string? PdfReport(RaporTablo tablo, string raporTuru)
     {
+        if (tablo.Satirlar.Count == 0)
+            return null;
+
         string dosyaYolu = GetDownloadsDosyaYolu($"{raporTuru}-{DateTime.Now:yyyyMMdd-HHmmss}.pdf");
 
         QuestPDF.Settings.License = LicenseType.Community;
-
-        var visibleColumns = grid.Columns
-            .Cast<DataGridViewColumn>()
-            .Where(c => c.Visible)
-            .ToList();
-
-        var rowsData = grid.Rows
-            .Cast<DataGridViewRow>()
-            .Where(r => !r.IsNewRow)
-            .Select(r => visibleColumns
-                .Select(c => PdfHucreMetniBicimlendir(r.Cells[c.Index], c))
-                .ToList())
-            .ToList();
 
         Document.Create(container =>
         {
@@ -89,42 +116,43 @@ public class GridToReport
                 {
                     table.ColumnsDefinition(columns =>
                     {
-                        foreach (var _ in visibleColumns)
+                        foreach (var _ in tablo.Basliklar)
                             columns.RelativeColumn();
                     });
 
                     // Tablo başlıkları
                     table.Header(header =>
                     {
-                        foreach (var col in visibleColumns)
+                        foreach (var baslik in tablo.Basliklar)
                         {
                             header.Cell()
                                 .Background(Colors.Grey.Lighten3)
                                 .Border(0.5f).BorderColor(Colors.Grey.Medium)
                                 .Padding(5)
-                                .Text(col.HeaderText).SemiBold();
+                                .Text(baslik).SemiBold();
                         }
                     });
 
                     // Tablo satırları
-                    foreach (var row in rowsData)
+                    foreach (var satir in tablo.Satirlar)
                     {
-                        for (int i = 0; i < row.Count; i++)
+                        for (int i = 0; i < satir.Count; i++)
                         {
-                            var col = visibleColumns[i];
                             var cellContainer = table.Cell()
                                 .Border(0.5f).BorderColor(Colors.Grey.Lighten1)
                                 .Padding(4);
 
-                            if (col.DefaultCellStyle?.Alignment == DataGridViewContentAlignment.MiddleRight ||
-                                col.DefaultCellStyle?.Alignment == DataGridViewContentAlignment.TopRight ||
-                                col.DefaultCellStyle?.Alignment == DataGridViewContentAlignment.BottomRight)
+                            string metin = PdfHucreMetniBicimlendir(
+                                satir[i],
+                                i < tablo.Formatlar.Count ? tablo.Formatlar[i] : null);
+
+                            if (i < tablo.SagHizali.Count && tablo.SagHizali[i])
                             {
-                                cellContainer.AlignRight().Text(row[i]);
+                                cellContainer.AlignRight().Text(metin);
                             }
                             else
                             {
-                                cellContainer.AlignLeft().Text(row[i]);
+                                cellContainer.AlignLeft().Text(metin);
                             }
                         }
                     }
@@ -142,6 +170,8 @@ public class GridToReport
             });
         })
         .GeneratePdf(dosyaYolu);
+
+        return dosyaYolu;
     }
 
     public static string GetDownloadsDosyaYolu(string dosyaAdi)
@@ -205,15 +235,10 @@ public class GridToReport
         }
     }
 
-    private static string PdfHucreMetniBicimlendir(DataGridViewCell cell, DataGridViewColumn col)
+    private static string PdfHucreMetniBicimlendir(object? deger, string? format)
     {
-        var deger = cell.Value;
         if (deger == null || deger == DBNull.Value)
             return string.Empty;
-
-        var format = !string.IsNullOrWhiteSpace(cell.InheritedStyle?.Format)
-            ? cell.InheritedStyle.Format
-            : col.DefaultCellStyle?.Format;
 
         if (deger is IFormattable formattable && !string.IsNullOrWhiteSpace(format))
         {

@@ -1,0 +1,257 @@
+using IsTakip.Services;
+using Krypton.Toolkit;
+
+namespace IsTakip.Forms;
+
+/// <summary>
+/// Yöneticiye sistem sağlığını gösteren kontrol paneli.
+/// Tüm veriler <see cref="SistemKontrolService"/> tarafından gerçek kaynaklardan okunur.
+/// </summary>
+public partial class FormSistemKontrol : Form
+{
+    private readonly SistemKontrolService _servis = new();
+    private SistemKontrolRaporu? _rapor;
+    private bool _calisiyor;
+
+    public FormSistemKontrol()
+    {
+        InitializeComponent();
+        GridiAyarla();
+    }
+
+    private async void FormSistemKontrol_Load(object sender, EventArgs e)
+    {
+        await KontrolleriCalistirAsync();
+    }
+
+    // =========================================================
+    // GRID
+    // =========================================================
+
+    private void GridiAyarla()
+    {
+        var grid = kryptonDataGridView1;
+
+        grid.AutoGenerateColumns = false;
+        grid.ReadOnly = true;
+        grid.AllowUserToAddRows = false;
+        grid.AllowUserToDeleteRows = false;
+        grid.AllowUserToResizeRows = false;
+        grid.RowHeadersVisible = false;
+        grid.MultiSelect = false;
+        grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+        grid.BorderStyle = BorderStyle.None;
+        grid.BackgroundColor = Color.White;
+        grid.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+        grid.GridColor = Color.FromArgb(230, 232, 236);
+        grid.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+        grid.EnableHeadersVisualStyles = false;
+
+        grid.Columns.Clear();
+
+        grid.Columns.Add(new DataGridViewTextBoxColumn
+        {
+            Name = "colKontrol",
+            HeaderText = "Kontrol",
+            DataPropertyName = nameof(KontrolSatiri.Baslik),
+            FillWeight = 170
+        });
+
+        grid.Columns.Add(new DataGridViewTextBoxColumn
+        {
+            Name = "colKategori",
+            HeaderText = "Kategori",
+            DataPropertyName = nameof(KontrolSatiri.Kategori),
+            FillWeight = 90
+        });
+
+        grid.Columns.Add(new DataGridViewTextBoxColumn
+        {
+            Name = "colDurum",
+            HeaderText = "Durum",
+            DataPropertyName = nameof(KontrolSatiri.DurumMetni),
+            FillWeight = 80
+        });
+
+        grid.Columns.Add(new DataGridViewTextBoxColumn
+        {
+            Name = "colMesaj",
+            HeaderText = "Mesaj",
+            DataPropertyName = nameof(KontrolSatiri.Mesaj),
+            FillWeight = 320
+        });
+
+        grid.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(244, 246, 248);
+        grid.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(55, 65, 81);
+        grid.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        grid.ColumnHeadersDefaultCellStyle.Padding = new Padding(6, 0, 6, 0);
+        grid.ColumnHeadersHeight = 34;
+
+        grid.DefaultCellStyle.Font = new Font("Segoe UI", 9F);
+        grid.DefaultCellStyle.ForeColor = Color.FromArgb(31, 41, 55);
+        grid.DefaultCellStyle.SelectionBackColor = Color.FromArgb(224, 235, 229);
+        grid.DefaultCellStyle.SelectionForeColor = Color.FromArgb(17, 24, 39);
+        grid.DefaultCellStyle.Padding = new Padding(6, 2, 6, 2);
+        grid.RowTemplate.Height = 30;
+
+        grid.CellFormatting += Grid_CellFormatting;
+        grid.SelectionChanged += Grid_SelectionChanged;
+        grid.DataBindingComplete += (_, _) => SecileniGoster();
+    }
+
+    private void Grid_CellFormatting(object? sender, DataGridViewCellFormattingEventArgs e)
+    {
+        if (e.RowIndex < 0 || e.CellStyle == null)
+            return;
+
+        if (kryptonDataGridView1.Columns[e.ColumnIndex].Name == "colDurum" &&
+            kryptonDataGridView1.Rows[e.RowIndex].DataBoundItem is KontrolSatiri satir)
+        {
+            (e.CellStyle.ForeColor, e.CellStyle.Font) = satir.Durum switch
+            {
+                KontrolDurumu.Basarili => (Color.FromArgb(30, 105, 75), new Font("Segoe UI", 9F, FontStyle.Bold)),
+                KontrolDurumu.Uyari => (Color.FromArgb(163, 90, 0), new Font("Segoe UI", 9F, FontStyle.Bold)),
+                KontrolDurumu.Hata => (Color.FromArgb(179, 38, 30), new Font("Segoe UI", 9F, FontStyle.Bold)),
+                _ => (Color.FromArgb(75, 85, 99), new Font("Segoe UI", 9F, FontStyle.Bold))
+            };
+        }
+    }
+
+    private void Grid_SelectionChanged(object? sender, EventArgs e) => SecileniGoster();
+
+    private void SecileniGoster()
+    {
+        if (kryptonDataGridView1.CurrentRow?.DataBoundItem is not KontrolSatiri satir)
+        {
+            lblDetayBaslik.Text = "Kontrol Detayı";
+            txtDetay.Text = "Ayrıntısını görmek için listeden bir kontrol seçin.";
+            return;
+        }
+
+        lblDetayBaslik.Text = $"{satir.Baslik} · {satir.DurumMetni}";
+
+        string detay = string.IsNullOrWhiteSpace(satir.Detay)
+            ? satir.Mesaj
+            : satir.Detay;
+
+        txtDetay.Text = detay.Replace("\n", Environment.NewLine);
+        txtDetay.SelectionStart = 0;
+        txtDetay.SelectionLength = 0;
+    }
+
+    // =========================================================
+    // KONTROLLER
+    // =========================================================
+
+    private async void btnKontrolleriBaslat_Click(object sender, EventArgs e)
+    {
+        await KontrolleriCalistirAsync();
+    }
+
+    private async void btnRaporuYenile_Click(object sender, EventArgs e)
+    {
+        await KontrolleriCalistirAsync();
+    }
+
+    private async Task KontrolleriCalistirAsync()
+    {
+        if (_calisiyor)
+            return;
+
+        _calisiyor = true;
+        btnKontrolleriBaslat.Enabled = false;
+        btnRaporuYenile.Enabled = false;
+        lblOzet.Text = "Kontroller çalışıyor...";
+        lblOzet.ForeColor = Color.FromArgb(75, 85, 99);
+        lblDurum.Text = "KONTROL EDİLİYOR";
+        lblDurum.ForeColor = Color.FromArgb(75, 85, 99);
+        Application.DoEvents();
+
+        try
+        {
+            _rapor = await _servis.KontrolleriCalistirAsync();
+            RaporuGoster(_rapor);
+        }
+        catch (Exception ex)
+        {
+            lblOzet.Text = "Kontroller çalıştırılamadı.";
+            lblOzet.ForeColor = Color.FromArgb(179, 38, 30);
+            lblDurum.Text = "HATA";
+            lblDurum.ForeColor = Color.FromArgb(179, 38, 30);
+            txtDetay.Text = ex.ToString();
+        }
+        finally
+        {
+            btnKontrolleriBaslat.Enabled = true;
+            btnRaporuYenile.Enabled = true;
+            _calisiyor = false;
+        }
+    }
+
+    private void RaporuGoster(SistemKontrolRaporu rapor)
+    {
+        var satirlar = rapor.Sonuclar
+            .Select(s => new KontrolSatiri
+            {
+                Baslik = s.Baslik,
+                Kategori = s.Kategori,
+                Durum = s.Durum,
+                Mesaj = s.Mesaj,
+                Detay = s.Detay
+            })
+            .ToList();
+
+        kryptonDataGridView1.DataSource = satirlar;
+        kryptonDataGridView1.ClearSelection();
+
+        lblSonKontrol.Text = "Son kontrol: " + rapor.KontrolZamani.ToString("dd.MM.yyyy HH:mm:ss");
+
+        lblOzet.Text = $"Başarılı {rapor.BasariliSayisi}   ·   Uyarı {rapor.UyariSayisi}   ·   Hata {rapor.HataSayisi}";
+
+        switch (rapor.GenelDurum)
+        {
+            case KontrolDurumu.Hata:
+                lblDurum.Text = "KRİTİK";
+                lblDurum.ForeColor = Color.FromArgb(179, 38, 30);
+                lblOzet.ForeColor = Color.FromArgb(179, 38, 30);
+                pnlDurumStrip.StateCommon.Color1 = Color.FromArgb(179, 38, 30);
+                break;
+            case KontrolDurumu.Uyari:
+                lblDurum.Text = "DİKKAT";
+                lblDurum.ForeColor = Color.FromArgb(163, 90, 0);
+                lblOzet.ForeColor = Color.FromArgb(163, 90, 0);
+                pnlDurumStrip.StateCommon.Color1 = Color.FromArgb(224, 164, 88);
+                break;
+            default:
+                lblDurum.Text = "SAĞLIKLI";
+                lblDurum.ForeColor = Color.FromArgb(30, 105, 75);
+                lblOzet.ForeColor = Color.FromArgb(30, 105, 75);
+                pnlDurumStrip.StateCommon.Color1 = Color.FromArgb(47, 107, 79);
+                break;
+        }
+
+        if (satirlar.Count > 0)
+        {
+            kryptonDataGridView1.Rows[0].Selected = true;
+            kryptonDataGridView1.CurrentCell = kryptonDataGridView1.Rows[0].Cells[0];
+        }
+    }
+
+    /// <summary>Grid'e bağlanan satır modeli.</summary>
+    private sealed class KontrolSatiri
+    {
+        public string Baslik { get; init; } = string.Empty;
+        public string Kategori { get; init; } = string.Empty;
+        public KontrolDurumu Durum { get; init; }
+        public string Mesaj { get; init; } = string.Empty;
+        public string Detay { get; init; } = string.Empty;
+
+        public string DurumMetni => Durum switch
+        {
+            KontrolDurumu.Basarili => "Başarılı",
+            KontrolDurumu.Uyari => "Uyarı",
+            KontrolDurumu.Hata => "Hata",
+            _ => "Bilgi"
+        };
+    }
+}

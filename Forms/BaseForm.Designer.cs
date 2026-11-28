@@ -36,7 +36,6 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
             Name = "BaseForm";
-            Text = "BaseForm";
             Load += BaseForm_Load;
             ResumeLayout(false);
         }

@@ -1,9 +1,9 @@
-﻿using Azure.Core;
-using IsTakip.DTO;
+﻿using IsTakip.DTO;
 using IsTakip.Export;
 using IsTakip.Repositories;
 using IsTakip.Services;
 using Krypton.Toolkit;
+using Serilog;
 using System.Diagnostics;
 
 namespace IsTakip.Forms;
@@ -407,17 +407,34 @@ public partial class FormRapor : Form
         if (Disposing || IsDisposed)
             return;
 
+        // DataGridView yalnızca UI thread'inde okunabilir: anlık görüntüyü burada alıyoruz.
+        var tablo = GridToReport.TabloOlustur(kryptonDataGridView1);
+
+        if (tablo.Satirlar.Count == 0)
+        {
+            SupportService.HataGoster("Aktarılacak kayıt bulunamadı.");
+            return;
+        }
+
         btnToPdf.Enabled = false;
         using var loading = new FormLoading("Rapor oluşturuluyor...");
         loading.Show(this);
         loading.Refresh();
 
         try
-        { 
-            await Task.Run(() =>
+        {
+            string? dosyaYolu = await Task.Run(() => GridToReport.PdfReport(tablo, _raporTuru));
+
+            if (dosyaYolu != null)
             {
-                GridToReport.PdfReport(kryptonDataGridView1, _raporTuru);
-            });
+                Log.Information("PDF raporu oluşturuldu: {DosyaYolu}", dosyaYolu);
+                SupportService.BilgiGoster($"PDF raporu oluşturuldu:\n{dosyaYolu}");
+            }
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex, "PDF raporu oluşturulamadı.");
+            SupportService.HataGoster("PDF raporu oluşturulamadı: " + ex.Message);
         }
         finally
         {
@@ -428,25 +445,40 @@ public partial class FormRapor : Form
             btnToPdf.Enabled = true;
         }
     }
- 
+
 
     private async void btnExcel_Click(object sender, EventArgs e)
-    { 
-
+    {
         if (Disposing || IsDisposed)
             return;
 
-        btnToPdf.Enabled = false;
+        var tablo = GridToReport.TabloOlustur(kryptonDataGridView1);
+
+        if (tablo.Satirlar.Count == 0)
+        {
+            SupportService.HataGoster("Aktarılacak kayıt bulunamadı.");
+            return;
+        }
+
+        btnExcel.Enabled = false;
         using var loading = new FormLoading("Rapor oluşturuluyor...");
         loading.Show(this);
         loading.Refresh();
 
         try
         {
-            await Task.Run(() =>
+            string? dosyaYolu = await Task.Run(() => GridToReport.ExcelReport(tablo, _raporTuru));
+
+            if (dosyaYolu != null)
             {
-                GridToReport.ExcelReport(kryptonDataGridView1, _raporTuru);
-            });
+                Log.Information("Excel raporu oluşturuldu: {DosyaYolu}", dosyaYolu);
+                SupportService.BilgiGoster($"Excel raporu oluşturuldu:\n{dosyaYolu}");
+            }
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex, "Excel raporu oluşturulamadı.");
+            SupportService.HataGoster("Excel raporu oluşturulamadı: " + ex.Message);
         }
         finally
         {
@@ -454,7 +486,7 @@ public partial class FormRapor : Form
             {
                 loading.Close();
             }
-            btnToPdf.Enabled = true;
+            btnExcel.Enabled = true;
         }
     }
 }

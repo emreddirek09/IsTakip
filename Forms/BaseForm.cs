@@ -18,13 +18,20 @@ namespace IsTakip.Forms
 
         private void BaseForm_Load(object sender, EventArgs e)
         {
-            this.Icon = new Icon(
-                Path.Combine(
-                    AppDomain.CurrentDomain.BaseDirectory,
-                    "Resources",
-                    "eatzy-logo"
-                )
+            string iconPath = Path.Combine(
+                AppDomain.CurrentDomain.BaseDirectory,
+                "Resources",
+                "logo.ico"
             );
+             
+            if (File.Exists(iconPath))
+            {
+                this.Icon = new Icon(iconPath);
+            }
+            else
+            { 
+                System.Diagnostics.Debug.WriteLine($"İkon dosyası bulunamadı: {iconPath}");
+            }
         }
     }
 }
