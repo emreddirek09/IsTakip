@@ -121,7 +121,8 @@ namespace IsTakip
                 HeaderText = "Sil",
                 Text = "Sil",
                 UseColumnTextForButtonValue = true,
-                FillWeight = 20
+                FillWeight = 20,
+                MinimumWidth = 55
             });
 
             kryptonDataGridView1.Columns.Add(new DataGridViewTextBoxColumn
@@ -180,7 +181,8 @@ namespace IsTakip
                 HeaderText = "İşlem",
                 Text = "Düzenle",
                 UseColumnTextForButtonValue = true,
-                FillWeight = 100
+                FillWeight = 100,
+                MinimumWidth = 85
             });
 
         }

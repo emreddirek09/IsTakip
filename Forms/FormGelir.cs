@@ -108,7 +108,8 @@ public partial class FormGelİr : Form
             HeaderText = "Sil",
             Text = "Sil",
             UseColumnTextForButtonValue = true,
-            FillWeight = 20
+            FillWeight = 20,
+            MinimumWidth = 55
         });
         kryptonDataGridView1.Columns.Add(new DataGridViewTextBoxColumn
         {
@@ -183,7 +184,8 @@ public partial class FormGelİr : Form
             HeaderText = "İşlem",
             Text = "Düzenle",
             UseColumnTextForButtonValue = true,
-            FillWeight = 40
+            FillWeight = 40,
+            MinimumWidth = 85
         });
 
     }

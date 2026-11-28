@@ -7,11 +7,15 @@
       "PowerShell($exe = \"C:\\\\Users\\\\Emre\\\\AppData\\\\Local\\\\Temp\\\\istakip-check-probe\\\\bin\\\\Debug\\\\net10.0-windows\\\\Probe.exe\"; & $exe 2>&1 | Out-String)",
       "PowerShell($p = Start-Process -FilePath 'e:\\\\VS\\\\IsTakipSistemi\\\\IsTakip\\\\bin\\\\Debug\\\\net10.0-windows\\\\IsTakip.exe' -PassThru; Start-Sleep -Seconds 5; if \\(-not $p.HasExited\\) { Stop-Process -Id $p.Id -Force }; $f = Get-ChildItem \\(Join-Path $env:LOCALAPPDATA 'IsTakip\\\\Logs'\\) | Sort-Object LastWriteTime | Select-Object -Last 1; Get-Content $f.FullName -Encoding UTF8 -Tail 6)",
       "PowerShell(\\(Get-Command python -ErrorAction SilentlyContinue\\).Source)",
-      "PowerShell(python -m http.server 8765 --bind 127.0.0.1 --directory \"C:\\\\Users\\\\Emre\\\\AppData\\\\Local\\\\Temp\\\\istakip-rapor\")"
+      "PowerShell(python -m http.server 8765 --bind 127.0.0.1 --directory \"C:\\\\Users\\\\Emre\\\\AppData\\\\Local\\\\Temp\\\\istakip-rapor\")",
+      "PowerShell(dotnet build \"C:\\\\Users\\\\Emre\\\\AppData\\\\Local\\\\Temp\\\\istakip-layout-probe\\\\Probe.csproj\" --nologo -v q)",
+      "PowerShell($exe = \"C:\\\\Users\\\\Emre\\\\AppData\\\\Local\\\\Temp\\\\istakip-layout-probe\\\\bin\\\\Debug\\\\net10.0-windows\\\\Probe.exe\"; Start-Process -FilePath $exe -Wait -WindowStyle Hidden)",
+      "PowerShell(Start-Process -FilePath \"C:\\\\Users\\\\Emre\\\\AppData\\\\Local\\\\Temp\\\\istakip-layout-probe\\\\bin\\\\Debug\\\\net10.0-windows\\\\Probe.exe\" -Wait -WindowStyle Hidden)"
     ],
     "additionalDirectories": [
       "C:\\Users\\Emre\\AppData\\Local\\Temp\\istakip-check-probe",
-      "C:\\Users\\Emre\\AppData\\Local\\Temp\\istakip-rapor"
+      "C:\\Users\\Emre\\AppData\\Local\\Temp\\istakip-rapor",
+      "C:\\Users\\Emre\\AppData\\Local\\Temp\\istakip-layout-probe"
     ]
   }
 }

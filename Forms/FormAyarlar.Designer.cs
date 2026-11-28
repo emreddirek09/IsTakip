@@ -30,16 +30,7 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormAyarlar));
             kryptonPanel1 = new Krypton.Toolkit.KryptonPanel();
-            giderPanel = new Krypton.Toolkit.KryptonPanel();
-            DataGridViewGiderKategriList = new Krypton.Toolkit.KryptonDataGridView();
-            btnGiderKategoriEkle = new Krypton.Toolkit.KryptonButton();
-            txtGiderKategoriAdi = new Krypton.Toolkit.KryptonTextBox();
-            lblGiderKategori = new Krypton.Toolkit.KryptonLabel();
-            gelirPanel = new Krypton.Toolkit.KryptonPanel();
-            DataGridViewAracTipiList = new Krypton.Toolkit.KryptonDataGridView();
-            BtnAracTipiEkle = new Krypton.Toolkit.KryptonButton();
-            txtAracTipiAdi = new Krypton.Toolkit.KryptonTextBox();
-            kryptonLabel4 = new Krypton.Toolkit.KryptonLabel();
+            tblAyarlar = new TableLayoutPanel();
             kullaniciPanel = new Krypton.Toolkit.KryptonPanel();
             DataGridViewKullaniciList = new Krypton.Toolkit.KryptonDataGridView();
             btnKullaniciEkle = new Krypton.Toolkit.KryptonButton();
@@ -49,138 +40,76 @@
             kryptonLabel2 = new Krypton.Toolkit.KryptonLabel();
             comboKullaniciRole = new Krypton.Toolkit.KryptonComboBox();
             kryptonLabel1 = new Krypton.Toolkit.KryptonLabel();
+            gelirPanel = new Krypton.Toolkit.KryptonPanel();
+            DataGridViewAracTipiList = new Krypton.Toolkit.KryptonDataGridView();
+            BtnAracTipiEkle = new Krypton.Toolkit.KryptonButton();
+            txtAracTipiAdi = new Krypton.Toolkit.KryptonTextBox();
+            kryptonLabel4 = new Krypton.Toolkit.KryptonLabel();
+            giderPanel = new Krypton.Toolkit.KryptonPanel();
+            DataGridViewGiderKategriList = new Krypton.Toolkit.KryptonDataGridView();
+            btnGiderKategoriEkle = new Krypton.Toolkit.KryptonButton();
+            txtGiderKategoriAdi = new Krypton.Toolkit.KryptonTextBox();
+            lblGiderKategori = new Krypton.Toolkit.KryptonLabel();
             dashPanelHeader = new Krypton.Toolkit.KryptonPanel();
-            kryptonPanel4 = new Krypton.Toolkit.KryptonPanel();
-            kryptonButton3 = new Krypton.Toolkit.KryptonButton();
-            kryptonPanel2 = new Krypton.Toolkit.KryptonPanel();
-            kryptonButton2 = new Krypton.Toolkit.KryptonButton();
+            tblAyarlarHeader = new TableLayoutPanel();
             kryptonPanel5 = new Krypton.Toolkit.KryptonPanel();
             kryptonButton1 = new Krypton.Toolkit.KryptonButton();
+            kryptonPanel2 = new Krypton.Toolkit.KryptonPanel();
+            kryptonButton2 = new Krypton.Toolkit.KryptonButton();
+            kryptonPanel4 = new Krypton.Toolkit.KryptonPanel();
+            kryptonButton3 = new Krypton.Toolkit.KryptonButton();
             ((System.ComponentModel.ISupportInitialize)kryptonPanel1).BeginInit();
             kryptonPanel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)giderPanel).BeginInit();
-            giderPanel.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)DataGridViewGiderKategriList).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)gelirPanel).BeginInit();
-            gelirPanel.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)DataGridViewAracTipiList).BeginInit();
+            tblAyarlar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)kullaniciPanel).BeginInit();
             kullaniciPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)DataGridViewKullaniciList).BeginInit();
             ((System.ComponentModel.ISupportInitialize)comboKullaniciRole).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)gelirPanel).BeginInit();
+            gelirPanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)DataGridViewAracTipiList).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)giderPanel).BeginInit();
+            giderPanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)DataGridViewGiderKategriList).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dashPanelHeader).BeginInit();
             dashPanelHeader.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)kryptonPanel4).BeginInit();
-            kryptonPanel4.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)kryptonPanel2).BeginInit();
-            kryptonPanel2.SuspendLayout();
+            tblAyarlarHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)kryptonPanel5).BeginInit();
             kryptonPanel5.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)kryptonPanel2).BeginInit();
+            kryptonPanel2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)kryptonPanel4).BeginInit();
+            kryptonPanel4.SuspendLayout();
             SuspendLayout();
             // 
             // kryptonPanel1
             // 
-            kryptonPanel1.Controls.Add(giderPanel);
-            kryptonPanel1.Controls.Add(gelirPanel);
-            kryptonPanel1.Controls.Add(kullaniciPanel);
+            kryptonPanel1.Controls.Add(tblAyarlar);
             kryptonPanel1.Controls.Add(dashPanelHeader);
-            kryptonPanel1.Location = new Point(-8, 3);
+            kryptonPanel1.Dock = DockStyle.Fill;
+            kryptonPanel1.Location = new Point(0, 0);
             kryptonPanel1.Margin = new Padding(4);
             kryptonPanel1.Name = "kryptonPanel1";
-            kryptonPanel1.Size = new Size(1590, 923);
+            kryptonPanel1.Size = new Size(1584, 971);
             kryptonPanel1.TabIndex = 1;
             // 
-            // giderPanel
+            // tblAyarlar
             // 
-            giderPanel.Controls.Add(DataGridViewGiderKategriList);
-            giderPanel.Controls.Add(btnGiderKategoriEkle);
-            giderPanel.Controls.Add(txtGiderKategoriAdi);
-            giderPanel.Controls.Add(lblGiderKategori);
-            giderPanel.Location = new Point(984, 219);
-            giderPanel.Name = "giderPanel";
-            giderPanel.PanelBackStyle = Krypton.Toolkit.PaletteBackStyle.ButtonNavigatorStack;
-            giderPanel.Size = new Size(407, 440);
-            giderPanel.TabIndex = 5;
-            // 
-            // DataGridViewGiderKategriList
-            // 
-            DataGridViewGiderKategriList.BorderStyle = BorderStyle.None;
-            DataGridViewGiderKategriList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            DataGridViewGiderKategriList.Location = new Point(-3, 149);
-            DataGridViewGiderKategriList.Name = "DataGridViewGiderKategriList";
-            DataGridViewGiderKategriList.Size = new Size(410, 291);
-            DataGridViewGiderKategriList.TabIndex = 15;
-            // 
-            // btnGiderKategoriEkle
-            // 
-            btnGiderKategoriEkle.Location = new Point(236, 60);
-            btnGiderKategoriEkle.Name = "btnGiderKategoriEkle";
-            btnGiderKategoriEkle.Size = new Size(140, 25);
-            btnGiderKategoriEkle.TabIndex = 14;
-            btnGiderKategoriEkle.Values.DropDownArrowColor = Color.Empty;
-            btnGiderKategoriEkle.Values.Text = "Ekle";
-            btnGiderKategoriEkle.Click += btnGiderKategoriEkle_Click;
-            // 
-            // txtGiderKategoriAdi
-            // 
-            txtGiderKategoriAdi.Location = new Point(23, 60);
-            txtGiderKategoriAdi.Name = "txtGiderKategoriAdi";
-            txtGiderKategoriAdi.Size = new Size(184, 23);
-            txtGiderKategoriAdi.TabIndex = 13;
-            // 
-            // lblGiderKategori
-            // 
-            lblGiderKategori.Location = new Point(77, 34);
-            lblGiderKategori.Name = "lblGiderKategori";
-            lblGiderKategori.Size = new Size(78, 20);
-            lblGiderKategori.TabIndex = 12;
-            lblGiderKategori.Values.Text = "Kategori Adı";
-            // 
-            // gelirPanel
-            // 
-            gelirPanel.Controls.Add(DataGridViewAracTipiList);
-            gelirPanel.Controls.Add(BtnAracTipiEkle);
-            gelirPanel.Controls.Add(txtAracTipiAdi);
-            gelirPanel.Controls.Add(kryptonLabel4);
-            gelirPanel.Location = new Point(517, 219);
-            gelirPanel.Name = "gelirPanel";
-            gelirPanel.PanelBackStyle = Krypton.Toolkit.PaletteBackStyle.ButtonNavigatorStack;
-            gelirPanel.Size = new Size(407, 440);
-            gelirPanel.TabIndex = 4;
-            // 
-            // DataGridViewAracTipiList
-            // 
-            DataGridViewAracTipiList.BorderStyle = BorderStyle.None;
-            DataGridViewAracTipiList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            DataGridViewAracTipiList.Location = new Point(0, 149);
-            DataGridViewAracTipiList.Name = "DataGridViewAracTipiList";
-            DataGridViewAracTipiList.Size = new Size(407, 291);
-            DataGridViewAracTipiList.TabIndex = 11;
-            // 
-            // BtnAracTipiEkle
-            // 
-            BtnAracTipiEkle.Location = new Point(232, 60);
-            BtnAracTipiEkle.Name = "BtnAracTipiEkle";
-            BtnAracTipiEkle.Size = new Size(140, 25);
-            BtnAracTipiEkle.TabIndex = 10;
-            BtnAracTipiEkle.Values.DropDownArrowColor = Color.Empty;
-            BtnAracTipiEkle.Values.Text = "Ekle";
-            BtnAracTipiEkle.Click += BtnGelirKategoriEkle_Click;
-            // 
-            // txtAracTipiAdi
-            // 
-            txtAracTipiAdi.Location = new Point(19, 60);
-            txtAracTipiAdi.Name = "txtAracTipiAdi";
-            txtAracTipiAdi.Size = new Size(184, 23);
-            txtAracTipiAdi.TabIndex = 9;
-            // 
-            // kryptonLabel4
-            // 
-            kryptonLabel4.Location = new Point(73, 34);
-            kryptonLabel4.Name = "kryptonLabel4";
-            kryptonLabel4.Size = new Size(58, 20);
-            kryptonLabel4.TabIndex = 8;
-            kryptonLabel4.Values.Text = "Araç Tipi";
+            tblAyarlar.ColumnCount = 3;
+            tblAyarlar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33333F));
+            tblAyarlar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33333F));
+            tblAyarlar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33334F));
+            tblAyarlar.Controls.Add(kullaniciPanel, 0, 0);
+            tblAyarlar.Controls.Add(gelirPanel, 1, 0);
+            tblAyarlar.Controls.Add(giderPanel, 2, 0);
+            tblAyarlar.Dock = DockStyle.Fill;
+            tblAyarlar.Location = new Point(0, 128);
+            tblAyarlar.Name = "tblAyarlar";
+            tblAyarlar.Padding = new Padding(10, 14, 10, 14);
+            tblAyarlar.RowCount = 1;
+            tblAyarlar.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tblAyarlar.Size = new Size(1584, 843);
+            tblAyarlar.TabIndex = 3;
             // 
             // kullaniciPanel
             // 
@@ -192,20 +121,24 @@
             kullaniciPanel.Controls.Add(kryptonLabel2);
             kullaniciPanel.Controls.Add(comboKullaniciRole);
             kullaniciPanel.Controls.Add(kryptonLabel1);
+            kullaniciPanel.Dock = DockStyle.Fill;
             kullaniciPanel.ImeMode = ImeMode.Off;
-            kullaniciPanel.Location = new Point(57, 219);
+            kullaniciPanel.Location = new Point(16, 20);
+            kullaniciPanel.Margin = new Padding(6);
             kullaniciPanel.Name = "kullaniciPanel";
+            kullaniciPanel.Padding = new Padding(12);
             kullaniciPanel.PanelBackStyle = Krypton.Toolkit.PaletteBackStyle.ButtonNavigatorStack;
-            kullaniciPanel.Size = new Size(407, 440);
+            kullaniciPanel.Size = new Size(509, 803);
             kullaniciPanel.TabIndex = 3;
             // 
             // DataGridViewKullaniciList
             // 
+            DataGridViewKullaniciList.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             DataGridViewKullaniciList.BorderStyle = BorderStyle.None;
             DataGridViewKullaniciList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             DataGridViewKullaniciList.Location = new Point(0, 290);
             DataGridViewKullaniciList.Name = "DataGridViewKullaniciList";
-            DataGridViewKullaniciList.Size = new Size(407, 150);
+            DataGridViewKullaniciList.Size = new Size(509, 513);
             DataGridViewKullaniciList.TabIndex = 7;
             // 
             // btnKullaniciEkle
@@ -266,68 +199,145 @@
             kryptonLabel1.TabIndex = 0;
             kryptonLabel1.Values.Text = "Kullanıcı Role";
             // 
+            // gelirPanel
+            // 
+            gelirPanel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            gelirPanel.Controls.Add(DataGridViewAracTipiList);
+            gelirPanel.Controls.Add(BtnAracTipiEkle);
+            gelirPanel.Controls.Add(txtAracTipiAdi);
+            gelirPanel.Controls.Add(kryptonLabel4);
+            gelirPanel.Location = new Point(537, 20);
+            gelirPanel.Margin = new Padding(6);
+            gelirPanel.Name = "gelirPanel";
+            gelirPanel.Padding = new Padding(12);
+            gelirPanel.PanelBackStyle = Krypton.Toolkit.PaletteBackStyle.ButtonNavigatorStack;
+            gelirPanel.Size = new Size(509, 803);
+            gelirPanel.TabIndex = 4;
+            // 
+            // DataGridViewAracTipiList
+            // 
+            DataGridViewAracTipiList.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            DataGridViewAracTipiList.BorderStyle = BorderStyle.None;
+            DataGridViewAracTipiList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            DataGridViewAracTipiList.Location = new Point(0, 149);
+            DataGridViewAracTipiList.Name = "DataGridViewAracTipiList";
+            DataGridViewAracTipiList.Size = new Size(509, 654);
+            DataGridViewAracTipiList.TabIndex = 11;
+            // 
+            // BtnAracTipiEkle
+            // 
+            BtnAracTipiEkle.Location = new Point(232, 60);
+            BtnAracTipiEkle.Name = "BtnAracTipiEkle";
+            BtnAracTipiEkle.Size = new Size(140, 25);
+            BtnAracTipiEkle.TabIndex = 10;
+            BtnAracTipiEkle.Values.DropDownArrowColor = Color.Empty;
+            BtnAracTipiEkle.Values.Text = "Ekle";
+            BtnAracTipiEkle.Click += BtnGelirKategoriEkle_Click;
+            // 
+            // txtAracTipiAdi
+            // 
+            txtAracTipiAdi.Location = new Point(19, 60);
+            txtAracTipiAdi.Name = "txtAracTipiAdi";
+            txtAracTipiAdi.Size = new Size(184, 23);
+            txtAracTipiAdi.TabIndex = 9;
+            // 
+            // kryptonLabel4
+            // 
+            kryptonLabel4.Location = new Point(73, 34);
+            kryptonLabel4.Name = "kryptonLabel4";
+            kryptonLabel4.Size = new Size(58, 20);
+            kryptonLabel4.TabIndex = 8;
+            kryptonLabel4.Values.Text = "Araç Tipi";
+            // 
+            // giderPanel
+            // 
+            giderPanel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            giderPanel.Controls.Add(DataGridViewGiderKategriList);
+            giderPanel.Controls.Add(btnGiderKategoriEkle);
+            giderPanel.Controls.Add(txtGiderKategoriAdi);
+            giderPanel.Controls.Add(lblGiderKategori);
+            giderPanel.Location = new Point(1059, 20);
+            giderPanel.Margin = new Padding(6);
+            giderPanel.Name = "giderPanel";
+            giderPanel.Padding = new Padding(12);
+            giderPanel.PanelBackStyle = Krypton.Toolkit.PaletteBackStyle.ButtonNavigatorStack;
+            giderPanel.Size = new Size(509, 803);
+            giderPanel.TabIndex = 5;
+            // 
+            // DataGridViewGiderKategriList
+            // 
+            DataGridViewGiderKategriList.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            DataGridViewGiderKategriList.BorderStyle = BorderStyle.None;
+            DataGridViewGiderKategriList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            DataGridViewGiderKategriList.Location = new Point(-3, 149);
+            DataGridViewGiderKategriList.Name = "DataGridViewGiderKategriList";
+            DataGridViewGiderKategriList.Size = new Size(512, 654);
+            DataGridViewGiderKategriList.TabIndex = 15;
+            // 
+            // btnGiderKategoriEkle
+            // 
+            btnGiderKategoriEkle.Location = new Point(236, 60);
+            btnGiderKategoriEkle.Name = "btnGiderKategoriEkle";
+            btnGiderKategoriEkle.Size = new Size(140, 25);
+            btnGiderKategoriEkle.TabIndex = 14;
+            btnGiderKategoriEkle.Values.DropDownArrowColor = Color.Empty;
+            btnGiderKategoriEkle.Values.Text = "Ekle";
+            btnGiderKategoriEkle.Click += btnGiderKategoriEkle_Click;
+            // 
+            // txtGiderKategoriAdi
+            // 
+            txtGiderKategoriAdi.Location = new Point(23, 60);
+            txtGiderKategoriAdi.Name = "txtGiderKategoriAdi";
+            txtGiderKategoriAdi.Size = new Size(184, 23);
+            txtGiderKategoriAdi.TabIndex = 13;
+            // 
+            // lblGiderKategori
+            // 
+            lblGiderKategori.Location = new Point(77, 34);
+            lblGiderKategori.Name = "lblGiderKategori";
+            lblGiderKategori.Size = new Size(78, 20);
+            lblGiderKategori.TabIndex = 12;
+            lblGiderKategori.Values.Text = "Kategori Adı";
+            // 
             // dashPanelHeader
             // 
-            dashPanelHeader.Controls.Add(kryptonPanel4);
-            dashPanelHeader.Controls.Add(kryptonPanel2);
-            dashPanelHeader.Controls.Add(kryptonPanel5);
+            dashPanelHeader.Controls.Add(tblAyarlarHeader);
             dashPanelHeader.Dock = DockStyle.Top;
             dashPanelHeader.Location = new Point(0, 0);
             dashPanelHeader.Margin = new Padding(3, 2, 3, 2);
             dashPanelHeader.Name = "dashPanelHeader";
-            dashPanelHeader.Size = new Size(1590, 128);
+            dashPanelHeader.Size = new Size(1584, 128);
             dashPanelHeader.StateCommon.Color1 = Color.FromArgb(224, 224, 224);
             dashPanelHeader.StateNormal.Color1 = SystemColors.ButtonFace;
             dashPanelHeader.TabIndex = 2;
             // 
-            // kryptonPanel4
+            // tblAyarlarHeader
             // 
-            kryptonPanel4.Controls.Add(kryptonButton3);
-            kryptonPanel4.Location = new Point(984, 8);
-            kryptonPanel4.Margin = new Padding(3, 2, 3, 2);
-            kryptonPanel4.Name = "kryptonPanel4";
-            kryptonPanel4.PanelBackStyle = Krypton.Toolkit.PaletteBackStyle.GridHeaderColumnCustom1;
-            kryptonPanel4.Size = new Size(407, 103);
-            kryptonPanel4.StateCommon.Color1 = Color.FromArgb(237, 229, 217);
-            kryptonPanel4.TabIndex = 2;
-            // 
-            // kryptonButton3
-            // 
-            kryptonButton3.Location = new Point(91, 34);
-            kryptonButton3.Name = "kryptonButton3";
-            kryptonButton3.Size = new Size(225, 25);
-            kryptonButton3.TabIndex = 2;
-            kryptonButton3.Values.DropDownArrowColor = Color.Empty;
-            kryptonButton3.Values.Text = "Gider Kategori";
-            // 
-            // kryptonPanel2
-            // 
-            kryptonPanel2.Controls.Add(kryptonButton2);
-            kryptonPanel2.Location = new Point(517, 8);
-            kryptonPanel2.Margin = new Padding(3, 2, 3, 2);
-            kryptonPanel2.Name = "kryptonPanel2";
-            kryptonPanel2.PanelBackStyle = Krypton.Toolkit.PaletteBackStyle.FormCustom3;
-            kryptonPanel2.Size = new Size(407, 103);
-            kryptonPanel2.StateCommon.Color1 = Color.FromArgb(217, 227, 243);
-            kryptonPanel2.TabIndex = 1;
-            // 
-            // kryptonButton2
-            // 
-            kryptonButton2.Location = new Point(93, 34);
-            kryptonButton2.Name = "kryptonButton2";
-            kryptonButton2.Size = new Size(225, 25);
-            kryptonButton2.TabIndex = 1;
-            kryptonButton2.Values.DropDownArrowColor = Color.Empty;
-            kryptonButton2.Values.Text = "Araç Tipleri";
+            tblAyarlarHeader.ColumnCount = 3;
+            tblAyarlarHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33333F));
+            tblAyarlarHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33333F));
+            tblAyarlarHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33334F));
+            tblAyarlarHeader.Controls.Add(kryptonPanel5, 0, 0);
+            tblAyarlarHeader.Controls.Add(kryptonPanel2, 1, 0);
+            tblAyarlarHeader.Controls.Add(kryptonPanel4, 2, 0);
+            tblAyarlarHeader.Dock = DockStyle.Fill;
+            tblAyarlarHeader.Location = new Point(0, 0);
+            tblAyarlarHeader.Name = "tblAyarlarHeader";
+            tblAyarlarHeader.Padding = new Padding(10, 8, 10, 8);
+            tblAyarlarHeader.RowCount = 1;
+            tblAyarlarHeader.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tblAyarlarHeader.Size = new Size(1584, 128);
+            tblAyarlarHeader.TabIndex = 0;
             // 
             // kryptonPanel5
             // 
             kryptonPanel5.Controls.Add(kryptonButton1);
-            kryptonPanel5.Location = new Point(57, 5);
+            kryptonPanel5.Dock = DockStyle.Fill;
+            kryptonPanel5.Location = new Point(13, 10);
             kryptonPanel5.Margin = new Padding(3, 2, 3, 2);
             kryptonPanel5.Name = "kryptonPanel5";
             kryptonPanel5.PanelBackStyle = Krypton.Toolkit.PaletteBackStyle.GridHeaderRowCustom3;
-            kryptonPanel5.Size = new Size(407, 103);
+            kryptonPanel5.Size = new Size(515, 108);
             kryptonPanel5.StateCommon.Color1 = Color.FromArgb(209, 226, 215);
             kryptonPanel5.StateCommon.Color2 = Color.FromArgb(255, 224, 192);
             kryptonPanel5.StateCommon.ColorAlign = Krypton.Toolkit.PaletteRectangleAlign.Control;
@@ -337,18 +347,59 @@
             // 
             // kryptonButton1
             // 
-            kryptonButton1.Location = new Point(88, 37);
+            kryptonButton1.Location = new Point(124, 34);
             kryptonButton1.Name = "kryptonButton1";
-            kryptonButton1.Size = new Size(225, 25);
+            kryptonButton1.Size = new Size(250, 25);
             kryptonButton1.TabIndex = 0;
             kryptonButton1.Values.DropDownArrowColor = Color.Empty;
             kryptonButton1.Values.Text = "Kullanıcı Ayarları";
+            // 
+            // kryptonPanel2
+            // 
+            kryptonPanel2.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            kryptonPanel2.Controls.Add(kryptonButton2);
+            kryptonPanel2.Location = new Point(534, 10);
+            kryptonPanel2.Margin = new Padding(3, 2, 3, 2);
+            kryptonPanel2.Name = "kryptonPanel2";
+            kryptonPanel2.PanelBackStyle = Krypton.Toolkit.PaletteBackStyle.FormCustom3;
+            kryptonPanel2.Size = new Size(515, 108);
+            kryptonPanel2.StateCommon.Color1 = Color.FromArgb(217, 227, 243);
+            kryptonPanel2.TabIndex = 1;
+            // 
+            // kryptonButton2
+            // 
+            kryptonButton2.Location = new Point(136, 34);
+            kryptonButton2.Name = "kryptonButton2";
+            kryptonButton2.Size = new Size(250, 25);
+            kryptonButton2.TabIndex = 1;
+            kryptonButton2.Values.DropDownArrowColor = Color.Empty;
+            kryptonButton2.Values.Text = "Araç Tipleri";
+            // 
+            // kryptonPanel4
+            // 
+            kryptonPanel4.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            kryptonPanel4.Controls.Add(kryptonButton3);
+            kryptonPanel4.Location = new Point(1056, 10);
+            kryptonPanel4.Margin = new Padding(3, 2, 3, 2);
+            kryptonPanel4.Name = "kryptonPanel4";
+            kryptonPanel4.PanelBackStyle = Krypton.Toolkit.PaletteBackStyle.GridHeaderColumnCustom1;
+            kryptonPanel4.Size = new Size(515, 108);
+            kryptonPanel4.StateCommon.Color1 = Color.FromArgb(237, 229, 217);
+            kryptonPanel4.TabIndex = 2;
+            // 
+            // kryptonButton3
+            // 
+            kryptonButton3.Location = new Point(138, 34);
+            kryptonButton3.Name = "kryptonButton3";
+            kryptonButton3.Size = new Size(250, 25);
+            kryptonButton3.TabIndex = 2;
+            kryptonButton3.Values.DropDownArrowColor = Color.Empty;
+            kryptonButton3.Values.Text = "Gider Kategori";
             // 
             // FormAyarlar
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            AutoScroll = true;
             ClientSize = new Size(1584, 971);
             Controls.Add(kryptonPanel1);
             Icon = (Icon)resources.GetObject("$this.Icon");
@@ -356,33 +407,37 @@
             Load += FormAyarlar_Load;
             ((System.ComponentModel.ISupportInitialize)kryptonPanel1).EndInit();
             kryptonPanel1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)giderPanel).EndInit();
-            giderPanel.ResumeLayout(false);
-            giderPanel.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)DataGridViewGiderKategriList).EndInit();
-            ((System.ComponentModel.ISupportInitialize)gelirPanel).EndInit();
-            gelirPanel.ResumeLayout(false);
-            gelirPanel.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)DataGridViewAracTipiList).EndInit();
+            tblAyarlar.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)kullaniciPanel).EndInit();
             kullaniciPanel.ResumeLayout(false);
             kullaniciPanel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)DataGridViewKullaniciList).EndInit();
             ((System.ComponentModel.ISupportInitialize)comboKullaniciRole).EndInit();
+            ((System.ComponentModel.ISupportInitialize)gelirPanel).EndInit();
+            gelirPanel.ResumeLayout(false);
+            gelirPanel.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)DataGridViewAracTipiList).EndInit();
+            ((System.ComponentModel.ISupportInitialize)giderPanel).EndInit();
+            giderPanel.ResumeLayout(false);
+            giderPanel.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)DataGridViewGiderKategriList).EndInit();
             ((System.ComponentModel.ISupportInitialize)dashPanelHeader).EndInit();
             dashPanelHeader.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)kryptonPanel4).EndInit();
-            kryptonPanel4.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)kryptonPanel2).EndInit();
-            kryptonPanel2.ResumeLayout(false);
+            tblAyarlarHeader.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)kryptonPanel5).EndInit();
             kryptonPanel5.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)kryptonPanel2).EndInit();
+            kryptonPanel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)kryptonPanel4).EndInit();
+            kryptonPanel4.ResumeLayout(false);
             ResumeLayout(false);
         }
 
         #endregion
 
         private Krypton.Toolkit.KryptonPanel kryptonPanel1;
+        private TableLayoutPanel tblAyarlar;
+        private TableLayoutPanel tblAyarlarHeader;
         private Krypton.Toolkit.KryptonPanel dashPanelHeader;
         private Krypton.Toolkit.KryptonPanel kryptonPanel4;
         private Krypton.Toolkit.KryptonPanel kryptonPanel2;

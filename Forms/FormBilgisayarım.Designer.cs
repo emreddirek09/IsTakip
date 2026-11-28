@@ -45,6 +45,7 @@
             kryptonPanel1.Location = new Point(2, 1);
             kryptonPanel1.Margin = new Padding(4);
             kryptonPanel1.Name = "kryptonPanel1";
+            kryptonPanel1.Dock = DockStyle.Fill;
             kryptonPanel1.Size = new Size(1685, 1010);
             kryptonPanel1.TabIndex = 3;
             // 
@@ -66,6 +67,7 @@
             kryptonDataGridView1.Location = new Point(4, 0);
             kryptonDataGridView1.Margin = new Padding(4);
             kryptonDataGridView1.Name = "kryptonDataGridView1";
+            kryptonDataGridView1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             kryptonDataGridView1.RowHeadersWidth = 51;
             kryptonDataGridView1.Size = new Size(1657, 968);
             kryptonDataGridView1.TabIndex = 0;
@@ -74,7 +76,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            AutoScroll = true;
+            AutoScroll = false;
             ClientSize = new Size(1669, 971);
             Controls.Add(kryptonPanel1);
             Icon = (Icon)resources.GetObject("$this.Icon");
