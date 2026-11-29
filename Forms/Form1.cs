@@ -23,7 +23,7 @@ public partial class Form1 : BaseForm
 
     public Form1()
     {
-        Loglama.Baslat();   
+        Loglama.Baslat();
         InitializeComponent();
     }
 
@@ -31,11 +31,39 @@ public partial class Form1 : BaseForm
     {
         UyariGizle();
         SifreDurumunuGuncelle();
+        lblFoodServe();
 
         this.ActiveControl = txtKullaniciAdi;
-        txtKullaniciAdi.Select();
+        txtKullaniciAdi.Select(); 
     }
 
+    private bool isPasswordVisible = false;
+
+    private void btnTogglePassword_Click(object sender, EventArgs e)
+    {
+        isPasswordVisible = !isPasswordVisible;
+
+        if (isPasswordVisible)
+        {
+            txtNum.UseSystemPasswordChar = false;
+            txtNum.PasswordChar = '\0';
+            btnTogglePassword.Text = "👁";
+        }
+        else
+        {
+            txtNum.UseSystemPasswordChar = true;           
+            btnTogglePassword.Text = "🙈";
+        }
+    } 
+
+    private void lblFoodServe()
+    {
+        int startYear = 2026;
+        int currentYear = DateTime.Now.Year;
+        string yearText = currentYear > startYear ? $"{startYear}-{currentYear}" : $"{startYear}";
+
+        lblFootServer.Text = $"Emre Direk © {yearText}";
+    }
     private void btnGirisYap_Click(object sender, EventArgs e)
     {
         LoginControl();
@@ -341,4 +369,5 @@ public partial class Form1 : BaseForm
             LoginControl();
         }
     }
+     
 }

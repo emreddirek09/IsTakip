@@ -20,12 +20,7 @@
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer üretilen kod
-
-        /// <summary>
-        /// Tasarımcı desteği için gerekli metot - bu metodun
-        ///içeriğini kod düzenleyici ile değiştirmeyin.
-        /// </summary>
+        
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
@@ -33,6 +28,7 @@
             rightPanel = new Krypton.Toolkit.KryptonPanel();
             centerTable = new TableLayoutPanel();
             pnlForm = new Panel();
+            btnTogglePassword = new Krypton.Toolkit.KryptonButton();
             txtKullaniciAdi = new Krypton.Toolkit.KryptonTextBox();
             kryptonLabel1 = new Krypton.Toolkit.KryptonLabel();
             lblFootnote = new Label();
@@ -128,6 +124,7 @@
             // 
             pnlForm.Anchor = AnchorStyles.None;
             pnlForm.BackColor = Color.FromArgb(255, 255, 255);
+            pnlForm.Controls.Add(btnTogglePassword);
             pnlForm.Controls.Add(txtKullaniciAdi);
             pnlForm.Controls.Add(kryptonLabel1);
             pnlForm.Controls.Add(lblFootnote);
@@ -156,6 +153,39 @@
             pnlForm.Name = "pnlForm";
             pnlForm.Size = new Size(372, 680);
             pnlForm.TabIndex = 0;
+            // 
+            // btnTogglePassword
+            // 
+            btnTogglePassword.Location = new Point(333, 200);
+            btnTogglePassword.Name = "btnTogglePassword";
+            btnTogglePassword.Size = new Size(35, 35);
+            btnTogglePassword.TabIndex = 50;
+            btnTogglePassword.Values.DropDownArrowColor = Color.Empty;
+            btnTogglePassword.Values.Text = "🙈";
+             
+            btnTogglePassword.StateCommon.Content.Padding = new Padding(0);
+            btnTogglePassword.StateCommon.Content.ShortText.TextH = Krypton.Toolkit.PaletteRelativeAlign.Center;
+            btnTogglePassword.StateCommon.Content.ShortText.TextV = Krypton.Toolkit.PaletteRelativeAlign.Center;
+             
+            btnTogglePassword.StateCommon.Content.ShortText.Font = new Font("Segoe UI Emoji", 10F, FontStyle.Regular);
+             
+
+            btnTogglePassword.StateNormal.Back.Color1 = Color.Transparent;
+            btnTogglePassword.StateNormal.Back.Color2 = Color.Transparent;
+            btnTogglePassword.StateNormal.Border.Color1 = Color.Transparent;
+            btnTogglePassword.StateNormal.Border.Color2 = Color.Transparent;
+            btnTogglePassword.StateNormal.Border.Width = 0;
+            btnTogglePassword.StateNormal.Border.DrawBorders = Krypton.Toolkit.PaletteDrawBorders.None;
+             btnTogglePassword.StateCommon.Back.Color1 = Color.Transparent;
+            btnTogglePassword.StateCommon.Back.Color2 = Color.Transparent;
+            btnTogglePassword.StateCommon.Border.Color1 = Color.Transparent;
+            btnTogglePassword.StateCommon.Border.Color2 = Color.Transparent;
+            btnTogglePassword.StateCommon.Border.Width = 0;
+            btnTogglePassword.StateCommon.Border.DrawBorders = Krypton.Toolkit.PaletteDrawBorders.None;
+
+
+            btnTogglePassword.Click += btnTogglePassword_Click;
+ 
             // 
             // txtKullaniciAdi
             // 
@@ -535,7 +565,7 @@
             txtNum.MaxLength = 4;
             txtNum.Name = "txtNum";
             txtNum.PasswordChar = '●';
-            txtNum.Size = new Size(372, 45);
+            txtNum.Size = new Size(332, 45);
             txtNum.StateCommon.Back.Color1 = Color.FromArgb(248, 250, 252);
             txtNum.StateCommon.Border.Color1 = Color.FromArgb(203, 213, 225);
             txtNum.StateCommon.Border.DrawBorders = Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom | Krypton.Toolkit.PaletteDrawBorders.Left | Krypton.Toolkit.PaletteDrawBorders.Right;
@@ -618,7 +648,15 @@
             brandPanel.Size = new Size(520, 760);
             brandPanel.StateCommon.Color1 = Color.FromArgb(17, 24, 39);
             brandPanel.StateCommon.Color2 = Color.FromArgb(17, 24, 39);
-            brandPanel.TabIndex = 0; 
+            brandPanel.TabIndex = 0;
+            // 
+            // kryptonPictureBox1
+            // 
+            kryptonPictureBox1.Location = new Point(0, 0);
+            kryptonPictureBox1.Name = "kryptonPictureBox1";
+            kryptonPictureBox1.Size = new Size(100, 50);
+            kryptonPictureBox1.TabIndex = 0;
+            kryptonPictureBox1.TabStop = false;
             // 
             // lblFootVersion
             // 
@@ -803,8 +841,7 @@
             ResumeLayout(false);
 
         }
-
-        #endregion
+ 
 
         private Krypton.Toolkit.KryptonPanel rootPanel;
         private Krypton.Toolkit.KryptonPanel brandPanel;
@@ -852,5 +889,6 @@
         private Krypton.Toolkit.KryptonLabel kryptonLabel1;
         private Krypton.Toolkit.KryptonTextBox txtKullaniciAdi;
         private Krypton.Toolkit.KryptonPictureBox kryptonPictureBox1;
+        private Krypton.Toolkit.KryptonButton btnTogglePassword;
     }
 }
