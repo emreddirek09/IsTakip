@@ -45,8 +45,8 @@ public partial class FormAyarlar : Form
     private void GridListeleriniAyarla()
     {
         KullaniciGridiAyarla();
-        GridiAyarla(DataGridViewAracTipiList, "Araç Tipleri",
-            nameof(AracTipiDto.AracTipiName));
+        GridiAyarla(DataGridViewGelirTuruList, "Gelir Türleri",
+            nameof(GelirTuruDto.GelirTuruName));
         GridiAyarla(DataGridViewGiderKategriList, "Gider Kategorisi",
             nameof(GiderKategoriDto.GiderKategoriName));
     }
@@ -178,7 +178,7 @@ public partial class FormAyarlar : Form
         grid.CellContentClick -= DataGridViewGelirKategriList_CellContentClick;
         grid.CellContentClick -= DataGridViewGiderKategriList_CellContentClick;
 
-        if (ReferenceEquals(grid, DataGridViewAracTipiList))
+        if (ReferenceEquals(grid, DataGridViewGelirTuruList))
             grid.CellContentClick += DataGridViewGelirKategriList_CellContentClick;
         else
             grid.CellContentClick += DataGridViewGiderKategriList_CellContentClick;
@@ -219,7 +219,7 @@ public partial class FormAyarlar : Form
     private async Task TumListeleriYenileAsync()
     {
         await KullanicilariYukleAsync();
-        await AracTipiYukleAsync();
+        await GelirTuruYukleAsync();
         await GiderKategorileriniYukleAsync();
     }
 
@@ -235,15 +235,15 @@ public partial class FormAyarlar : Form
         }
     }
 
-    private async Task AracTipiYukleAsync()
+    private async Task GelirTuruYukleAsync()
     {
         try
         {
-            DataGridViewAracTipiList.DataSource = await _parametreService.GetAllAracTipleri();
+            DataGridViewGelirTuruList.DataSource = await _parametreService.GetAllGelirTurleri();
         }
         catch (Exception ex)
         {
-            SupportService.HataGoster("Araç tipleri yüklenirken hata oluştu:\n" + ex.Message);
+            SupportService.HataGoster("Gelir türleri yüklenirken hata oluştu:\n" + ex.Message);
         }
     }
 
@@ -387,11 +387,11 @@ public partial class FormAyarlar : Form
         }
 
         _islemSuruyor = true;
-        BtnAracTipiEkle.Enabled = false;
+        BtnGelirTuruEkle.Enabled = false;
 
         try
         {
-            var sonuc = await _parametreService.AracTipiEkleAsync(txtAracTipiAdi.Text);
+            var sonuc = await _parametreService.GelirTuruEkleAsync(txtGelirTuruAdi.Text);
 
             if (!sonuc.Basarili)
             {
@@ -399,8 +399,8 @@ public partial class FormAyarlar : Form
                 return;
             }
 
-            txtAracTipiAdi.Clear();
-            await AracTipiYukleAsync();
+            txtGelirTuruAdi.Clear();
+            await GelirTuruYukleAsync();
             SupportService.BilgiGoster(sonuc.Mesaj);
         }
         catch (Exception ex)
@@ -413,7 +413,7 @@ public partial class FormAyarlar : Form
 
             if (!IsDisposed)
             {
-                BtnAracTipiEkle.Enabled = true;
+                BtnGelirTuruEkle.Enabled = true;
             }
         }
     }
@@ -423,26 +423,26 @@ public partial class FormAyarlar : Form
         if (e.RowIndex < 0 || e.ColumnIndex < 0 || _islemSuruyor)
             return;
 
-        string kolon = DataGridViewAracTipiList.Columns[e.ColumnIndex].Name;
-        int id = SupportService.SatirIdGetir(DataGridViewAracTipiList, e.RowIndex, "colId");
+        string kolon = DataGridViewGelirTuruList.Columns[e.ColumnIndex].Name;
+        int id = SupportService.SatirIdGetir(DataGridViewGelirTuruList, e.RowIndex, "colId");
 
         if (id <= 0)
             return;
 
-        string aractipiAdi = SupportService.SatirMetinGetir(DataGridViewAracTipiList, e.RowIndex, "colAd");
+        string gelirTuruAdi = SupportService.SatirMetinGetir(DataGridViewGelirTuruList, e.RowIndex, "colAd");
 
         _islemSuruyor = true;
-        DataGridViewAracTipiList.Enabled = false;
+        DataGridViewGelirTuruList.Enabled = false;
 
         try
         {
             if (kolon == ColSil)
             {
-                if (!SupportService.SilmeOnayiVer($"'{aractipiAdi}' araç tipi silinsin mi?"))
+                if (!SupportService.SilmeOnayiVer($"'{gelirTuruAdi}' gelir türü silinsin mi?"))
                     return;
 
-                var sonuc = await _parametreService.AracTipiSilAsync(id);
-                await AracTipiYukleAsync();
+                var sonuc = await _parametreService.GelirTuruSilAsync(id);
+                await GelirTuruYukleAsync();
                 SupportService.MesajGoster(sonuc);
             } 
         }
@@ -456,7 +456,7 @@ public partial class FormAyarlar : Form
 
             if (!IsDisposed)
             {
-                DataGridViewAracTipiList.Enabled = true;
+                DataGridViewGelirTuruList.Enabled = true;
             }
         }
     }

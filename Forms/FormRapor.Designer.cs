@@ -66,7 +66,8 @@ namespace IsTakip.Forms
             txtYapilanIslem = new KryptonTextBox();
             txtMusteri = new KryptonTextBox();
             comboOdemeTuru = new KryptonComboBox();
-            comboAracTuru = new KryptonComboBox();
+            comboGelirTuru = new KryptonComboBox();
+            lblOzet = new KryptonLabel();
             ((System.ComponentModel.ISupportInitialize)kryptonPanel5).BeginInit();
             kryptonPanel5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)kryptonPanel2).BeginInit();
@@ -86,7 +87,7 @@ namespace IsTakip.Forms
             ((System.ComponentModel.ISupportInitialize)gelirPanelFiltre).BeginInit();
             gelirPanelFiltre.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)comboOdemeTuru).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)comboAracTuru).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)comboGelirTuru).BeginInit();
             SuspendLayout();
             // 
             // kryptonPanel5
@@ -319,6 +320,7 @@ namespace IsTakip.Forms
             // 
             // kryptonPanel1
             // 
+            kryptonPanel1.Controls.Add(lblOzet);
             kryptonPanel1.Controls.Add(btnExcel);
             kryptonPanel1.Controls.Add(btnToPdf);
             kryptonPanel1.Controls.Add(giderPanelFiltre);
@@ -359,9 +361,20 @@ namespace IsTakip.Forms
             btnToPdf.Values.Text = "PDF";
             btnToPdf.Click += btnToPdf_Click;
             // 
+            // lblOzet
+            //
+            lblOzet.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            lblOzet.AutoSize = false;
+            lblOzet.Location = new Point(280, 828);
+            lblOzet.Name = "lblOzet";
+            lblOzet.Size = new Size(820, 24);
+            lblOzet.StateCommon.ShortText.Color1 = Color.FromArgb(31, 41, 55);
+            lblOzet.StateCommon.ShortText.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lblOzet.TabIndex = 10;
+            lblOzet.Values.Text = "Toplam: —     Nakit: —     Kart: —";
+            //
             // lblSayfaBilgi
-            // 
-            lblSayfaBilgi.Location = new Point(1169, 861);
+            //           lblSayfaBilgi.Location = new Point(1169, 861);
             lblSayfaBilgi.Name = "lblSayfaBilgi";
             lblSayfaBilgi.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             lblSayfaBilgi.Size = new Size(6, 2);
@@ -381,7 +394,7 @@ namespace IsTakip.Forms
             gelirPanelFiltre.Controls.Add(txtYapilanIslem);
             gelirPanelFiltre.Controls.Add(txtMusteri);
             gelirPanelFiltre.Controls.Add(comboOdemeTuru);
-            gelirPanelFiltre.Controls.Add(comboAracTuru);
+            gelirPanelFiltre.Controls.Add(comboGelirTuru);
             gelirPanelFiltre.Location = new Point(95, 164);
             gelirPanelFiltre.Name = "gelirPanelFiltre";
             gelirPanelFiltre.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
@@ -446,7 +459,7 @@ namespace IsTakip.Forms
             kryptonLabel2.Name = "kryptonLabel2";
             kryptonLabel2.Size = new Size(63, 20);
             kryptonLabel2.TabIndex = 6;
-            kryptonLabel2.Values.Text = "Araç Türü";
+            kryptonLabel2.Values.Text = "Gelir Türü";
             // 
             // txtPlaka
             // 
@@ -477,13 +490,13 @@ namespace IsTakip.Forms
             comboOdemeTuru.StateCommon.ComboBox.Content.TextH = PaletteRelativeAlign.Near;
             comboOdemeTuru.TabIndex = 1;
             // 
-            // comboAracTuru
+            // comboGelirTuru
             // 
-            comboAracTuru.Location = new Point(0, 30);
-            comboAracTuru.Name = "comboAracTuru";
-            comboAracTuru.Size = new Size(180, 22);
-            comboAracTuru.StateCommon.ComboBox.Content.TextH = PaletteRelativeAlign.Near;
-            comboAracTuru.TabIndex = 0;
+            comboGelirTuru.Location = new Point(0, 30);
+            comboGelirTuru.Name = "comboGelirTuru";
+            comboGelirTuru.Size = new Size(180, 22);
+            comboGelirTuru.StateCommon.ComboBox.Content.TextH = PaletteRelativeAlign.Near;
+            comboGelirTuru.TabIndex = 0;
             // 
             // FormRapor
             // 
@@ -519,7 +532,7 @@ namespace IsTakip.Forms
             gelirPanelFiltre.ResumeLayout(false);
             gelirPanelFiltre.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)comboOdemeTuru).EndInit();
-            ((System.ComponentModel.ISupportInitialize)comboAracTuru).EndInit();
+            ((System.ComponentModel.ISupportInitialize)comboGelirTuru).EndInit();
             ResumeLayout(false);
         }
 
@@ -534,7 +547,8 @@ namespace IsTakip.Forms
         private Krypton.Toolkit.KryptonPanel kryptonPanel6;
         private Krypton.Toolkit.KryptonPanel kryptonPanel1;
         private Krypton.Toolkit.KryptonPanel gelirPanelFiltre;
-        private Krypton.Toolkit.KryptonComboBox comboAracTuru;
+        private Krypton.Toolkit.KryptonComboBox comboGelirTuru;
+        private KryptonLabel lblOzet;
         private Krypton.Toolkit.KryptonComboBox comboOdemeTuru;
         private Krypton.Toolkit.KryptonTextBox txtMusteri;
         private Krypton.Toolkit.KryptonTextBox txtYapilanIslem;

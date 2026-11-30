@@ -8,7 +8,7 @@ namespace IsTakip.Services;
 public class ParametreService
 {
     private readonly IsTakipDbContext _context;
-    private readonly DbSet<AracTipi> _aracTipleri;
+    private readonly DbSet<GelirTuru> _gelirTurleri;
     private readonly DbSet<OdemeTipi> _odemeTipleri;
     private readonly DbSet<GiderKategori> _giderKategorileri;
 
@@ -16,17 +16,17 @@ public class ParametreService
     {
         _context = DbContextFactory.Olustur();
 
-        _aracTipleri = _context.AracTipleri;
+        _gelirTurleri = _context.GelirTurleri;
         _odemeTipleri = _context.OdemeTipleri;
         _giderKategorileri = _context.GiderKategorileri;
     }
 
-    public async Task<List<AracTipiDto>> GetAllAracTipleri()
+    public async Task<List<GelirTuruDto>> GetAllGelirTurleri()
     {
-        return await _aracTipleri.Select(at => new AracTipiDto
+        return await _gelirTurleri.Select(at => new GelirTuruDto
         {
-            Id = at.AracTipiId,
-            AracTipiName = at.AracTipiName
+            Id = at.GelirTuruId,
+            GelirTuruName = at.GelirTuruName
         }).ToListAsync();
     }
 
@@ -51,19 +51,19 @@ public class ParametreService
             }).ToListAsync();
     }
 
-    public async Task<List<GelirKategoriDto>> GetAllAracTipi()
+    public async Task<List<GelirKategoriDto>> GetAllGelirTuru()
     {
-        return await _aracTipleri
+        return await _gelirTurleri
             .AsNoTracking()
-            .OrderBy(k => k.AracTipiId)
+            .OrderBy(k => k.GelirTuruId)
             .Select(k => new GelirKategoriDto
             {
-                Id = k.AracTipiId,
-                GelirKategoriName = k.AracTipiName
+                Id = k.GelirTuruId,
+                GelirKategoriName = k.GelirTuruName
             }).ToListAsync();
     }
 
-    public async Task<(bool Basarili, string Mesaj)> AracTipiEkleAsync(string ad)
+    public async Task<(bool Basarili, string Mesaj)> GelirTuruEkleAsync(string ad)
     {
         if (LisansKontrol.LisansStatus == false)
             return (false, "Lisansınız bulunamadı. Lütfen lisansınızı kontrol ediniz.");
@@ -71,34 +71,34 @@ public class ParametreService
         ad = (ad ?? string.Empty).Trim();
 
         if (string.IsNullOrWhiteSpace(ad))
-            return (false, "Araç tipi boş olamaz.");
+            return (false, "Gelir türü boş olamaz.");
 
-        bool varMi = await _aracTipleri
-            .AnyAsync(k => k.AracTipiName.ToLower() == ad.ToLower());
+        bool varMi = await _gelirTurleri
+            .AnyAsync(k => k.GelirTuruName.ToLower() == ad.ToLower());
 
         if (varMi)
-            return (false, $"'{ad}' tipi zaten kayıtlı.");
+            return (false, $"'{ad}' türü zaten kayıtlı.");
 
-        _aracTipleri.Add(new AracTipi { AracTipiName = ad });
+        _gelirTurleri.Add(new GelirTuru { GelirTuruName = ad });
         await _context.SaveChangesAsync();
 
-        return (true, "Araç tipi eklendi.");
+        return (true, "Gelir türü eklendi.");
     }
 
-    public async Task<(bool Basarili, string Mesaj)> AracTipiSilAsync(int id)
+    public async Task<(bool Basarili, string Mesaj)> GelirTuruSilAsync(int id)
     {
         if (LisansKontrol.LisansStatus == false)
             return (false, "Lisansınız bulunamadı. Lütfen lisansınızı kontrol ediniz.");
 
-        var kategori = await _aracTipleri.FirstOrDefaultAsync(k => k.AracTipiId == id);
+        var kategori = await _gelirTurleri.FirstOrDefaultAsync(k => k.GelirTuruId == id);
 
         if (kategori is null)
-            return (false, "Araç tipi bulunamadı.");
+            return (false, "Gelir türü bulunamadı.");
 
-        _aracTipleri.Remove(kategori);
+        _gelirTurleri.Remove(kategori);
         await _context.SaveChangesAsync();
 
-        return (true, "Araç tipi silindi.");
+        return (true, "Gelir türü silindi.");
     }
 
     public async Task<List<GiderKategoriDto>> GetGiderKategorileriAsync()

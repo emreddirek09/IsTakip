@@ -320,7 +320,7 @@ public class SistemKontrolService
         var roller = await context.Roles.Select(r => r.RoleName).ToListAsync();
         int odemeTipi = await context.OdemeTipleri.CountAsync();
         int kullanici = await context.Users.CountAsync();
-        int aracTipi = await context.AracTipleri.CountAsync();
+        int gelirTuru = await context.GelirTurleri.CountAsync();
         int giderKategori = await context.GiderKategorileri.CountAsync();
 
         var eksikRoller = BeklenenRoller.Except(roller).ToList();
@@ -329,14 +329,14 @@ public class SistemKontrolService
         if (eksikRoller.Count > 0) uyarilar.Add("Eksik rol: " + string.Join(", ", eksikRoller));
         if (odemeTipi == 0) uyarilar.Add("Ödeme tipi tanımlı değil.");
         if (kullanici == 0) uyarilar.Add("Kullanıcı yok.");
-        if (aracTipi == 0) uyarilar.Add("Araç tipi tanımlı değil.");
+        if (gelirTuru == 0) uyarilar.Add("Gelir türü tanımlı değil.");
         if (giderKategori == 0) uyarilar.Add("Gider kategorisi tanımlı değil.");
 
         string detay =
             $"Roller: {string.Join(", ", roller)}\n" +
             $"Kullanıcı: {kullanici}\n" +
             $"Ödeme tipi: {odemeTipi}\n" +
-            $"Araç tipi: {aracTipi}\n" +
+            $"Gelir türü: {gelirTuru}\n" +
             $"Gider kategorisi: {giderKategori}";
 
         if (eksikRoller.Count > 0 || kullanici == 0)

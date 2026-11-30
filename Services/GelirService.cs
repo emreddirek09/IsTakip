@@ -39,22 +39,22 @@ public class GelirService
                 x => x.Musteriler.DefaultIfEmpty(),
                 (x, musteri) => new { x.Gelir, Musteri = musteri })
 
-            // Araç tipi ID üzerinden LEFT JOIN
+            // Gelir türü ID üzerinden LEFT JOIN
             .GroupJoin(
-                _context.AracTipleri.AsNoTracking(),
-                x => x.Gelir.AracTürüId,
-                arac => arac.AracTipiId,
-                (x, araclar) => new { x.Gelir, x.Musteri, Araclar = araclar })
+                _context.GelirTurleri.AsNoTracking(),
+                x => x.Gelir.GelirTuruId,
+                gelirTuru => gelirTuru.GelirTuruId,
+                (x, gelirTurleri) => new { x.Gelir, x.Musteri, GelirTurleri = gelirTurleri })
             .SelectMany(
-                x => x.Araclar.DefaultIfEmpty(),
-                (x, arac) => new { x.Gelir, x.Musteri, Arac = arac })
+                x => x.GelirTurleri.DefaultIfEmpty(),
+                (x, gelirTuru) => new { x.Gelir, x.Musteri, GelirTuru = gelirTuru })
 
             // Ödeme yöntemi ID üzerinden LEFT JOIN
             .GroupJoin(
                 _context.OdemeTipleri.AsNoTracking(),
                 x => x.Gelir.OdemeYöntemiId,
                 odeme => odeme.OdemeTipiId,
-                (x, odemeler) => new { x.Gelir, x.Musteri, x.Arac, Odemeler = odemeler })
+                (x, odemeler) => new { x.Gelir, x.Musteri, x.GelirTuru, Odemeler = odemeler })
             .SelectMany(
                 x => x.Odemeler.DefaultIfEmpty(),
                 (x, odeme) => new GelirListeDto
@@ -62,12 +62,12 @@ public class GelirService
                     Id = x.Gelir.GelirId,
                     Tarih = x.Gelir.Tarih,
 
-                    AracTuruId = x.Gelir.AracTürüId,
+                    GelirTuruId = x.Gelir.GelirTuruId,
                     OdemeYontemiId = x.Gelir.OdemeYöntemiId,
 
                     MusteriAdi = x.Musteri != null ? x.Musteri.MusteriAdı : "Müşteri bulunamadı",
                     MusteriTelefon = x.Musteri != null ? x.Musteri.MusteriTelefon.ToString() : "Müşteri telefonu bulunamadı",
-                    AracTuru = x.Arac != null ? x.Arac.AracTipiName : "Araç tipi bulunamadı",
+                    GelirTuru = x.GelirTuru != null ? x.GelirTuru.GelirTuruName : "Gelir türü bulunamadı",
                     YapilanIslem = x.Gelir.YapılanIslem,
                     OdemeYontemi = odeme != null ? odeme.OdemeTipiName : "Ödeme tipi bulunamadı",
                     Plaka = x.Gelir.Plaka,
@@ -81,9 +81,9 @@ public class GelirService
             query = query.Where(x => x.MusteriAdi.Contains(filtreDto.MusteriAdi));
         }
 
-        if (filtreDto.AracTuru.HasValue)
+        if (filtreDto.GelirTuru.HasValue)
         {
-            query = query.Where(x => x.AracTuruId == filtreDto.AracTuru.Value);
+            query = query.Where(x => x.GelirTuruId == filtreDto.GelirTuru.Value);
         }
 
         if (filtreDto.OdemeYontemi.HasValue)
@@ -115,6 +115,51 @@ public class GelirService
             .ToListAsync();
 
         return (kayitlar, toplamKayitSayisi);
+    }
+
+    /// <summary>
+    /// Rapor ekranındaki filtreye göre toplam / nakit / kredi kartı tutarlarını döndürür.
+    /// PDF ve Excel dışa aktarımındaki özet kartları için kullanılır.
+    /// </summary>
+    public async Task<(decimal Toplam, decimal Nakit, decimal Kart)> GetGelirOzetAsync(GelirFiltreDto filtreDto)
+    {
+        var query = _gelirler.AsNoTracking();
+
+        if (!string.IsNullOrEmpty(filtreDto.MusteriAdi))
+        {
+            query = query.Where(g => g.Musteri.MusteriAdı.Contains(filtreDto.MusteriAdi));
+        }
+
+        if (filtreDto.GelirTuru.HasValue)
+        {
+            query = query.Where(g => g.GelirTuruId == filtreDto.GelirTuru.Value);
+        }
+
+        if (filtreDto.OdemeYontemi.HasValue)
+        {
+            query = query.Where(g => g.OdemeYöntemiId == filtreDto.OdemeYontemi.Value);
+        }
+
+        if (!string.IsNullOrEmpty(filtreDto.YapilanIslem))
+        {
+            query = query.Where(g => g.YapılanIslem.Contains(filtreDto.YapilanIslem));
+        }
+
+        if (!string.IsNullOrEmpty(filtreDto.Plaka))
+        {
+            query = query.Where(g => g.Plaka.Contains(filtreDto.Plaka));
+        }
+
+        if (Oturum.RolAdi == Enum.RoleEnum.Employe.ToString())
+        {
+            query = query.Where(g => g.UserId == Oturum.KullaniciId);
+        }
+
+        decimal toplam = await query.SumAsync(g => (decimal?)g.Tutar) ?? 0m;
+        decimal nakit = await query.Where(g => g.OdemeYöntemiId == 2).SumAsync(g => (decimal?)g.Tutar) ?? 0m;
+        decimal kart = await query.Where(g => g.OdemeYöntemiId == 3).SumAsync(g => (decimal?)g.Tutar) ?? 0m;
+
+        return (toplam, nakit, kart);
     }
 
 
@@ -188,7 +233,7 @@ public class GelirService
         var gelir = new Gelir
         {
             Tutar = dto.Tutar,
-            AracTürüId = dto.AracTürüId,
+            GelirTuruId = dto.GelirTuruId,
             MusteriId = musteri.MusteriBilgileriId,
             OdemeYöntemiId = dto.OdemeYöntemiId,
             Plaka = dto.Plaka,
@@ -245,7 +290,7 @@ public class GelirService
         mevcutMusteri.MusteriAdres = dto.MusteriAdres;
 
         mevcutGelir.Tutar = dto.Tutar;
-        mevcutGelir.AracTürüId = dto.AracTürüId;
+        mevcutGelir.GelirTuruId = dto.GelirTuruId;
         mevcutGelir.OdemeYöntemiId = dto.OdemeYöntemiId;
         mevcutGelir.Plaka = dto.Plaka;
         mevcutGelir.YapılanIslem = dto.YapılanIslem;

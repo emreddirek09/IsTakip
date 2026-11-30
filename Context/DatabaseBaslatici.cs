@@ -1,7 +1,10 @@
+using System.Data;
+using System.Data.Common;
 using IsTakip.Entities;
 using IsTakip.Enum;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Serilog;
 
 namespace IsTakip.Context;
 
@@ -47,7 +50,7 @@ public static class DatabaseBaslatici
             {
                 context.Database.EnsureCreated();
             }
-
+             
         }
         catch (Exception)
         {
@@ -62,10 +65,9 @@ public static class DatabaseBaslatici
             YoneticiOlustur(context);
         }
     }
-
+    
     private static void YoneticiOlustur(IsTakipDbContext context)
     {
-        // Kullanıcı varsa dokunma — mevcut kurulum asla değiştirilmez.
         if (context.Users.Any())
         {
             return;

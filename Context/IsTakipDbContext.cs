@@ -11,7 +11,7 @@ public class IsTakipDbContext : DbContext
     public DbSet<Gider> Giderler { get; set; }
     public DbSet<MusteriBilgileri> MusteriBilgileri { get; set; }
     public DbSet<MusteriHakkinda> MusteriHakkindalar { get; set; }
-    public DbSet<AracTipi> AracTipleri { get; set; }
+    public DbSet<GelirTuru> GelirTurleri { get; set; }
     public DbSet<OdemeTipi> OdemeTipleri { get; set; }
     public DbSet<User> Users { get; set; }
     public DbSet<Role> Roles { get; set; }
@@ -33,10 +33,7 @@ public class IsTakipDbContext : DbContext
         if (optionsBuilder.IsConfigured)
         {
             return;
-        }
-
-        // Sağlayıcı appsettings.json'daki "Database:Provider" değerine göre seçilir.
-        // Anahtar yoksa SQL Server kullanılır (mevcut davranış korunur).
+        } 
         DbConfiguration.Baslat();
 
         if (VeritabaniAyarlari.SqliteMi)

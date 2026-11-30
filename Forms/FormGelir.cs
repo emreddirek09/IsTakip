@@ -143,9 +143,9 @@ public partial class FormGelİr : Form
 
         kryptonDataGridView1.Columns.Add(new DataGridViewTextBoxColumn
         {
-            Name = "colArac",
-            HeaderText = "Araç Türü",
-            DataPropertyName = "AracTuru"
+            Name = "colGelirTuru",
+            HeaderText = "Gelir Türü",
+            DataPropertyName = "GelirTuru"
         });
 
         kryptonDataGridView1.Columns.Add(new DataGridViewTextBoxColumn

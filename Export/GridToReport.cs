@@ -5,27 +5,21 @@ using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;
 
 namespace IsTakip.Export;
-
-/// <summary>
-/// Bir ızgaradan alınan, UI thread'inden bağımsız rapor verisi.
-/// DataGridView yalnızca UI thread'inde okunabildiği için dışa aktarma
-/// işleminden önce bu anlık görüntü alınır.
-/// </summary>
+  
 public sealed class RaporTablo
 {
     public List<string> Basliklar { get; } = new();
     public List<List<object?>> Satirlar { get; } = new();
     public List<string?> Formatlar { get; } = new();
     public List<bool> SagHizali { get; } = new();
+     
+    public List<(string Etiket, string Deger)> Ozet { get; } = new();
 }
 
 public class GridToReport
 {
     private static readonly CultureInfo TrCulture = new("tr-TR");
-
-    /// <summary>
-    /// Görünür sütunları ve satırları UI thread'inde okuyup rapor verisi üretir.
-    /// </summary>
+     
     public static RaporTablo TabloOlustur(DataGridView grid)
     {
         var tablo = new RaporTablo();
@@ -66,12 +60,32 @@ public class GridToReport
 
         using var workbook = new XLWorkbook();
         var worksheet = workbook.Worksheets.Add("Veriler");
+         
+        int satirNo = 1;
+
+        if (tablo.Ozet.Count > 0)
+        {
+            foreach (var (etiket, deger) in tablo.Ozet)
+            {
+                worksheet.Cell(satirNo, 1).Value = etiket;
+                worksheet.Cell(satirNo, 1).Style.Font.Bold = true;
+
+                worksheet.Cell(satirNo, 2).Value = deger;
+                worksheet.Cell(satirNo, 2).Style.Font.Bold = true;
+
+                satirNo++;
+            }
+
+            satirNo++; // özet ile tablo arasında boş satır
+        }
+
+        int baslikSatiri = satirNo;
 
         // Görünür sütun başlıklarını yaz
         for (int i = 0; i < tablo.Basliklar.Count; i++)
         {
-            worksheet.Cell(1, i + 1).Value = tablo.Basliklar[i];
-            worksheet.Cell(1, i + 1).Style.Font.Bold = true;
+            worksheet.Cell(baslikSatiri, i + 1).Value = tablo.Basliklar[i];
+            worksheet.Cell(baslikSatiri, i + 1).Style.Font.Bold = true;
         }
 
         // Satırları yaz
@@ -81,7 +95,7 @@ public class GridToReport
 
             for (int sutun = 0; sutun < hucreler.Count; sutun++)
             {
-                ExcelHucreDegeriYaz(worksheet.Cell(satir + 2, sutun + 1), hucreler[sutun]);
+                ExcelHucreDegeriYaz(worksheet.Cell(baslikSatiri + 1 + satir, sutun + 1), hucreler[sutun]);
             }
         }
 
@@ -108,11 +122,36 @@ public class GridToReport
                 page.Margin(20);
                 page.DefaultTextStyle(x => x.FontSize(9).FontFamily("Lato"));
 
-                page.Header()
-                    .Text(raporTuru)
-                    .SemiBold().FontSize(14).FontColor(Colors.Blue.Darken2);
+                page.Header().Column(header =>
+                {
+                    header.Item()
+                        .Text(raporTuru)
+                        .SemiBold().FontSize(14).FontColor(Colors.Blue.Darken2);
 
-                page.Content().Table(table =>
+                    if (tablo.Ozet.Count > 0)
+                    {
+                        header.Item().PaddingTop(8).Row(row =>
+                        {
+                            for (int i = 0; i < tablo.Ozet.Count; i++)
+                            {
+                                var (etiket, deger) = tablo.Ozet[i];
+
+                                row.RelativeItem()
+                                    .PaddingRight(i == tablo.Ozet.Count - 1 ? 0 : 8)
+                                    .Border(0.5f).BorderColor(Colors.Grey.Lighten1)
+                                    .Background(Colors.Grey.Lighten4)
+                                    .Padding(6)
+                                    .Column(box =>
+                                    {
+                                        box.Item().Text(etiket).FontSize(8).FontColor(Colors.Grey.Darken1);
+                                        box.Item().Text(deger).SemiBold().FontSize(11);
+                                    });
+                            }
+                        });
+                    }
+                });
+
+                page.Content().PaddingTop(10).Table(table =>
                 {
                     table.ColumnsDefinition(columns =>
                     {

@@ -34,9 +34,9 @@ namespace IsTakip
 
         private async void GelirKaydi_Load(object sender, EventArgs e)
         {
-            comboAracTuru.DataSource = await _parametre.GetAllAracTipleri();
-            comboAracTuru.DisplayMember = nameof(AracTipiDto.AracTipiName);
-            comboAracTuru.ValueMember = nameof(AracTipiDto.Id);
+            comboGelirTuru.DataSource = await _parametre.GetAllGelirTurleri();
+            comboGelirTuru.DisplayMember = nameof(GelirTuruDto.GelirTuruName);
+            comboGelirTuru.ValueMember = nameof(GelirTuruDto.Id);
 
             comboOdemeTipi.DataSource = await _parametre.GetAllOdemeTipleri();
             comboOdemeTipi.DisplayMember = nameof(OdemeTipiDto.OdemeTipiName);
@@ -54,10 +54,10 @@ namespace IsTakip
 
 
 
-            comboAracTuru.SelectedIndex =
-                comboAracTuru.Items.Cast<AracTipiDto>()
+            comboGelirTuru.SelectedIndex =
+                comboGelirTuru.Items.Cast<GelirTuruDto>()
                     .ToList()
-                    .FindIndex(x => x.AracTipiName == _duzenlenecekKayit.AracTuru);
+                    .FindIndex(x => x.GelirTuruName == _duzenlenecekKayit.GelirTuru);
 
             comboOdemeTipi.SelectedIndex =
                 comboOdemeTipi.Items.Cast<OdemeTipiDto>()
@@ -85,7 +85,7 @@ namespace IsTakip
             txtYapilanIslem.Text = string.Empty;
             txtPlaka.Text = string.Empty;
             txtTutar.Text = string.Empty;
-            comboAracTuru.SelectedIndex = -1;
+            comboGelirTuru.SelectedIndex = -1;
             comboOdemeTipi.SelectedIndex = -1;
             txtMusteriAdres.Text = string.Empty;
         }
@@ -105,10 +105,10 @@ namespace IsTakip
 
             try
             {
-                if (comboAracTuru.SelectedItem is not AracTipiDto arac)
+                if (comboGelirTuru.SelectedItem is not GelirTuruDto gelirTuru)
                 {
-                    SupportService.MesajGoster((false, "Lütfen araç türünü seçiniz."));
-                    comboAracTuru.Focus();
+                    SupportService.MesajGoster((false, "Lütfen gelir türünü seçiniz."));
+                    comboGelirTuru.Focus();
                     return;
                 }
 
@@ -152,7 +152,7 @@ namespace IsTakip
                 var dto = new GelirDto
                 {
 
-                    AracTürüId = arac.Id,
+                    GelirTuruId = gelirTuru.Id,
                     OdemeYöntemiId = odeme.Id,
                     Id = _duzenlenecekKayit?.Id ?? 0,
                     YapılanIslem = txtYapilanIslem.Text.Trim(),

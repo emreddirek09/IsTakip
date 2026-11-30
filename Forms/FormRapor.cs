@@ -19,6 +19,7 @@ public partial class FormRapor : Form
     private const int SayfaBasinaGosterim = 20;
     private bool _yukleniyor = false;
     private string _raporTuru = "Gelir Raporları";
+    private bool _gelirRaporu = true;
 
     public FormRapor()
     {
@@ -38,15 +39,15 @@ public partial class FormRapor : Form
     {
         try
         {
-            comboAracTuru.DataSource = await _parametreService.GetAllAracTipleri();
-            comboAracTuru.DisplayMember = nameof(AracTipiDto.AracTipiName);
-            comboAracTuru.ValueMember = nameof(AracTipiDto.Id);
+            comboGelirTuru.DataSource = await _parametreService.GetAllGelirTurleri();
+            comboGelirTuru.DisplayMember = nameof(GelirTuruDto.GelirTuruName);
+            comboGelirTuru.ValueMember = nameof(GelirTuruDto.Id);
 
             comboOdemeTuru.DataSource = await _parametreService.GetAllOdemeTipleri();
             comboOdemeTuru.DisplayMember = nameof(OdemeTipiDto.OdemeTipiName);
             comboOdemeTuru.ValueMember = nameof(OdemeTipiDto.Id);
 
-            comboAracTuru.SelectedIndex = -1;
+            comboGelirTuru.SelectedIndex = -1;
             comboOdemeTuru.SelectedIndex = -1;
         }
         catch (Exception ex)
@@ -125,9 +126,9 @@ public partial class FormRapor : Form
 
         grid.Columns.Add(new DataGridViewTextBoxColumn
         {
-            Name = "colArac",
-            HeaderText = "Araç Türü",
-            DataPropertyName = "AracTuru"
+            Name = "colGelirTuru",
+            HeaderText = "Gelir Türü",
+            DataPropertyName = "GelirTuru"
         });
 
         grid.Columns.Add(new DataGridViewTextBoxColumn
@@ -228,7 +229,7 @@ public partial class FormRapor : Form
         {
             sayfaNumarasi = _aktifSayfa,
             sayfaBasinaKayit = SayfaBasinaGosterim,
-            AracTuru = comboAracTuru.SelectedIndex < 0 ? null : (int?)comboAracTuru.SelectedValue,
+            GelirTuru = comboGelirTuru.SelectedIndex < 0 ? null : (int?)comboGelirTuru.SelectedValue,
             OdemeYontemi = comboOdemeTuru.SelectedIndex < 0 ? null : (int?)comboOdemeTuru.SelectedValue,
             MusteriAdi = string.IsNullOrWhiteSpace(txtMusteri.Text) ? null : txtMusteri.Text.Trim(),
             YapilanIslem = string.IsNullOrWhiteSpace(txtYapilanIslem.Text) ? null : txtYapilanIslem.Text.Trim(),
@@ -270,6 +271,7 @@ public partial class FormRapor : Form
             }
 
             SayfaDurumunuGuncelle(sonuc.ToplamKayitSayisi);
+            await OzetGuncelleAsync();
         }
         catch (Exception ex)
         {
@@ -306,6 +308,7 @@ public partial class FormRapor : Form
             }
 
             SayfaDurumunuGuncelle(sonuc.ToplamKayitSayisi);
+            await OzetGuncelleAsync();
         }
         catch (Exception ex)
         {
@@ -325,6 +328,32 @@ public partial class FormRapor : Form
         lblSayfaBilgi.Text = $"Sayfa {_aktifSayfa} / {_toplamSayfa}   (Toplam {toplamKayit} kayıt)";
     }
 
+    /// <summary>
+    /// Ekrandaki özet satırını (Toplam / Nakit / Kart) güncel filtreye göre yeniler.
+    /// Aynı değerler PDF ve Excel çıktısındaki özet kartlarında da kullanılır.
+    /// </summary>
+    private async Task OzetGuncelleAsync()
+    {
+        try
+        {
+            if (_gelirRaporu)
+            {
+                var (toplam, nakit, kart) = await _gelirService.GetGelirOzetAsync(FiltreOlustur());
+                lblOzet.Text = $"Toplam: {toplam:N2} ₺     Nakit: {nakit:N2} ₺     Kart: {kart:N2} ₺";
+            }
+            else
+            {
+                var (toplam, nakit, kart) = await _giderService.GetGiderOzetAsync(GiderFiltreOlustur());
+                lblOzet.Text = $"Toplam: {toplam:N2} ₺     Nakit: {nakit:N2} ₺     Kart: {kart:N2} ₺";
+            }
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex, "Rapor özeti hesaplanamadı.");
+            lblOzet.Text = "Toplam hesaplanamadı.";
+        }
+    }
+
     private async void btnListele_Click(object sender, EventArgs e)
     {
         _aktifSayfa = 1;
@@ -336,7 +365,7 @@ public partial class FormRapor : Form
         txtMusteri.Clear();
         txtPlaka.Clear();
         txtYapilanIslem.Clear();
-        comboAracTuru.SelectedIndex = -1;
+        comboGelirTuru.SelectedIndex = -1;
         comboOdemeTuru.SelectedIndex = -1;
 
         _aktifSayfa = 1;
@@ -367,6 +396,7 @@ public partial class FormRapor : Form
         gelirPanelFiltre.Visible = true;
         giderPanelFiltre.Visible = false;
         _raporTuru = btnGelirRapor.Text;
+        _gelirRaporu = true;
         GelirGridViewAyarla();
         await FiltreVerileriniYukle();
         await GetGelirListesi();
@@ -377,6 +407,7 @@ public partial class FormRapor : Form
         gelirPanelFiltre.Visible = false;
         giderPanelFiltre.Visible = true;
         _raporTuru = btnGiderRapor.Text;
+        _gelirRaporu = false;
         GiderGridViewAyarla();
         await GiderFiltreVerileriniYukle();
         await GetGiderListesi();
@@ -402,13 +433,41 @@ public partial class FormRapor : Form
         await GetGiderListesi();
     }
 
+    /// <summary>
+    /// Dışa aktarılacak tabloyu ve filtreye göre hesaplanan özet kartlarını hazırlar.
+    /// Grid anlık görüntüsü UI thread'inde alınır; toplamlar servis üzerinden hesaplanır.
+    /// </summary>
+    private async Task<RaporTablo> RaporTablosuOlusturAsync()
+    {
+        var tablo = GridToReport.TabloOlustur(kryptonDataGridView1);
+
+        if (_gelirRaporu)
+        {
+            var (toplam, nakit, kart) = await _gelirService.GetGelirOzetAsync(FiltreOlustur());
+
+            tablo.Ozet.Add(("Toplam Gelir", $"{toplam:N2} ₺"));
+            tablo.Ozet.Add(("Nakit Gelir", $"{nakit:N2} ₺"));
+            tablo.Ozet.Add(("Kart Gelir", $"{kart:N2} ₺"));
+        }
+        else
+        {
+            var (toplam, nakit, kart) = await _giderService.GetGiderOzetAsync(GiderFiltreOlustur());
+
+            tablo.Ozet.Add(("Toplam Gider", $"{toplam:N2} ₺"));
+            tablo.Ozet.Add(("Nakit Gider", $"{nakit:N2} ₺"));
+            tablo.Ozet.Add(("Kart Gider", $"{kart:N2} ₺"));
+        }
+
+        return tablo;
+    }
+
     private async void btnToPdf_Click(object sender, EventArgs e)
     {
         if (Disposing || IsDisposed)
             return;
 
         // DataGridView yalnızca UI thread'inde okunabilir: anlık görüntüyü burada alıyoruz.
-        var tablo = GridToReport.TabloOlustur(kryptonDataGridView1);
+        var tablo = await RaporTablosuOlusturAsync();
 
         if (tablo.Satirlar.Count == 0)
         {
@@ -452,7 +511,8 @@ public partial class FormRapor : Form
         if (Disposing || IsDisposed)
             return;
 
-        var tablo = GridToReport.TabloOlustur(kryptonDataGridView1);
+        // DataGridView yalnızca UI thread'inde okunabilir: anlık görüntüyü burada alıyoruz.
+        var tablo = await RaporTablosuOlusturAsync();
 
         if (tablo.Satirlar.Count == 0)
         {

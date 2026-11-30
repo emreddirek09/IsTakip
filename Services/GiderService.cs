@@ -104,6 +104,41 @@ public class GiderService
         return (kayitlar, toplamKayitSayisi);
     }
 
+    /// <summary>
+    /// Rapor ekranındaki filtreye göre toplam / nakit / kredi kartı gider tutarlarını döndürür.
+    /// PDF ve Excel dışa aktarımındaki özet kartları için kullanılır.
+    /// </summary>
+    public async Task<(decimal Toplam, decimal Nakit, decimal Kart)> GetGiderOzetAsync(GiderDto filtreDto)
+    {
+        var query = _giderler.AsNoTracking();
+
+        if (filtreDto.GiderKategoriId.HasValue)
+        {
+            query = query.Where(g => g.GiderKategoriId == filtreDto.GiderKategoriId.Value);
+        }
+
+        if (filtreDto.OdemeYöntemiId.HasValue)
+        {
+            query = query.Where(g => g.OdemeTipiId == filtreDto.OdemeYöntemiId.Value);
+        }
+
+        if (!string.IsNullOrEmpty(filtreDto.Aciklama))
+        {
+            query = query.Where(g => g.GiderAciklama.Contains(filtreDto.Aciklama));
+        }
+
+        if (Oturum.RolAdi == Enum.RoleEnum.Employe.ToString())
+        {
+            query = query.Where(g => g.UserId == Oturum.KullaniciId);
+        }
+
+        decimal toplam = await query.SumAsync(g => (decimal?)g.Miktar) ?? 0m;
+        decimal nakit = await query.Where(g => g.OdemeTipiId == 2).SumAsync(g => (decimal?)g.Miktar) ?? 0m;
+        decimal kart = await query.Where(g => g.OdemeTipiId == 3).SumAsync(g => (decimal?)g.Miktar) ?? 0m;
+
+        return (toplam, nakit, kart);
+    }
+
 
     public async Task<bool> GiderEkle(GiderDto dto)
     {

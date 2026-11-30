@@ -6,7 +6,7 @@ public class GelirDto : BaseDto
 {
     public int MusteriId { get; set; }
     public decimal Tutar { get; set; }
-    public int AracTürüId { get; set; } = 0;
+    public int GelirTuruId { get; set; } = 0;
     public string YapılanIslem { get; set; } = string.Empty;
     public int OdemeYöntemiId { get; set; } = 0;
     public string MusteriAdı { get; set; } = string.Empty;

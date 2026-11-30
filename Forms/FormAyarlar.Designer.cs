@@ -41,9 +41,9 @@
             comboKullaniciRole = new Krypton.Toolkit.KryptonComboBox();
             kryptonLabel1 = new Krypton.Toolkit.KryptonLabel();
             gelirPanel = new Krypton.Toolkit.KryptonPanel();
-            DataGridViewAracTipiList = new Krypton.Toolkit.KryptonDataGridView();
-            BtnAracTipiEkle = new Krypton.Toolkit.KryptonButton();
-            txtAracTipiAdi = new Krypton.Toolkit.KryptonTextBox();
+            DataGridViewGelirTuruList = new Krypton.Toolkit.KryptonDataGridView();
+            BtnGelirTuruEkle = new Krypton.Toolkit.KryptonButton();
+            txtGelirTuruAdi = new Krypton.Toolkit.KryptonTextBox();
             kryptonLabel4 = new Krypton.Toolkit.KryptonLabel();
             giderPanel = new Krypton.Toolkit.KryptonPanel();
             DataGridViewGiderKategriList = new Krypton.Toolkit.KryptonDataGridView();
@@ -67,7 +67,7 @@
             ((System.ComponentModel.ISupportInitialize)comboKullaniciRole).BeginInit();
             ((System.ComponentModel.ISupportInitialize)gelirPanel).BeginInit();
             gelirPanel.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)DataGridViewAracTipiList).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)DataGridViewGelirTuruList).BeginInit();
             ((System.ComponentModel.ISupportInitialize)giderPanel).BeginInit();
             giderPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)DataGridViewGiderKategriList).BeginInit();
@@ -202,9 +202,9 @@
             // gelirPanel
             // 
             gelirPanel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            gelirPanel.Controls.Add(DataGridViewAracTipiList);
-            gelirPanel.Controls.Add(BtnAracTipiEkle);
-            gelirPanel.Controls.Add(txtAracTipiAdi);
+            gelirPanel.Controls.Add(DataGridViewGelirTuruList);
+            gelirPanel.Controls.Add(BtnGelirTuruEkle);
+            gelirPanel.Controls.Add(txtGelirTuruAdi);
             gelirPanel.Controls.Add(kryptonLabel4);
             gelirPanel.Location = new Point(537, 20);
             gelirPanel.Margin = new Padding(6);
@@ -214,32 +214,32 @@
             gelirPanel.Size = new Size(509, 803);
             gelirPanel.TabIndex = 4;
             // 
-            // DataGridViewAracTipiList
+            // DataGridViewGelirTuruList
             // 
-            DataGridViewAracTipiList.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            DataGridViewAracTipiList.BorderStyle = BorderStyle.None;
-            DataGridViewAracTipiList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            DataGridViewAracTipiList.Location = new Point(0, 149);
-            DataGridViewAracTipiList.Name = "DataGridViewAracTipiList";
-            DataGridViewAracTipiList.Size = new Size(509, 654);
-            DataGridViewAracTipiList.TabIndex = 11;
+            DataGridViewGelirTuruList.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            DataGridViewGelirTuruList.BorderStyle = BorderStyle.None;
+            DataGridViewGelirTuruList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            DataGridViewGelirTuruList.Location = new Point(0, 149);
+            DataGridViewGelirTuruList.Name = "DataGridViewGelirTuruList";
+            DataGridViewGelirTuruList.Size = new Size(509, 654);
+            DataGridViewGelirTuruList.TabIndex = 11;
             // 
-            // BtnAracTipiEkle
+            // BtnGelirTuruEkle
             // 
-            BtnAracTipiEkle.Location = new Point(232, 60);
-            BtnAracTipiEkle.Name = "BtnAracTipiEkle";
-            BtnAracTipiEkle.Size = new Size(140, 25);
-            BtnAracTipiEkle.TabIndex = 10;
-            BtnAracTipiEkle.Values.DropDownArrowColor = Color.Empty;
-            BtnAracTipiEkle.Values.Text = "Ekle";
-            BtnAracTipiEkle.Click += BtnGelirKategoriEkle_Click;
+            BtnGelirTuruEkle.Location = new Point(232, 60);
+            BtnGelirTuruEkle.Name = "BtnGelirTuruEkle";
+            BtnGelirTuruEkle.Size = new Size(140, 25);
+            BtnGelirTuruEkle.TabIndex = 10;
+            BtnGelirTuruEkle.Values.DropDownArrowColor = Color.Empty;
+            BtnGelirTuruEkle.Values.Text = "Ekle";
+            BtnGelirTuruEkle.Click += BtnGelirKategoriEkle_Click;
             // 
-            // txtAracTipiAdi
+            // txtGelirTuruAdi
             // 
-            txtAracTipiAdi.Location = new Point(19, 60);
-            txtAracTipiAdi.Name = "txtAracTipiAdi";
-            txtAracTipiAdi.Size = new Size(184, 23);
-            txtAracTipiAdi.TabIndex = 9;
+            txtGelirTuruAdi.Location = new Point(19, 60);
+            txtGelirTuruAdi.Name = "txtGelirTuruAdi";
+            txtGelirTuruAdi.Size = new Size(184, 23);
+            txtGelirTuruAdi.TabIndex = 9;
             // 
             // kryptonLabel4
             // 
@@ -247,7 +247,7 @@
             kryptonLabel4.Name = "kryptonLabel4";
             kryptonLabel4.Size = new Size(58, 20);
             kryptonLabel4.TabIndex = 8;
-            kryptonLabel4.Values.Text = "Araç Tipi";
+            kryptonLabel4.Values.Text = "Gelir Türü";
             // 
             // giderPanel
             // 
@@ -373,7 +373,7 @@
             kryptonButton2.Size = new Size(250, 25);
             kryptonButton2.TabIndex = 1;
             kryptonButton2.Values.DropDownArrowColor = Color.Empty;
-            kryptonButton2.Values.Text = "Araç Tipleri";
+            kryptonButton2.Values.Text = "Gelir Türleri";
             // 
             // kryptonPanel4
             // 
@@ -416,7 +416,7 @@
             ((System.ComponentModel.ISupportInitialize)gelirPanel).EndInit();
             gelirPanel.ResumeLayout(false);
             gelirPanel.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)DataGridViewAracTipiList).EndInit();
+            ((System.ComponentModel.ISupportInitialize)DataGridViewGelirTuruList).EndInit();
             ((System.ComponentModel.ISupportInitialize)giderPanel).EndInit();
             giderPanel.ResumeLayout(false);
             giderPanel.PerformLayout();
@@ -460,9 +460,9 @@
         private Krypton.Toolkit.KryptonButton btnGiderKategoriEkle;
         private Krypton.Toolkit.KryptonTextBox txtGiderKategoriAdi;
         private Krypton.Toolkit.KryptonLabel lblGiderKategori;
-        private Krypton.Toolkit.KryptonDataGridView DataGridViewAracTipiList;
-        private Krypton.Toolkit.KryptonButton BtnAracTipiEkle;
-        private Krypton.Toolkit.KryptonTextBox txtAracTipiAdi;
+        private Krypton.Toolkit.KryptonDataGridView DataGridViewGelirTuruList;
+        private Krypton.Toolkit.KryptonButton BtnGelirTuruEkle;
+        private Krypton.Toolkit.KryptonTextBox txtGelirTuruAdi;
         private Krypton.Toolkit.KryptonLabel kryptonLabel4;
     }
 }

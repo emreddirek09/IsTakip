@@ -6,7 +6,7 @@ public class Gelir
 
     public decimal Tutar { get; set; }
 
-    public int AracTürüId { get; set; } = 0;
+    public int GelirTuruId { get; set; } = 0;
 
     public string YapılanIslem { get; set; } = string.Empty;
 
