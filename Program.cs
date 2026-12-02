@@ -31,18 +31,24 @@ namespace IsTakip
             {
                 DbConfiguration.Baslat();
 
-                Log.Information(
-                    "Uygulama başlatılıyor. Sürüm: {Surum} | Sağlayıcı: {Saglayici} | Günlük klasörü: {LogKlasoru}",
+                Log.Information("Uygulama başlatılıyor. Sürüm: {Surum} | Sağlayıcı: {Saglayici} | Günlük klasörü: {LogKlasoru}",
                     typeof(Program).Assembly.GetName().Version,
                     VeritabaniAyarlari.Saglayici.ToString(),
                     Loglama.LogKlasoru);
 
                 ApplicationConfiguration.Initialize();
 
+                // Dil motoru erken yüklenir; böylece açılış hataları da çevrilebilir.
+                // Veritabanı henüz yoksa sessizce Türkçe ile devam eder.
+                DilService.Baslat();
+
                 if (!VeritabaniHazirla())
                 {
                     return;
                 }
+
+                // İlk kurulumda tablolar yeni oluştuysa dili yeniden yükle.
+                DilService.Baslat();
 
                 Application.Run(new Form1());
 
@@ -52,11 +58,7 @@ namespace IsTakip
             {
                 Log.Fatal(ex, "Uygulama beklenmeyen bir hatayla sonlandı.");
 
-                MessageBox.Show(
-                    "Uygulama beklenmeyen bir hatayla sonlandı:\n" + ex.Message,
-                    "Beklenmeyen Hata",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
+                SupportService.HataGoster("Uygulama beklenmeyen bir hatayla sonlandı.");
             }
             finally
             {
@@ -79,11 +81,7 @@ namespace IsTakip
             {
                 Log.Fatal(ex, "Veritabanı hazırlanamadı. Uygulama başlatılamıyor.");
 
-                MessageBox.Show(
-                    "Veritabanı hazırlanamadı:\n" + ex.Message,
-                    "Başlatma Hatası",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
+                SupportService.HataGoster("Veritabanı hazırlanamadı. Uygulama başlatılamıyor.");
 
                 return false;
             }

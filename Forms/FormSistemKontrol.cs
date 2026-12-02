@@ -1,4 +1,4 @@
-using IsTakip.Services;
+﻿using IsTakip.Services;
 using Krypton.Toolkit;
 
 namespace IsTakip.Forms;
@@ -52,7 +52,7 @@ public partial class FormSistemKontrol : Form
         grid.Columns.Add(new DataGridViewTextBoxColumn
         {
             Name = "colKontrol",
-            HeaderText = "Kontrol",
+            HeaderText = DilService.Cevir("Kontrol"),
             DataPropertyName = nameof(KontrolSatiri.Baslik),
             FillWeight = 170
         });
@@ -60,7 +60,7 @@ public partial class FormSistemKontrol : Form
         grid.Columns.Add(new DataGridViewTextBoxColumn
         {
             Name = "colKategori",
-            HeaderText = "Kategori",
+            HeaderText = DilService.Cevir("Kategori"),
             DataPropertyName = nameof(KontrolSatiri.Kategori),
             FillWeight = 90
         });
@@ -68,7 +68,7 @@ public partial class FormSistemKontrol : Form
         grid.Columns.Add(new DataGridViewTextBoxColumn
         {
             Name = "colDurum",
-            HeaderText = "Durum",
+            HeaderText = DilService.Cevir("Durum"),
             DataPropertyName = nameof(KontrolSatiri.DurumMetni),
             FillWeight = 80
         });
@@ -76,7 +76,7 @@ public partial class FormSistemKontrol : Form
         grid.Columns.Add(new DataGridViewTextBoxColumn
         {
             Name = "colMesaj",
-            HeaderText = "Mesaj",
+            HeaderText = DilService.Cevir("Mesaj"),
             DataPropertyName = nameof(KontrolSatiri.Mesaj),
             FillWeight = 320
         });
@@ -123,8 +123,8 @@ public partial class FormSistemKontrol : Form
     {
         if (kryptonDataGridView1.CurrentRow?.DataBoundItem is not KontrolSatiri satir)
         {
-            lblDetayBaslik.Text = "Kontrol Detayı";
-            txtDetay.Text = "Ayrıntısını görmek için listeden bir kontrol seçin.";
+            lblDetayBaslik.Text = DilService.Cevir("Kontrol Detayı");
+            txtDetay.Text = DilService.Cevir("Ayrıntısını görmek için listeden bir kontrol seçin.");
             return;
         }
 
@@ -161,9 +161,9 @@ public partial class FormSistemKontrol : Form
         _calisiyor = true;
         btnKontrolleriBaslat.Enabled = false;
         btnRaporuYenile.Enabled = false;
-        lblOzet.Text = "Kontroller çalışıyor...";
+        lblOzet.Text = DilService.Cevir("Kontroller çalışıyor...");
         lblOzet.ForeColor = Color.FromArgb(75, 85, 99);
-        lblDurum.Text = "KONTROL EDİLİYOR";
+        lblDurum.Text = DilService.Cevir("KONTROL EDİLİYOR");
         lblDurum.ForeColor = Color.FromArgb(75, 85, 99);
         Application.DoEvents();
 
@@ -174,7 +174,7 @@ public partial class FormSistemKontrol : Form
         }
         catch (Exception ex)
         {
-            lblOzet.Text = "Kontroller çalıştırılamadı.";
+            lblOzet.Text = DilService.Cevir("Kontroller çalıştırılamadı.");
             lblOzet.ForeColor = Color.FromArgb(179, 38, 30);
             lblDurum.Text = "HATA";
             lblDurum.ForeColor = Color.FromArgb(179, 38, 30);
@@ -204,26 +204,28 @@ public partial class FormSistemKontrol : Form
         kryptonDataGridView1.DataSource = satirlar;
         kryptonDataGridView1.ClearSelection();
 
-        lblSonKontrol.Text = "Son kontrol: " + rapor.KontrolZamani.ToString("dd.MM.yyyy HH:mm:ss");
+        lblSonKontrol.Text = DilService.Cevir("Son kontrol:") + " " +
+            rapor.KontrolZamani.ToString("dd.MM.yyyy HH:mm:ss");
 
-        lblOzet.Text = $"Başarılı {rapor.BasariliSayisi}   ·   Uyarı {rapor.UyariSayisi}   ·   Hata {rapor.HataSayisi}";
+        lblOzet.Text = DilService.Cevir("Başarılı {0}   ·   Uyarı {1}   ·   Hata {2}",
+                rapor.BasariliSayisi, rapor.UyariSayisi, rapor.HataSayisi);
 
         switch (rapor.GenelDurum)
         {
             case KontrolDurumu.Hata:
-                lblDurum.Text = "KRİTİK";
+                lblDurum.Text = DilService.Cevir("KRİTİK");
                 lblDurum.ForeColor = Color.FromArgb(179, 38, 30);
                 lblOzet.ForeColor = Color.FromArgb(179, 38, 30);
                 pnlDurumStrip.StateCommon.Color1 = Color.FromArgb(179, 38, 30);
                 break;
             case KontrolDurumu.Uyari:
-                lblDurum.Text = "DİKKAT";
+                lblDurum.Text = DilService.Cevir("DİKKAT");
                 lblDurum.ForeColor = Color.FromArgb(163, 90, 0);
                 lblOzet.ForeColor = Color.FromArgb(163, 90, 0);
                 pnlDurumStrip.StateCommon.Color1 = Color.FromArgb(224, 164, 88);
                 break;
             default:
-                lblDurum.Text = "SAĞLIKLI";
+                lblDurum.Text = DilService.Cevir("SAĞLIKLI");
                 lblDurum.ForeColor = Color.FromArgb(30, 105, 75);
                 lblOzet.ForeColor = Color.FromArgb(30, 105, 75);
                 pnlDurumStrip.StateCommon.Color1 = Color.FromArgb(47, 107, 79);
@@ -248,10 +250,10 @@ public partial class FormSistemKontrol : Form
 
         public string DurumMetni => Durum switch
         {
-            KontrolDurumu.Basarili => "Başarılı",
-            KontrolDurumu.Uyari => "Uyarı",
-            KontrolDurumu.Hata => "Hata",
-            _ => "Bilgi"
+            KontrolDurumu.Basarili => DilService.Cevir("Başarılı"),
+            KontrolDurumu.Uyari => DilService.Cevir("Uyarı"),
+            KontrolDurumu.Hata => DilService.Cevir("Hata"),
+            _ => DilService.Cevir("Bilgi")
         };
     }
 }

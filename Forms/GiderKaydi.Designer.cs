@@ -76,7 +76,7 @@
             btnGelirKaydiUpdate.StatePressed.Border.Color1 = Color.Red;
             btnGelirKaydiUpdate.TabIndex = 24;
             btnGelirKaydiUpdate.Values.DropDownArrowColor = Color.Empty;
-            btnGelirKaydiUpdate.Values.Text = "Update";
+            btnGelirKaydiUpdate.Values.Text = "Güncelle";
             // 
             // comboOdemeTipi
             // 
@@ -145,8 +145,8 @@
             kryptonLabel8.Location = new Point(172, 68);
             kryptonLabel8.Margin = new Padding(4);
             kryptonLabel8.Name = "kryptonLabel8";
+            kryptonLabel8.AutoSize = true;
             kryptonLabel8.PaletteMode = Krypton.Toolkit.PaletteMode.SparklePurple;
-            kryptonLabel8.Size = new Size(213, 21);
             kryptonLabel8.StateCommon.LongText.Color1 = Color.White;
             kryptonLabel8.StateCommon.LongText.Color2 = Color.White;
             kryptonLabel8.StateCommon.ShortText.Color1 = Color.White;

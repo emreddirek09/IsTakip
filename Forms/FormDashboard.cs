@@ -36,7 +36,7 @@ public partial class FormDashboard : Form
         if (Disposing || IsDisposed)
             return;
 
-        using var loading = new FormLoading("Grafikler hazırlanıyor...");
+        using var loading = new FormLoading(DilService.Cevir("Grafikler hazırlanıyor..."));
         loading.Show(this);
         loading.Refresh();
 
@@ -49,7 +49,7 @@ public partial class FormDashboard : Form
         }
         catch (Exception ex)
         {
-            SupportService.HataGoster($"Grafikler yüklenirken hata oluştu: {ex.Message}");
+            SupportService.HataGoster("Grafikler yüklenirken hata oluştu.", ex);
         }
         finally
         {
@@ -73,7 +73,7 @@ public partial class FormDashboard : Form
 
         chart1.Series.Clear();
 
-        var seri = chart1.Series.Add("Günlük Gelir Kalemi");
+        var seri = chart1.Series.Add(DilService.Cevir("Günlük Gelir Kalemi"));
 
         seri.ChartType = SeriesChartType.SplineArea;
         seri.Color = Color.FromArgb(65, 38, 208, 170);
@@ -116,7 +116,7 @@ public partial class FormDashboard : Form
             }
 
             point.ToolTip =
-                $"{veri.date}\nGelir İşlemi: {veri.count}";
+                DilService.Cevir("{0}\nGelir İşlemi: {1}", veri.date, veri.count);
         }
 
         seri.IsValueShownAsLabel = true;
@@ -202,8 +202,8 @@ public partial class FormDashboard : Form
                 e.HitTestResult.PointIndex
             ];
 
-            e.Text = $"{point.AxisLabel}\n" +
-                     $"İşlem: {point.YValues[0]:0}";
+            e.Text = DilService.Cevir("{0}\nİşlem: {1}",
+                point.AxisLabel, point.YValues[0].ToString("0"));
         }
     }
 
@@ -220,14 +220,14 @@ public partial class FormDashboard : Form
         chart.Series.Clear();
 
         // Dikey çubuklar
-        var cubuk = chart.Series.Add("Gider Çizgileri");
+        var cubuk = chart.Series.Add(DilService.Cevir("Gider Çizgileri"));
         cubuk.ChartType = SeriesChartType.Column;
         cubuk.Color = Color.FromArgb(251, 113, 133);
         cubuk["PointWidth"] = "0.10";
         cubuk.IsVisibleInLegend = false;
 
         // Yuvarlak noktalar
-        var seri = chart.Series.Add("Günlük Gider Kalemi");
+        var seri = chart.Series.Add(DilService.Cevir("Günlük Gider Kalemi"));
         seri.ChartType = SeriesChartType.Point;
         seri.Color = Color.FromArgb(251, 113, 133);
 
@@ -251,7 +251,7 @@ public partial class FormDashboard : Form
             var point = seri.Points[index];
 
             point.ToolTip =
-                $"{veri.date}\nGider İşlemi: {veri.count}";
+                DilService.Cevir("{0}\nGider İşlemi: {1}", veri.date, veri.count);
 
             // Sadece sıfırdan büyük değerleri göster
             if (veri.count > 0)
@@ -383,7 +383,7 @@ public partial class FormDashboard : Form
         chartKar.ChartAreas.Add(area);
 
         // Seri
-        var seri = new Series("Haftalık Net Kâr");
+        var seri = new Series(DilService.Cevir("Haftalık Net Kâr"));
 
         seri.ChartType = SeriesChartType.Column;
         seri.ChartArea = "KarArea";
@@ -413,7 +413,7 @@ public partial class FormDashboard : Form
                 : Color.FromArgb(255, 99, 132);
 
             point.ToolTip =
-                $"{veri.date:dd.MM.yyyy}\nNet Kâr: {veri.netKar:N2}";
+                DilService.Cevir("{0}\nNet Kâr: {1}", veri.date.ToString("dd.MM.yyyy"), veri.netKar.ToString("N2"));
 
             // Sıfır değerlerinde etiket karmaşasını önle
             if (veri.netKar == 0)
@@ -516,7 +516,8 @@ public partial class FormDashboard : Form
         // Net kâr ve kâr marjı
         var altBaslik = new Title
         {
-            Text = $"Net Kâr: {ozet.NetKar:N2} ₺    |    Kâr Marjı: %{ozet.KarMarji:N1}",
+            Text = DilService.Cevir("Net Kâr: {0} ₺    |    Kâr Marjı: %{1}",
+                ozet.NetKar.ToString("N2"), ozet.KarMarji.ToString("N1")),
             Docking = Docking.Bottom,
             Font = new Font("Segoe UI", 10, FontStyle.Bold),
             ForeColor = ozet.NetKar >= 0

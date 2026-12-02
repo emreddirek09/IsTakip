@@ -42,7 +42,11 @@ namespace IsTakip
         {
             btnOncekiSayfa.Enabled = AktifSayfa > 1;
             btnSonrakiSayfa.Enabled = AktifSayfa < toplamSayfa;
-            lblToplamKayit.Text = $"Sayfa {AktifSayfa} / {toplamSayfa}   (Toplam {toplamKayit} kayıt)";
+            string sayfa = Services.DilService.Cevir("Sayfa");
+            string toplam = Services.DilService.Cevir("Toplam");
+            string kayit = Services.DilService.Cevir("kayıt");
+
+            lblToplamKayit.Text = $"{sayfa} {AktifSayfa} / {toplamSayfa}   ({toplam} {toplamKayit} {kayit})";
         }
         private async Task GetGiderOzetleri()
         {
@@ -93,8 +97,7 @@ namespace IsTakip
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
-
+                SupportService.HataGoster(DilService.Cevir("Gider kaydı işlemi sırasında bir hata oluştu."), ex);
             }
             finally
             {
@@ -118,8 +121,8 @@ namespace IsTakip
             kryptonDataGridView1.Columns.Add(new DataGridViewButtonColumn
             {
                 Name = "colSil",
-                HeaderText = "Sil",
-                Text = "Sil",
+                HeaderText = IsTakip.Services.DilService.Cevir("Kaldır"),
+                Text = IsTakip.Services.DilService.Cevir("Kaldır"),
                 UseColumnTextForButtonValue = true,
                 FillWeight = 20,
                 MinimumWidth = 55
@@ -128,7 +131,7 @@ namespace IsTakip
             kryptonDataGridView1.Columns.Add(new DataGridViewTextBoxColumn
             {
                 Name = "colId",
-                HeaderText = "ID",
+                HeaderText = DilService.Cevir("ID"),
                 DataPropertyName = "Id",
                 Visible = false
             });
@@ -136,7 +139,7 @@ namespace IsTakip
             kryptonDataGridView1.Columns.Add(new DataGridViewTextBoxColumn
             {
                 Name = "colTarih",
-                HeaderText = "Tarih",
+                HeaderText = DilService.Cevir("Tarih"),
                 DataPropertyName = "OlusturmaTarihi",
                 DefaultCellStyle = { Format = "dd.MM.yyyy HH:mm" },
                 FillWeight = 100
@@ -145,7 +148,7 @@ namespace IsTakip
             kryptonDataGridView1.Columns.Add(new DataGridViewTextBoxColumn
             {
                 Name = "colGiderTuru",
-                HeaderText = "Gider Türü",
+                HeaderText = DilService.Cevir("Gider Türü"),
                 DataPropertyName = "GiderKategoriName",
                 FillWeight = 100
             });
@@ -153,7 +156,7 @@ namespace IsTakip
             kryptonDataGridView1.Columns.Add(new DataGridViewTextBoxColumn
             {
                 Name = "colAciklama",
-                HeaderText = "Gider Açıklama",
+                HeaderText = DilService.Cevir("Gider Açıklama"),
                 DataPropertyName = "Aciklama",
                 FillWeight = 100
             });
@@ -161,15 +164,15 @@ namespace IsTakip
             kryptonDataGridView1.Columns.Add(new DataGridViewTextBoxColumn
             {
                 Name = "colOdemeYontemi",
-                HeaderText = "Ödeme Yöntemi",
-                DataPropertyName = "OdemeYöntemiName",
+                HeaderText = DilService.Cevir("Ödeme Yöntemi"),
+                DataPropertyName = nameof(GiderDto.OdemeYöntemiName),
                 FillWeight = 100
             });
 
             kryptonDataGridView1.Columns.Add(new DataGridViewTextBoxColumn
             {
                 Name = "colTutar",
-                HeaderText = "Tutar",
+                HeaderText = DilService.Cevir("Tutar"),
                 DataPropertyName = "Tutar",
                 DefaultCellStyle = { Format = "N2" },
                 FillWeight = 100
@@ -178,8 +181,8 @@ namespace IsTakip
             kryptonDataGridView1.Columns.Add(new DataGridViewButtonColumn
             {
                 Name = "colDuzenle",
-                HeaderText = "İşlem",
-                Text = "Düzenle",
+                HeaderText = IsTakip.Services.DilService.Cevir("İşlem"),
+                Text = IsTakip.Services.DilService.Cevir("Düzenle"),
                 UseColumnTextForButtonValue = true,
                 FillWeight = 100,
                 MinimumWidth = 85
@@ -200,14 +203,10 @@ namespace IsTakip
 
             if (sutunAdi == "colSil")
             {
-                var cevap = MessageBox.Show(
-                    "Bu gider kaydını silmek istediğinize emin misiniz?",
-                    "Kayıt Silme",
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Warning);
-
-                if (cevap != DialogResult.Yes)
+                if (!SupportService.SilmeOnayiVer(DilService.Cevir("Bu gider kaydını silmek istediğinize emin misiniz?")))
+                {
                     return;
+                }
 
                 _islemSuruyor = true;
 
@@ -218,13 +217,13 @@ namespace IsTakip
                     if (silindi)
                     {
                         await GetGiderOzetleri();
-                        SupportService.MesajGoster((true, "Gider kaydı başarıyla silindi."));
+                        SupportService.MesajGoster((true, DilService.Cevir("Gider kaydı başarıyla silindi.")));
 
                     }
                 }
                 catch (Exception ex)
                 {
-                    SupportService.MesajGoster((false, "Gider kaydı silinirken bir hata oluştu: " + ex.Message)); 
+                    SupportService.HataGoster(DilService.Cevir("Gider kaydı silinirken bir hata oluştu."), ex);
                 }
                 finally
                 {
@@ -258,7 +257,7 @@ namespace IsTakip
                 }
                 catch (Exception ex)
                 {
-                    SupportService.HataGoster("Gider kaydı düzenlenirken bir hata oluştu: " + ex.Message); 
+                    SupportService.HataGoster(DilService.Cevir("Gider kaydı düzenlenirken bir hata oluştu."), ex);
                 }
                 finally
                 {

@@ -1,4 +1,4 @@
-﻿ 
+﻿using IsTakip.Services;
 
 namespace IsTakip.Forms;
 
@@ -7,10 +7,12 @@ public partial class FormLoading : Form
     private ProgressBar progressBar1;
     private Label lblMesaj;
 
-    public FormLoading(string mesaj = "Veriler yükleniyor, lütfen bekleyin...")
+    public FormLoading(string? mesaj = null)
     {
         InitializeComponent();
-        BilesenleriOlustur(mesaj);
+
+        // Varsayılan metin aktif dile göre üretilir.
+        BilesenleriOlustur(mesaj ?? DilService.Cevir("Veriler yükleniyor, lütfen bekleyin..."));
     }
 
     private void BilesenleriOlustur(string mesaj)

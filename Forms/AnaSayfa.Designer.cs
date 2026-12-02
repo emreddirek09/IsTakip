@@ -25,6 +25,7 @@ namespace IsTakip
         private Krypton.Toolkit.KryptonButton btnIletisim;
         private Krypton.Toolkit.KryptonButton btnCikis;
         private Krypton.Toolkit.KryptonButton btnUser;
+        private Krypton.Toolkit.KryptonComboBox comboDil;
 
         private Krypton.Toolkit.KryptonLabel lblPageTitle;
         private Krypton.Toolkit.KryptonLabel lblPageSubtitle;
@@ -73,6 +74,7 @@ namespace IsTakip
             lblDate = new Krypton.Toolkit.KryptonLabel();
             lblUser = new Krypton.Toolkit.KryptonLabel();
             btnUser = new Krypton.Toolkit.KryptonButton();
+            comboDil = new Krypton.Toolkit.KryptonComboBox();
             headerBottomBorder = new Panel();
             ((System.ComponentModel.ISupportInitialize)sidebar).BeginInit();
             sidebar.SuspendLayout();
@@ -86,6 +88,7 @@ namespace IsTakip
             mainArea.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)header).BeginInit();
             header.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)comboDil).BeginInit();
             SuspendLayout();
             // 
             // sidebarTransition
@@ -353,6 +356,7 @@ namespace IsTakip
             header.Controls.Add(lblDate);
             header.Controls.Add(lblUser);
             header.Controls.Add(btnUser);
+            header.Controls.Add(comboDil);
             header.Controls.Add(headerBottomBorder);
             header.Dock = DockStyle.Top;
             header.Location = new Point(0, 0);
@@ -385,7 +389,7 @@ namespace IsTakip
             lblDate.Name = "lblDate";
             lblDate.Size = new Size(82, 20);
             lblDate.TabIndex = 2;
-            lblDate.Values.Text = "08 Eylül 2026";
+            lblDate.Values.Text = "";
             // 
             // lblUser
             // 
@@ -407,6 +411,17 @@ namespace IsTakip
             btnUser.Values.DropDownArrowColor = Color.Empty;
             btnUser.Values.Text = "●";
             btnUser.Click += btnUser_Click;
+            //
+            // comboDil
+            //
+            comboDil.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            comboDil.DropDownStyle = ComboBoxStyle.DropDownList;
+            comboDil.Location = new Point(940, 28);
+            comboDil.Name = "comboDil";
+            comboDil.Size = new Size(130, 22);
+            comboDil.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
+            comboDil.TabIndex = 5;
+            comboDil.SelectedIndexChanged += comboDil_SelectedIndexChanged;
             // 
             // headerBottomBorder
             // 
@@ -444,6 +459,7 @@ namespace IsTakip
             ((System.ComponentModel.ISupportInitialize)mainArea).EndInit();
             mainArea.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)header).EndInit();
+            ((System.ComponentModel.ISupportInitialize)comboDil).EndInit();
             header.ResumeLayout(false);
             header.PerformLayout();
             ResumeLayout(false);

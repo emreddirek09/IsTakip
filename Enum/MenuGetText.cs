@@ -11,7 +11,7 @@ public static class MenuGetText
     public const string Bilgisayarim = "💻 Bilgisayarım";
     public const string Iletisim = "☎ İletişim";
     public const string Ayarlar = "⚙ Ayarlar";
-    public const string Sistem = "🛠 Sistem Kontrol";
+    public const string Sistem = "🛠   Sistem Kontrol";
     public const string Cikis = "↪ Çıkış";
      
     public static List<Point> MenuLocations { get; } =

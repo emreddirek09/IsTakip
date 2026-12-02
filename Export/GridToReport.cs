@@ -1,5 +1,6 @@
 ﻿using System.Globalization;
 using ClosedXML.Excel;
+using IsTakip.Services;
 using QuestPDF.Fluent;
 using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;
@@ -59,7 +60,7 @@ public class GridToReport
         string dosyaYolu = GetDownloadsDosyaYolu($"{raporTuru}-{DateTime.Now:yyyyMMdd-HHmmss}.xlsx");
 
         using var workbook = new XLWorkbook();
-        var worksheet = workbook.Worksheets.Add("Veriler");
+        var worksheet = workbook.Worksheets.Add(DilService.Cevir("Veriler"));
          
         int satirNo = 1;
 
@@ -201,7 +202,7 @@ public class GridToReport
                     .AlignRight()
                     .Text(x =>
                     {
-                        x.Span("Sayfa ");
+                        x.Span(DilService.Cevir("Sayfa") + " ");
                         x.CurrentPageNumber();
                         x.Span(" / ");
                         x.TotalPages();

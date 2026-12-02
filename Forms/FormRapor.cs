@@ -18,7 +18,7 @@ public partial class FormRapor : Form
     private int _toplamSayfa = 1;
     private const int SayfaBasinaGosterim = 20;
     private bool _yukleniyor = false;
-    private string _raporTuru = "Gelir Raporları";
+    private string _raporTuru = DilService.Cevir("Gelir Raporları");
     private bool _gelirRaporu = true;
 
     public FormRapor()
@@ -52,8 +52,7 @@ public partial class FormRapor : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show("Filtre verileri yüklenirken hata oluştu:\n" + ex.Message,
-                "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            SupportService.HataGoster(DilService.Cevir("Filtre verileri yüklenirken hata oluştu."), ex);
         }
     }
 
@@ -76,8 +75,7 @@ public partial class FormRapor : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show("Filtre verileri yüklenirken hata oluştu:\n" + ex.Message,
-                "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            SupportService.HataGoster(DilService.Cevir("Filtre verileri yüklenirken hata oluştu."), ex);
         }
     }
 
@@ -105,7 +103,7 @@ public partial class FormRapor : Form
         grid.Columns.Add(new DataGridViewTextBoxColumn
         {
             Name = "colTarih",
-            HeaderText = "Tarih",
+            HeaderText = DilService.Cevir("Tarih"),
             DataPropertyName = "Tarih",
             DefaultCellStyle = { Format = "dd.MM.yyyy HH:mm" }
         });
@@ -113,49 +111,49 @@ public partial class FormRapor : Form
         grid.Columns.Add(new DataGridViewTextBoxColumn
         {
             Name = "colMusteri",
-            HeaderText = "Müşteri Adı",
+            HeaderText = DilService.Cevir("Müşteri Adı"),
             DataPropertyName = "MusteriAdi"
         });
 
         grid.Columns.Add(new DataGridViewTextBoxColumn
         {
             Name = "colMusteriTelefon",
-            HeaderText = "Müşteri Telefon",
+            HeaderText = DilService.Cevir("Müşteri Telefon"),
             DataPropertyName = "MusteriTelefon"
         });
 
         grid.Columns.Add(new DataGridViewTextBoxColumn
         {
             Name = "colGelirTuru",
-            HeaderText = "Gelir Türü",
+            HeaderText = DilService.Cevir("Gelir Türü"),
             DataPropertyName = "GelirTuru"
         });
 
         grid.Columns.Add(new DataGridViewTextBoxColumn
         {
             Name = "colPlaka",
-            HeaderText = "Plaka",
+            HeaderText = DilService.Cevir("Plaka"),
             DataPropertyName = "Plaka"
         });
 
         grid.Columns.Add(new DataGridViewTextBoxColumn
         {
             Name = "colIslem",
-            HeaderText = "Yapılan İşlem",
+            HeaderText = DilService.Cevir("Yapılan İşlem"),
             DataPropertyName = "YapilanIslem"
         });
 
         grid.Columns.Add(new DataGridViewTextBoxColumn
         {
             Name = "colOdeme",
-            HeaderText = "Ödeme Yöntemi",
+            HeaderText = DilService.Cevir("Ödeme Yöntemi"),
             DataPropertyName = "OdemeYontemi"
         });
 
         grid.Columns.Add(new DataGridViewTextBoxColumn
         {
             Name = "colTutar",
-            HeaderText = "Tutar",
+            HeaderText = DilService.Cevir("Tutar"),
             DataPropertyName = "Tutar",
             DefaultCellStyle = { Format = "N2", Alignment = DataGridViewContentAlignment.MiddleRight },
             FillWeight = 50
@@ -186,7 +184,7 @@ public partial class FormRapor : Form
         grid.Columns.Add(new DataGridViewTextBoxColumn
         {
             Name = "colTarih",
-            HeaderText = "Tarih",
+            HeaderText = DilService.Cevir("Tarih"),
             DataPropertyName = "OlusturmaTarihi",
             DefaultCellStyle = { Format = "dd.MM.yyyy HH:mm" }
         });
@@ -194,14 +192,14 @@ public partial class FormRapor : Form
         grid.Columns.Add(new DataGridViewTextBoxColumn
         {
             Name = "colGiderKategoriName",
-            HeaderText = "Gider Türü",
+            HeaderText = DilService.Cevir("Gider Türü"),
             DataPropertyName = "GiderKategoriName"
         });
 
         grid.Columns.Add(new DataGridViewTextBoxColumn
         {
             Name = "colGiderAciklama",
-            HeaderText = "Gider Açıklaması",
+            HeaderText = DilService.Cevir("Gider Açıklaması"),
             DataPropertyName = "Aciklama"
         });
 
@@ -209,14 +207,14 @@ public partial class FormRapor : Form
         grid.Columns.Add(new DataGridViewTextBoxColumn
         {
             Name = "colOdeme",
-            HeaderText = "Ödeme Yöntemi",
-            DataPropertyName = "OdemeYöntemiName"
+            HeaderText = DilService.Cevir("Ödeme Yöntemi"),
+            DataPropertyName = nameof(GiderDto.OdemeYöntemiName)
         });
 
         grid.Columns.Add(new DataGridViewTextBoxColumn
         {
             Name = "colTutar",
-            HeaderText = "Tutar",
+            HeaderText = DilService.Cevir("Tutar"),
             DataPropertyName = "Tutar",
             DefaultCellStyle = { Format = "N2", Alignment = DataGridViewContentAlignment.MiddleRight },
             FillWeight = 50
@@ -275,8 +273,7 @@ public partial class FormRapor : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show("Gelir listesi alınırken hata oluştu:\n" + ex.Message,
-                "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            SupportService.HataGoster(DilService.Cevir("Gelir listesi alınırken hata oluştu."), ex);
         }
         finally
         {
@@ -312,8 +309,7 @@ public partial class FormRapor : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show("Gider listesi alınırken hata oluştu:\n" + ex.Message,
-                "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            SupportService.HataGoster(DilService.Cevir("Gider listesi alınırken hata oluştu."), ex);
         }
         finally
         {
@@ -325,7 +321,11 @@ public partial class FormRapor : Form
     {
         btnOncekiSayfa.Enabled = _aktifSayfa > 1;
         btnSonrakiSayfa.Enabled = _aktifSayfa < _toplamSayfa;
-        lblSayfaBilgi.Text = $"Sayfa {_aktifSayfa} / {_toplamSayfa}   (Toplam {toplamKayit} kayıt)";
+        string sayfa = DilService.Cevir("Sayfa");
+        string toplam = DilService.Cevir("Toplam");
+        string kayit = DilService.Cevir("kayıt");
+
+        lblSayfaBilgi.Text = $"{sayfa} {_aktifSayfa} / {_toplamSayfa}   ({toplam} {toplamKayit} {kayit})";
     }
 
     /// <summary>
@@ -336,21 +336,26 @@ public partial class FormRapor : Form
     {
         try
         {
+            // Etiketler çevrilir; para birimi ve sayı biçimi aynı kalır.
+            string etToplam = DilService.Cevir("Toplam");
+            string etNakit = DilService.Cevir("Nakit");
+            string etKart = DilService.Cevir("Kart");
+
             if (_gelirRaporu)
             {
                 var (toplam, nakit, kart) = await _gelirService.GetGelirOzetAsync(FiltreOlustur());
-                lblOzet.Text = $"Toplam: {toplam:N2} ₺     Nakit: {nakit:N2} ₺     Kart: {kart:N2} ₺";
+                lblOzet.Text = $"{etToplam}: {toplam:N2} ₺     {etNakit}: {nakit:N2} ₺     {etKart}: {kart:N2} ₺";
             }
             else
             {
                 var (toplam, nakit, kart) = await _giderService.GetGiderOzetAsync(GiderFiltreOlustur());
-                lblOzet.Text = $"Toplam: {toplam:N2} ₺     Nakit: {nakit:N2} ₺     Kart: {kart:N2} ₺";
+                lblOzet.Text = $"{etToplam}: {toplam:N2} ₺     {etNakit}: {nakit:N2} ₺     {etKart}: {kart:N2} ₺";
             }
         }
         catch (Exception ex)
         {
-            Log.Error(ex, "Rapor özeti hesaplanamadı.");
-            lblOzet.Text = "Toplam hesaplanamadı.";
+            Log.Error(ex, DilService.Cevir("Rapor özeti hesaplanamadı."));
+            lblOzet.Text = DilService.Cevir("Toplam hesaplanamadı.");
         }
     }
 
@@ -445,17 +450,17 @@ public partial class FormRapor : Form
         {
             var (toplam, nakit, kart) = await _gelirService.GetGelirOzetAsync(FiltreOlustur());
 
-            tablo.Ozet.Add(("Toplam Gelir", $"{toplam:N2} ₺"));
-            tablo.Ozet.Add(("Nakit Gelir", $"{nakit:N2} ₺"));
-            tablo.Ozet.Add(("Kart Gelir", $"{kart:N2} ₺"));
+            tablo.Ozet.Add((DilService.Cevir("Toplam Gelir"), $"{toplam:N2} ₺"));
+            tablo.Ozet.Add((DilService.Cevir("Nakit Gelir"), $"{nakit:N2} ₺"));
+            tablo.Ozet.Add((DilService.Cevir("Kart Gelir"), $"{kart:N2} ₺"));
         }
         else
         {
             var (toplam, nakit, kart) = await _giderService.GetGiderOzetAsync(GiderFiltreOlustur());
 
-            tablo.Ozet.Add(("Toplam Gider", $"{toplam:N2} ₺"));
-            tablo.Ozet.Add(("Nakit Gider", $"{nakit:N2} ₺"));
-            tablo.Ozet.Add(("Kart Gider", $"{kart:N2} ₺"));
+            tablo.Ozet.Add((DilService.Cevir("Toplam Gider"), $"{toplam:N2} ₺"));
+            tablo.Ozet.Add((DilService.Cevir("Nakit Gider"), $"{nakit:N2} ₺"));
+            tablo.Ozet.Add((DilService.Cevir("Kart Gider"), $"{kart:N2} ₺"));
         }
 
         return tablo;
@@ -471,12 +476,12 @@ public partial class FormRapor : Form
 
         if (tablo.Satirlar.Count == 0)
         {
-            SupportService.HataGoster("Aktarılacak kayıt bulunamadı.");
+            SupportService.HataGoster(DilService.Cevir("Aktarılacak kayıt bulunamadı."));
             return;
         }
 
         btnToPdf.Enabled = false;
-        using var loading = new FormLoading("Rapor oluşturuluyor...");
+        using var loading = new FormLoading(DilService.Cevir("Rapor oluşturuluyor..."));
         loading.Show(this);
         loading.Refresh();
 
@@ -487,13 +492,13 @@ public partial class FormRapor : Form
             if (dosyaYolu != null)
             {
                 Log.Information("PDF raporu oluşturuldu: {DosyaYolu}", dosyaYolu);
-                SupportService.BilgiGoster($"PDF raporu oluşturuldu:\n{dosyaYolu}");
+                SupportService.BilgiGoster(DilService.Cevir("PDF raporu oluşturuldu:\n{0}", dosyaYolu));
             }
         }
         catch (Exception ex)
         {
             Log.Error(ex, "PDF raporu oluşturulamadı.");
-            SupportService.HataGoster("PDF raporu oluşturulamadı: " + ex.Message);
+            SupportService.HataGoster(DilService.Cevir("PDF raporu oluşturulamadı."), ex);
         }
         finally
         {
@@ -516,12 +521,12 @@ public partial class FormRapor : Form
 
         if (tablo.Satirlar.Count == 0)
         {
-            SupportService.HataGoster("Aktarılacak kayıt bulunamadı.");
+            SupportService.HataGoster(DilService.Cevir("Aktarılacak kayıt bulunamadı."));
             return;
         }
 
         btnExcel.Enabled = false;
-        using var loading = new FormLoading("Rapor oluşturuluyor...");
+        using var loading = new FormLoading(DilService.Cevir("Rapor oluşturuluyor..."));
         loading.Show(this);
         loading.Refresh();
 
@@ -531,14 +536,14 @@ public partial class FormRapor : Form
 
             if (dosyaYolu != null)
             {
-                Log.Information("Excel raporu oluşturuldu: {DosyaYolu}", dosyaYolu);
-                SupportService.BilgiGoster($"Excel raporu oluşturuldu:\n{dosyaYolu}");
+                Log.Information(DilService.Cevir("Excel raporu oluşturuldu: {DosyaYolu}"), dosyaYolu);
+                SupportService.BilgiGoster(DilService.Cevir("Excel raporu oluşturuldu:\n{0}", dosyaYolu));
             }
         }
         catch (Exception ex)
         {
-            Log.Error(ex, "Excel raporu oluşturulamadı.");
-            SupportService.HataGoster("Excel raporu oluşturulamadı: " + ex.Message);
+            Log.Error(ex, DilService.Cevir("Excel raporu oluşturulamadı."));
+            SupportService.HataGoster(DilService.Cevir("Excel raporu oluşturulamadı."), ex);
         }
         finally
         {

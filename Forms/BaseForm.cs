@@ -23,15 +23,17 @@ namespace IsTakip.Forms
                 "Resources",
                 "logo.ico"
             );
-             
+
             if (File.Exists(iconPath))
             {
                 this.Icon = new Icon(iconPath);
             }
             else
-            { 
+            {
                 System.Diagnostics.Debug.WriteLine($"İkon dosyası bulunamadı: {iconPath}");
             }
+             
+            Services.DilService.FormuCevir(this);
         }
     }
 }

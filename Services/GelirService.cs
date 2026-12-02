@@ -69,7 +69,7 @@ public class GelirService
                     MusteriTelefon = x.Musteri != null ? x.Musteri.MusteriTelefon.ToString() : "Müşteri telefonu bulunamadı",
                     GelirTuru = x.GelirTuru != null ? x.GelirTuru.GelirTuruName : "Gelir türü bulunamadı",
                     YapilanIslem = x.Gelir.YapılanIslem,
-                    OdemeYontemi = odeme != null ? odeme.OdemeTipiName : "Ödeme tipi bulunamadı",
+                    OdemeYontemi = odeme != null ? DilService.Cevir(odeme.OdemeTipiName) : "Ödeme tipi bulunamadı",
                     Plaka = x.Gelir.Plaka,
                     Tutar = x.Gelir.Tutar,
                     UserId = x.Gelir.UserId

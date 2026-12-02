@@ -32,8 +32,35 @@ namespace IsTakip
         // Çift tıklama koruması: kayıt isteği sürerken ikinci tıklama yok sayılır.
         private bool _islemSuruyor;
 
+        /// <summary>
+        /// Formda kaydedilmemiş kullanıcı girdisi var mı?
+        /// Dil değişiminde form yeniden oluşturulmadan önce çağrılır.
+        /// </summary>
+        public bool KaydedilmemisVeriVarMi()
+        {
+            // Düzenleme modunda alanlar önceden dolu olduğundan kayıp riski yoktur;
+            // yalnızca yeni kayıt ekranında uyarı gerekir.
+            if (DuzenlemeModu)
+            {
+                return false;
+            }
+
+            return !string.IsNullOrWhiteSpace(txtMüsteriAdi.Text)
+                || !string.IsNullOrWhiteSpace(txtMusteriTelefon.Text)
+                || !string.IsNullOrWhiteSpace(txtYapilanIslem.Text)
+                || !string.IsNullOrWhiteSpace(txtPlaka.Text)
+                || !string.IsNullOrWhiteSpace(txtTutar.Text)
+                || !string.IsNullOrWhiteSpace(txtMusteriAdres.Text)
+                || !string.IsNullOrWhiteSpace(txtMüsteriHakkinda.Text)
+                || comboGelirTuru.SelectedIndex >= 0
+                || comboOdemeTipi.SelectedIndex >= 0;
+        }
+
         private async void GelirKaydi_Load(object sender, EventArgs e)
         {
+            // Bu form modal açıldığı için BaseForm/OpenChildForm çevirisinden geçmez.
+            DilService.FormuCevir(this);
+
             comboGelirTuru.DataSource = await _parametre.GetAllGelirTurleri();
             comboGelirTuru.DisplayMember = nameof(GelirTuruDto.GelirTuruName);
             comboGelirTuru.ValueMember = nameof(GelirTuruDto.Id);
@@ -107,14 +134,14 @@ namespace IsTakip
             {
                 if (comboGelirTuru.SelectedItem is not GelirTuruDto gelirTuru)
                 {
-                    SupportService.MesajGoster((false, "Lütfen gelir türünü seçiniz."));
+                    SupportService.MesajGoster((false, DilService.Cevir("Lütfen gelir türünü seçiniz.")));
                     comboGelirTuru.Focus();
                     return;
                 }
 
                 if (string.IsNullOrWhiteSpace(txtYapilanIslem.Text))
                 {
-                    SupportService.MesajGoster((false, "Yapılan işlemi giriniz."));
+                    SupportService.MesajGoster((false, DilService.Cevir("Yapılan işlemi giriniz.")));
                     txtYapilanIslem.Focus();
                     return;
 
@@ -122,28 +149,28 @@ namespace IsTakip
 
                 if (comboOdemeTipi.SelectedItem is not OdemeTipiDto odeme)
                 {
-                    SupportService.MesajGoster((false, "Lütfen ödeme yöntemini seçiniz."));
+                    SupportService.MesajGoster((false, DilService.Cevir("Lütfen ödeme yöntemini seçiniz.")));
                     comboOdemeTipi.Focus();
                     return;
                 }
 
                 if (string.IsNullOrWhiteSpace(txtMüsteriAdi.Text))
                 {
-                    SupportService.MesajGoster((false, "Müşteri adını giriniz."));
+                    SupportService.MesajGoster((false, DilService.Cevir("Müşteri adını giriniz.")));
                     txtMüsteriAdi.Focus();
                     return;
                 }
 
                 if (!decimal.TryParse(txtTutar.Text, out decimal tutar))
                 {
-                    SupportService.MesajGoster((false, "Geçerli bir tutar giriniz."));
+                    SupportService.MesajGoster((false, DilService.Cevir("Geçerli bir tutar giriniz.")));
                     txtTutar.Focus();
                     return;
                 }
 
                 if (!long.TryParse(txtMusteriTelefon.Text, out long musteriTelefon))
                 {
-                    SupportService.MesajGoster((false, "Geçerli bir müşteri telefon numarası giriniz."));
+                    SupportService.MesajGoster((false, DilService.Cevir("Geçerli bir müşteri telefon numarası giriniz.")));
                     txtMusteriTelefon.Focus();
                     return;
                 }
@@ -178,7 +205,12 @@ namespace IsTakip
 
                 if (basarili)
                 {
-                    SupportService.MesajGoster((true, islem ? "Gelir kaydı başarıyla güncellendi." : "Gelir kaydı başarıyla eklendi."));
+                    string mesaj = islem
+                        ? DilService.Cevir("Gelir kaydı başarıyla güncellendi.")
+                        : DilService.Cevir("Gelir kaydı başarıyla eklendi.");
+
+                    SupportService.MesajGoster((true, mesaj));
+
                     if (islem)
                     {
                         this.Close();
@@ -186,13 +218,17 @@ namespace IsTakip
                 }
                 else
                 {
-                    SupportService.MesajGoster((false, islem ? "Gelir kaydı güncellenemedi." : "Gelir kaydı eklenemedi."));
-                     
+                    string mesaj = islem
+                        ? DilService.Cevir("Gelir kaydı güncellenemedi.")
+                        : DilService.Cevir("Gelir kaydı eklenemedi.");
+
+                    SupportService.MesajGoster((false, mesaj));
                 }
             }
             catch (Exception ex)
             {
-                SupportService.MesajGoster((false, $"Gelir kaydı eklenirken hata oluştu:\n{ex.Message}"));                 
+                SupportService.MesajGoster((false,
+                    DilService.Cevir("Gelir kaydı eklenirken hata oluştu:") + "\n" + ex.Message));
             }
             finally
             { 

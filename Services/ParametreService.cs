@@ -32,11 +32,20 @@ public class ParametreService
 
     public async Task<List<OdemeTipiDto>> GetAllOdemeTipleri()
     {
-        return await _odemeTipleri.Select(ot => new OdemeTipiDto
+        var liste = await _odemeTipleri.Select(ot => new OdemeTipiDto
         {
             Id = ot.OdemeTipiId,
             OdemeTipiName = ot.OdemeTipiName
         }).ToListAsync();
+
+        // "Seçiniz" gibi yer tutucu metinler veritabanında Türkçe tutulur;
+        // yalnızca gösterim sırasında aktif dile çevrilir (kayıt değişmez).
+        foreach (var dto in liste)
+        {
+            dto.OdemeTipiName = DilService.Cevir(dto.OdemeTipiName);
+        }
+
+        return liste;
     }
 
     public async Task<List<RoleDto>> GetAllRoles()
@@ -77,7 +86,7 @@ public class ParametreService
             .AnyAsync(k => k.GelirTuruName.ToLower() == ad.ToLower());
 
         if (varMi)
-            return (false, $"'{ad}' türü zaten kayıtlı.");
+            return (false, DilService.Cevir("'{0}' türü zaten kayıtlı.", ad));
 
         _gelirTurleri.Add(new GelirTuru { GelirTuruName = ad });
         await _context.SaveChangesAsync();
@@ -128,7 +137,7 @@ public class ParametreService
             .AnyAsync(k => k.GiderTuru.ToLower() == ad.ToLower());
 
         if (varMi)
-            return (false, $"'{ad}' kategorisi zaten kayıtlı.");
+            return (false, DilService.Cevir("'{0}' kategorisi zaten kayıtlı.", ad));
 
         _giderKategorileri.Add(new GiderKategori { GiderTuru = ad, IsActive = true });
         await _context.SaveChangesAsync();
@@ -149,8 +158,7 @@ public class ParametreService
         bool kullaniliyor = await _context.Giderler.AnyAsync(g => g.GiderKategoriId == id);
 
         if (kullaniliyor)
-            return (false, "Bu kategori gider kayıtlarında kullanıldığı için silinemez. " +
-                           "Bunun yerine pasifleştirin.");
+            return (false, "Bu kategori gider kayıtlarında kullanıldığı için silinemez. Bunun yerine pasifleştirin.");
 
         _giderKategorileri.Remove(kategori);
         await _context.SaveChangesAsync();

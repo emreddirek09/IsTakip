@@ -29,8 +29,26 @@ namespace IsTakip.Forms
         GiderService _giderService = new GiderService();
         private readonly GiderDto? _duzenlenecekKayit;
         private bool _islemSuruyor;
+
+        /// <summary>
+        /// Formda kaydedilmemiş kullanıcı girdisi var mı?
+        /// Dil değişiminde form yeniden oluşturulmadan önce çağrılır.
+        /// </summary>
+        public bool KaydedilmemisVeriVarMi()
+        {
+            if (_duzenlenecekKayit is not null)
+            {
+                return false;
+            }
+
+            return !string.IsNullOrWhiteSpace(txtGiderAciklama.Text)
+                || !string.IsNullOrWhiteSpace(txtTutar.Text);
+        }
+
         private async void GiderKaydi_Load(object sender, EventArgs e)
-        { 
+        {
+            // Bu form modal açıldığı için BaseForm/OpenChildForm çevirisinden geçmez.
+            DilService.FormuCevir(this);
 
             comboOdemeTipi.DataSource = await _parametre.GetAllOdemeTipleri();
             comboOdemeTipi.DisplayMember = nameof(OdemeTipiDto.OdemeTipiName);
@@ -84,28 +102,28 @@ namespace IsTakip.Forms
 
                 if (comboGiderTuru.SelectedItem is not GiderKategoriDto giderKategori)
                 {
-                    SupportService.MesajGoster((false, "Lütfen gider türünü seçiniz."));
+                    SupportService.MesajGoster((false, DilService.Cevir("Lütfen gider türünü seçiniz.")));
                     comboGiderTuru.Focus();
                     return;
                 }
 
                 if (comboOdemeTipi.SelectedItem is not OdemeTipiDto odeme)
                 {
-                    SupportService.MesajGoster((false, "Lütfen ödeme yöntemini seçiniz."));
+                    SupportService.MesajGoster((false, DilService.Cevir("Lütfen ödeme yöntemini seçiniz.")));
                     comboOdemeTipi.Focus();
                     return;
                 }
 
                 if (string.IsNullOrWhiteSpace(txtGiderAciklama.Text))
                 {
-                    SupportService.MesajGoster((false, "Gider açıklamasını giriniz."));
+                    SupportService.MesajGoster((false, DilService.Cevir("Gider açıklamasını giriniz.")));
                     txtGiderAciklama.Focus();
-                    return; 
+                    return;
                 }
 
                 if (!decimal.TryParse(txtTutar.Text, out decimal tutar))
                 {
-                    SupportService.MesajGoster((false, "Geçerli bir tutar giriniz."));
+                    SupportService.MesajGoster((false, DilService.Cevir("Geçerli bir tutar giriniz.")));
                     txtTutar.Focus();
                     return;
                 }
@@ -126,18 +144,26 @@ namespace IsTakip.Forms
                 if (islem)
                 {
                     sonuc = await _giderService.GiderEkle(dto);
-                    SupportService.MesajGoster((sonuc, sonuc ? "Gider kaydı başarıyla eklendi." : "Gider kaydı eklenemedi."));
+
+                    SupportService.MesajGoster((sonuc, sonuc
+                        ? DilService.Cevir("Gider kaydı başarıyla eklendi.")
+                        : DilService.Cevir("Gider kaydı eklenemedi.")));
+
                     this.Close();
                 }
                 else
                 {
                     sonuc = await _giderService.GiderGuncelle(dto);
-                    SupportService.MesajGoster((sonuc, sonuc ? "Gider kaydı başarıyla güncellendi." : "Gider kaydı güncellenemedi."));
-                } 
+
+                    SupportService.MesajGoster((sonuc, sonuc
+                        ? DilService.Cevir("Gider kaydı başarıyla güncellendi.")
+                        : DilService.Cevir("Gider kaydı güncellenemedi.")));
+                }
             }
             catch (Exception ex)
             {
-                SupportService.MesajGoster((false, $"Gider kaydı sırasında hata oluştu:\n{ex.Message}"));
+                SupportService.MesajGoster((false,
+                    DilService.Cevir("Gider kaydı sırasında hata oluştu:") + "\n" + ex.Message));
             }
             finally
             {

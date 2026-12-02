@@ -118,7 +118,7 @@ public class LisansKontrol
             }
 
             string formatli = $"{kalanSure.Days:D2}:{kalanSure.Hours:D2}:{kalanSure.Minutes:D2}";
-            return (false, $"Lisans kalan süre {formatli} mevcut.");
+            return (false, DilService.Cevir("Lisans kalan süre {0} mevcut.", formatli));
         }
         catch (Exception)
         {

@@ -4,6 +4,7 @@ using IsTakip.Forms;
 using IsTakip.Services;
 using Krypton.Toolkit;
 using Serilog;
+using System.Globalization;
 using System.Reflection;
 
 namespace IsTakip;
@@ -12,21 +13,20 @@ public partial class AnaForm : BaseForm
 {
     private Form _activeChildForm;
     private KryptonButton _activeMenuButton;
+     
+    private string _sayfaBasligi = string.Empty;
+    private string _sayfaAltBasligi = string.Empty;
+    private bool _dilSecimiIsleniyor;
 
     private bool _sidebarExpanded = true;
-
-    // Çıkışa iki kez basılınca formun iki kez kapanmasını engeller.
+     
     private bool _cikisSuruyor;
 
     private const int SidebarExpandedWidth = 250;
     private const int SidebarCollapsedWidth = 68;
-
-    // Daha az layout işlemi ve daha akıcı animasyon
+     
     private const int SidebarAnimationStep = 18;
-
-    // =========================================================
-    // COLORS
-    // =========================================================
+     
 
     private readonly Color SidebarBackground =
         Color.FromArgb(17, 24, 39);
@@ -55,33 +55,32 @@ public partial class AnaForm : BaseForm
     private readonly Color HeaderBorder =
         Color.FromArgb(229, 231, 235);
 
-    private int ButonIndex = 0;
-    // =========================================================
-    // CONSTRUCTOR
-    // =========================================================
-
+    private int ButonIndex = 0; 
     public AnaForm()
     {
         try
         {
             InitializeComponent();
+
+            // Menü metinleri çevrilmeden ÖNCE tasarım metinlerini kaydet.
+            // Aksi hâlde çevrilmiş metin "orijinal" sanılır ve çeviri tablosuna
+            // yanlış anahtar olarak yazılır.
+            DilService.FormuCevir(this);
+
             ConfigureRendering();
             ConfigureTheme();
             ConfigureMenuButtons();
             ConfigureHamburgerButton();
             Loglama.Baslat();
-            lblUser.Text = $"Hoş geldiniz, {KullaniciGorunenAd()}";
+            lblUser.Text = $"{DilService.Cevir("Hoş geldiniz")}, {KullaniciGorunenAd()}";
 
         }
         catch (Exception ex)
         {
-            SupportService.HataGoster($"Uygulama başlatılırken bir hata oluştu: {ex.Message}"); 
+            SupportService.HataGoster("Uygulama başlatılırken bir hata oluştu.", ex);
         }
 
-    }
-    // =========================================================
-    // FLICKER REDUCTION
-    // =========================================================
+    } 
 
     private void ConfigureRendering()
     {
@@ -120,15 +119,7 @@ public partial class AnaForm : BaseForm
             );
         }
     }
-
-    // =========================================================
-    // OTURUM
-    // =========================================================
-
-    /// <summary>
-    /// Oturumdaki kullanıcı adı. Oturum yoksa (ör. form doğrudan açıldıysa)
-    /// Windows kullanıcı adına düşer.
-    /// </summary>
+     
     private static string KullaniciGorunenAd()
     {
         if (!string.IsNullOrWhiteSpace(Oturum.GorunenAd))
@@ -148,10 +139,7 @@ public partial class AnaForm : BaseForm
 
         return null;
     }
-
-    // =========================================================
-    // LOAD
-    // =========================================================
+     
 
     private void AnaForm_Load(
         object sender,
@@ -159,77 +147,207 @@ public partial class AnaForm : BaseForm
     {
         lblDate.Text =
             DateTime.Now.ToString(
-                "dd MMMM yyyy, dddd"
+                "dd MMMM yyyy, dddd",
+                CultureInfo.GetCultureInfo(DilService.AktifDilKodu)
             );
 
+        DilSeciciDoldur();
         OpenGelir();
     }
+     
+    private void DilSeciciDoldur()
+    {
+        _dilSecimiIsleniyor = true;
 
-    // =========================================================
-    // THEME
-    // =========================================================
+        try
+        {
+            comboDil.DataSource = DilService.DilleriGetir().ToList();
+            comboDil.DisplayMember = nameof(Entities.Dil.Ad);
+            comboDil.ValueMember = nameof(Entities.Dil.Kod);
+            comboDil.SelectedValue = DilService.AktifDilKodu;
+        }
+        finally
+        {
+            _dilSecimiIsleniyor = false;
+        }
+    }
+
+    private void comboDil_SelectedIndexChanged(object? sender, EventArgs e)
+    {
+        if (_dilSecimiIsleniyor || comboDil.SelectedValue is not string kod)
+        {
+            return;
+        }
+
+        if (string.Equals(kod, DilService.AktifDilKodu, StringComparison.OrdinalIgnoreCase))
+        {
+            return;
+        }
+
+        if (!DilService.DilDegistir(kod))
+        {
+            SupportService.HataGoster( DilService.Cevir("Dil değiştirilemedi."));
+            return;
+        }
+         
+        UygulaDil();
+    }
+     
+    private void UygulaDil()
+    {
+        ConfigureMenuButtons();
+
+        if (_sidebarExpanded)
+        {
+            SetSidebarExpanded();
+        }
+        else
+        {
+            SetSidebarCollapsed();
+        }
+
+        lblUser.Text = $"{DilService.Cevir("Hoş geldiniz")}, {KullaniciGorunenAd()}";
+
+        lblDate.Text = DateTime.Now.ToString(
+            "dd MMMM yyyy, dddd",
+            CultureInfo.GetCultureInfo(DilService.AktifDilKodu));
+         
+        if (_activeChildForm is { IsDisposed: false } aktif)
+        {
+            // Kaydedilmemiş veri varsa kullanıcıya sor; veri kaybı sessizce olmasın.
+            if (!AltFormuYenidenOlusturabilirMi(aktif))
+            {
+                comboDil.SelectedValue = DilService.AktifDilKodu;
+                return;
+            }
+
+            Form? yeni = AltFormuYenidenOlustur(aktif);
+
+            if (yeni is not null)
+            {
+                string mevcutBaslik = _sayfaBasligi;
+                string mevcutAltBaslik = _sayfaAltBasligi;
+
+                // Eski form kapatılmazsa OpenChildForm "aynı tür zaten açık"
+                // diyerek yeni örneği atar ve metinler çevrilmez.
+                CloseActiveChildForm();
+
+                OpenChildForm(yeni);
+
+                SetPageTitle(mevcutBaslik, mevcutAltBaslik);
+                return;
+            }
+
+            DilService.FormuCevir(aktif);
+        }
+    }
+
+    /// <summary>
+    /// Açık formdaki kontrollerin türüne göre yeni bir örnek üretir.
+    /// Desteklenmeyen tür için null döner (mevcut örnek yalnızca çevrilir).
+    /// </summary>
+    private static Form? AltFormuYenidenOlustur(Form aktif)
+    {
+        return aktif switch
+        {
+            FormDashboard => new FormDashboard(),
+            FormRapor => new FormRapor(),
+            FormAyarlar => new FormAyarlar(),
+            FormGelİr => new FormGelİr(),
+            FormGilder => new FormGilder(),
+            FormBilgisayarım => new FormBilgisayarım(),
+            FormSistemKontrol => new FormSistemKontrol(),
+            FormIleitis => new FormIleitis(),
+            _ => null
+        };
+    }
+
+    /// <summary>
+    /// Formu yeniden oluşturmadan önce kaydedilmemiş veri olup olmadığını denetler.
+    /// Veri varsa kullanıcıya sorar; "Hayır" derse dil değişimi iptal edilir.
+    /// </summary>
+    private static bool AltFormuYenidenOlusturabilirMi(Form aktif)
+    {
+        if (!KaydedilmemisVeriVarMi(aktif))
+        {
+            return true;
+        }
+
+        return SupportService.OnayAl(
+            DilService.Cevir("Bu ekranda kaydedilmemiş bilgiler var.\nDil değiştirilirse ekran yeniden yüklenecek ve girilen bilgiler silinecek.\n\nDevam etmek istiyor musunuz?"),
+            DilService.Cevir("Kaydedilmemiş Veri"));
+    }
+
+    /// <summary>
+    /// Form içindeki giriş alanlarında doldurulmuş veri var mı?
+    /// Yalnızca kayıt formları denetlenir; liste/rapor ekranları veri tutmaz.
+    /// </summary>
+    private static bool KaydedilmemisVeriVarMi(Form form)
+    {
+        switch (form)
+        {
+            case GelirKaydi g:
+                return g.KaydedilmemisVeriVarMi();
+            case GiderKaydi g:
+                return g.KaydedilmemisVeriVarMi();
+            case FormAyarlar a:
+                return a.KaydedilmemisVeriVarMi();
+            default:
+                return false;
+        }
+    }
+     
 
     private void ConfigureTheme()
     {
         BackColor =
             PageBackground;
 
-        // Sidebar
-        sidebar.StateCommon.Color1 =
+         sidebar.StateCommon.Color1 =
             SidebarBackground;
 
         sidebar.StateCommon.Color2 =
             SidebarBackground;
 
-        // Logo panel
-        pnlLogoArea.StateCommon.Color1 =
+         pnlLogoArea.StateCommon.Color1 =
             SidebarBackground;
 
         pnlLogoArea.StateCommon.Color2 =
             SidebarBackground;
 
-        // Menu
-        pnlMenuArea.StateCommon.Color1 =
+         pnlMenuArea.StateCommon.Color1 =
             SidebarBackground;
 
         pnlMenuArea.StateCommon.Color2 =
             SidebarBackground;
-
-        // Bottom
+         
         pnlBottomArea.StateCommon.Color1 =
             SidebarBackground;
 
         pnlBottomArea.StateCommon.Color2 =
             SidebarBackground;
-
-        // Main area
+         
         mainArea.StateCommon.Color1 =
             PageBackground;
 
         mainArea.StateCommon.Color2 =
             PageBackground;
-
-        // Header
+         
         header.StateCommon.Color1 =
             Color.White;
 
         header.StateCommon.Color2 =
             Color.White;
-
-        // Content
+         
         contentHost.BackColor =
             PageBackground;
-
-        // Active line
+         
         pnlActiveIndicator.BackColor =
             AccentGreen;
-
-        // Logo
-
+         
 
         ConfigureHamburgerButton();
-
-        // Page title
+         
         lblPageTitle
             .StateCommon
             .ShortText
@@ -245,8 +363,7 @@ public partial class AnaForm : BaseForm
                 16F,
                 FontStyle.Bold
             );
-
-        // Subtitle
+         
         lblPageSubtitle
             .StateCommon
             .ShortText
@@ -262,8 +379,7 @@ public partial class AnaForm : BaseForm
                 9F,
                 FontStyle.Regular
             );
-
-        // Date
+         
         lblDate
             .StateCommon
             .ShortText
@@ -278,8 +394,7 @@ public partial class AnaForm : BaseForm
                 "Segoe UI",
                 9F
             );
-
-        // User
+         
         lblUser
             .StateCommon
             .ShortText
@@ -340,11 +455,7 @@ public partial class AnaForm : BaseForm
                 235
             );
     }
-
-    // =========================================================
-    // HAMBURGER
-    // =========================================================
-
+     
     private void ConfigureHamburgerButton()
     {
         Color backColor =
@@ -355,8 +466,7 @@ public partial class AnaForm : BaseForm
 
         btnHam.TabStop = false;
         btnHam.IsSelectable = false;
-
-        // NORMAL
+         
         btnHam.StateCommon.Back.Color1 = backColor;
         btnHam.StateCommon.Back.Color2 = backColor;
 
@@ -383,7 +493,7 @@ public partial class AnaForm : BaseForm
             PaletteRelativeAlign.Center;
 
 
-        // DEFAULT
+
         btnHam.OverrideDefault.Back.Color1 = backColor;
         btnHam.OverrideDefault.Back.Color2 = backColor;
 
@@ -394,7 +504,7 @@ public partial class AnaForm : BaseForm
             Color.White;
 
 
-        // MOUSE ÜZERİNDE
+
         btnHam.StateTracking.Back.Color1 = backColor;
         btnHam.StateTracking.Back.Color2 = backColor;
 
@@ -405,7 +515,7 @@ public partial class AnaForm : BaseForm
             Color.White;
 
 
-        // TIKLANDIĞINDA
+
         btnHam.StatePressed.Back.Color1 = backColor;
         btnHam.StatePressed.Back.Color2 = backColor;
 
@@ -415,12 +525,13 @@ public partial class AnaForm : BaseForm
         btnHam.StatePressed.Content.ShortText.Color1 =
             Color.White;
     }
-    // =========================================================
-    // MENU BUTTONS
-    // =========================================================
+
 
     private void ConfigureMenuButtons()
     {
+        // Metodun tekrar çağrılabilir olması için (dil değişimi) sayaç sıfırlanır.
+        ButonIndex = 0;
+
         ConfigureMenuButton(btnDashboard, MenuGetText.Dashboard);
         ConfigureMenuButton(btnGelir, MenuGetText.Gelir);
         ConfigureMenuButton(btnGider, MenuGetText.Gider);
@@ -436,10 +547,10 @@ public partial class AnaForm : BaseForm
         KryptonButton button,
         string text)
     {
-         
+        
         if (KullaniciRole() == RoleEnum.Staff.ToString() || KullaniciRole() == RoleEnum.Employe.ToString())
         {
-            switch (button.Text)
+            switch (text)
             {
                 case MenuGetText.Ayarlar:
                     button.Visible = false;
@@ -452,22 +563,23 @@ public partial class AnaForm : BaseForm
                     return;
                 case MenuGetText.Dashboard:
                     button.Visible = false;
-                    return;  
+                    return;
                 default:
                     break;
             }
         }
 
         button.Location = MenuGetText.MenuLocations[ButonIndex];
-        if (button.Text==MenuGetText.Cikis)
+        if (text == MenuGetText.Cikis)
         {
             button.Location = new Point(3, 0);
 
         }
         ButonIndex++;
 
+
         button.Text =
-            text;
+            DilService.Cevir(text);
 
         button.IsSelectable =
             false;
@@ -511,7 +623,7 @@ public partial class AnaForm : BaseForm
                 0
             );
 
-        // Default/focus durumunda beyazlama engellenir
+
         button.OverrideDefault.Back.Color1 =
             SidebarBackground;
 
@@ -524,7 +636,7 @@ public partial class AnaForm : BaseForm
         button.OverrideDefault.Content.ShortText.Color1 =
             MenuText;
 
-        // Hover
+
         button.StateTracking.Back.Color1 =
             SidebarHover;
 
@@ -537,7 +649,7 @@ public partial class AnaForm : BaseForm
         button.StateTracking.Content.ShortText.Color1 =
             Color.White;
 
-        // Pressed
+
         button.StatePressed.Back.Color1 =
             SidebarActive;
 
@@ -550,10 +662,7 @@ public partial class AnaForm : BaseForm
         button.StatePressed.Content.ShortText.Color1 =
             Color.White;
     }
-
-    // =========================================================
-    // ACTIVE MENU
-    // =========================================================
+     
 
     private void SelectMenuButton(
         KryptonButton button)
@@ -653,17 +762,12 @@ public partial class AnaForm : BaseForm
 
         button.StateTracking.Back.Color2 =
             SidebarHover;
-    }
-
-    // =========================================================
-    // SIDEBAR ANIMATION
-    // =========================================================
+    } 
 
     private void btnHam_Click(
         object sender,
         EventArgs e)
-    {
-        // Focus kesinlikle butonda kalmasın
+    { 
         ActiveControl =
             null;
 
@@ -765,14 +869,14 @@ EventArgs e)
     private void SetSidebarExpanded()
     {
 
-        btnDashboard.Text = MenuGetText.Dashboard;
-        btnGelir.Text = MenuGetText.Gelir;
-        btnGider.Text = MenuGetText.Gider;
-        btnRapor.Text = MenuGetText.Rapor;
-        btnIletisim.Text = MenuGetText.Iletisim;
-        btnAyarlar.Text = MenuGetText.Ayarlar;
-        btnBilgisayarım.Text = MenuGetText.Bilgisayarim;
-        btnCikis.Text = MenuGetText.Cikis;
+        btnDashboard.Text = DilService.Cevir(MenuGetText.Dashboard);
+        btnGelir.Text = DilService.Cevir(MenuGetText.Gelir);
+        btnGider.Text = DilService.Cevir(MenuGetText.Gider);
+        btnRapor.Text = DilService.Cevir(MenuGetText.Rapor);
+        btnIletisim.Text = DilService.Cevir(MenuGetText.Iletisim);
+        btnAyarlar.Text = DilService.Cevir(MenuGetText.Ayarlar);
+        btnBilgisayarım.Text = DilService.Cevir(MenuGetText.Bilgisayarim);
+        btnCikis.Text = DilService.Cevir(MenuGetText.Cikis);
 
         UpdateSidebarButtonWidths();
 
@@ -836,18 +940,13 @@ EventArgs e)
                 alignment;
         }
     }
-
-    // =========================================================
-    // CHILD FORM HOST
-    // =========================================================
-
+     
     private void OpenChildForm(
         Form childForm)
     {
         if (childForm == null)
             return;
-
-        // Aynı form zaten açıksa tekrar oluşturma
+         
         if (_activeChildForm != null &&
             !_activeChildForm.IsDisposed &&
             _activeChildForm.GetType() ==
@@ -897,6 +996,8 @@ EventArgs e)
             );
 
             childForm.Show();
+             
+            DilService.FormuCevir(childForm);
 
             childForm.BringToFront();
         }
@@ -947,27 +1048,21 @@ EventArgs e)
             _activeChildForm =
                 null;
         }
-    }
-
-    // =========================================================
-    // HEADER
-    // =========================================================
-
+    } 
     private void SetPageTitle(
         string title,
         string subtitle)
     {
+        _sayfaBasligi = title;
+        _sayfaAltBasligi = subtitle;
+
         lblPageTitle.Text =
-            title;
+            DilService.Cevir(title);
 
         lblPageSubtitle.Text =
-            subtitle;
+            DilService.Cevir(subtitle);
     }
-
-    // =========================================================
-    // DASHBOARD
-    // =========================================================
-
+     
     private void OpenDashboard()
     {
         SelectMenuButton(
@@ -1006,11 +1101,7 @@ EventArgs e)
     {
         OpenDashboard();
     }
-
-    // =========================================================
-    // GELİR
-    // =========================================================
-
+     
     private void btnGelir_Click(
         object sender,
         EventArgs e)
@@ -1027,11 +1118,7 @@ EventArgs e)
         OpenChildForm(
             new FormGelİr()
         );
-    }
-
-    // =========================================================
-    // GİDER
-    // =========================================================
+    } 
 
     private void btnGider_Click(
         object sender,
@@ -1050,10 +1137,7 @@ EventArgs e)
             new FormGilder()
         );
     }
-
-    // =========================================================
-    // RAPOR
-    // =========================================================
+     
 
     private void btnRapor_Click(
         object sender,
@@ -1071,10 +1155,7 @@ EventArgs e)
         OpenChildForm(
             new FormRapor()
         );
-    }
-    // =========================================================
-    // BİLGİSAYARIM
-    // =========================================================
+    } 
 
     private void btnBilgisayarım_Click(
         object sender,
@@ -1092,10 +1173,8 @@ EventArgs e)
         OpenChildForm(
             new FormBilgisayarım()
         );
-    }
-    // =========================================================
-    // Ayarlar
-    // =========================================================
+    } 
+
     private void btnAyarlar_Click(object sender, EventArgs e)
     {
         SelectMenuButton(
@@ -1112,10 +1191,7 @@ EventArgs e)
         );
 
     }
-
-    // =========================================================
-    // SİSTEM KONTROL
-    // =========================================================
+     
     private void btnSistemKontrol_Click(object sender, EventArgs e)
     {
         SelectMenuButton(
@@ -1131,10 +1207,7 @@ EventArgs e)
             new FormSistemKontrol()
         );
     }
-
-    // =========================================================
-    // İLETİŞİM
-    // =========================================================
+     
 
     private void btnIletisim_Click(
         object sender,
@@ -1153,10 +1226,7 @@ EventArgs e)
             new FormIleitis()
         );
     }
-
-    // =========================================================
-    // EXIT
-    // =========================================================
+     
 
     private void btnCikis_Click(
         object sender,
@@ -1185,10 +1255,7 @@ EventArgs e)
         CloseActiveChildForm();
         Close();
     }
-
-    // =========================================================
-    // FORM CLOSE
-    // =========================================================
+     
 
     protected override void OnFormClosed(
         FormClosedEventArgs e)
@@ -1225,11 +1292,6 @@ EventArgs e)
 
     private void logClose()
     {
-        Log.Information("Çıkış yapan kullanıcı: {KullaniciAdi} | Rol: {RolAdi}", Oturum.KullaniciAdi, Oturum.RolAdi);
-
-        // Not: Loglama.Kapat() burada çağrılmaz. Çıkış sonrası kullanıcı yeniden giriş
-        // yapabildiği için günlükleyici açık kalmalı; akış Program.Main'in finally
-        // bloğunda (uygulama tamamen kapanırken) tek seferlik yapılır.
+        Log.Information(DilService.Cevir("Çıkış yapan kullanıcı: {KullaniciAdi} | Rol: {RolAdi}"), Oturum.KullaniciAdi, Oturum.RolAdi);         
     }
-
 }

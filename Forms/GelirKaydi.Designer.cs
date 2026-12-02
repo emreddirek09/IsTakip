@@ -100,8 +100,8 @@
             kryptonLabel8.Location = new Point(172, 68);
             kryptonLabel8.Margin = new Padding(4);
             kryptonLabel8.Name = "kryptonLabel8";
+            kryptonLabel8.AutoSize = true;
             kryptonLabel8.PaletteMode = Krypton.Toolkit.PaletteMode.SparklePurple;
-            kryptonLabel8.Size = new Size(209, 21);
             kryptonLabel8.StateCommon.LongText.Color1 = Color.White;
             kryptonLabel8.StateCommon.LongText.Color2 = Color.White;
             kryptonLabel8.StateCommon.ShortText.Color1 = Color.White;
@@ -188,8 +188,8 @@
             kryptonLabel10.Location = new Point(251, 397);
             kryptonLabel10.Margin = new Padding(4);
             kryptonLabel10.Name = "kryptonLabel10";
+            kryptonLabel10.AutoSize = true;
             kryptonLabel10.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007BlueDarkMode;
-            kryptonLabel10.Size = new Size(139, 27);
             kryptonLabel10.StateCommon.LongText.Font = new Font("Arial", 9F, FontStyle.Bold, GraphicsUnit.Point, 162);
             kryptonLabel10.TabIndex = 25;
             kryptonLabel10.Values.Image = (Image)resources.GetObject("kryptonLabel10.Values.Image");

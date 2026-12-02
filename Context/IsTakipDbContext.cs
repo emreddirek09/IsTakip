@@ -17,6 +17,8 @@ public class IsTakipDbContext : DbContext
     public DbSet<Role> Roles { get; set; }
     public DbSet<UserRole> UserRoles { get; set; }
     public DbSet<Lisans> Lisanslar { get; set; }
+    public DbSet<Ceviri> Ceviriler { get; set; }
+    public DbSet<Dil> Diller { get; set; }
 
 
 
@@ -74,6 +76,32 @@ public class IsTakipDbContext : DbContext
         modelBuilder.Entity<OdemeTipi>()
             .HasIndex(o => o.OdemeTipiId)
             .IsUnique();
+         
+        modelBuilder.Entity<Ceviri>()
+            .HasKey(c => new { c.Anahtar, c.DilKodu });
+
+        modelBuilder.Entity<Ceviri>()
+            .Property(c => c.Anahtar)
+            .HasMaxLength(400);
+
+        modelBuilder.Entity<Ceviri>()
+            .Property(c => c.DilKodu)
+            .HasMaxLength(10);
+
+        modelBuilder.Entity<Ceviri>()
+            .Property(c => c.Metin)
+            .HasMaxLength(400);
+
+        modelBuilder.Entity<Dil>()
+            .HasKey(d => d.Kod);
+
+        modelBuilder.Entity<Dil>()
+            .Property(d => d.Kod)
+            .HasMaxLength(10);
+
+        modelBuilder.Entity<Dil>()
+            .Property(d => d.Ad)
+            .HasMaxLength(60);
 
         // Primary Keys
         modelBuilder.Entity<Gelir>()

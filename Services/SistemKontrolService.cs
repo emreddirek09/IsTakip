@@ -56,6 +56,9 @@ public sealed class SistemKontrolRaporu
 /// Sistem Kontrol Merkezi'nin veri kaynağı.
 /// Tüm kontroller gerçek veritabanı, dosya sistemi ve assembly bilgilerini okur;
 /// hiçbir kayıt oluşturmaz, değiştirmez veya silmez.
+///
+/// Kullanıcıya gösterilen tüm metinler DilService.Cevir üzerinden geçirilir;
+/// dinamik değerler {0}, {1} ... yer tutucularıyla verilir.
 /// </summary>
 public class SistemKontrolService
 {
@@ -66,20 +69,25 @@ public class SistemKontrolService
         Enum.RoleEnum.Employe.ToString()
     };
 
+    private static string Tr(string anahtar) => DilService.Cevir(anahtar);
+
     public async Task<SistemKontrolRaporu> KontrolleriCalistirAsync()
     {
         var rapor = new SistemKontrolRaporu();
 
-        await Ekle(rapor, "Veritabanı", SaglayiciKontrolu, "Sağlayıcı Yapılandırması");
-        await Ekle(rapor, "Veritabanı", BaglantiKontrolu, "Veritabanı Bağlantısı");
-        await Ekle(rapor, "Veritabanı", SqliteDosyaKontrolu, "SQLite Dosyası");
-        await Ekle(rapor, "Veritabanı", TabloKontrolu, "Tablolar");
-        await Ekle(rapor, "Veritabanı", MigrationKontrolu, "Migration Durumu");
-        await Ekle(rapor, "Veritabanı", VarsayilanKayitKontrolu, "Varsayılan Kayıtlar");
-        await Ekle(rapor, "Servis", GelirServisiKontrolu, "Gelir Servisi");
-        await Ekle(rapor, "Servis", GiderServisiKontrolu, "Gider Servisi");
-        await Ekle(rapor, "Servis", KullaniciRolKontrolu, "Kullanıcı / Rol İlişkileri");
-        await Ekle(rapor, "Servis", LisansKontrolu, "Lisans Durumu");
+        string veritabani = Tr("Veritabanı");
+        string servis = Tr("Servis");
+
+        await Ekle(rapor, veritabani, SaglayiciKontrolu, Tr("Sağlayıcı Yapılandırması"));
+        await Ekle(rapor, veritabani, BaglantiKontrolu, Tr("Veritabanı Bağlantısı"));
+        await Ekle(rapor, veritabani, SqliteDosyaKontrolu, Tr("SQLite Dosyası"));
+        await Ekle(rapor, veritabani, TabloKontrolu, Tr("Tablolar"));
+        await Ekle(rapor, veritabani, MigrationKontrolu, Tr("Migration Durumu"));
+        await Ekle(rapor, veritabani, VarsayilanKayitKontrolu, Tr("Varsayılan Kayıtlar"));
+        await Ekle(rapor, servis, GelirServisiKontrolu, Tr("Gelir Servisi"));
+        await Ekle(rapor, servis, GiderServisiKontrolu, Tr("Gider Servisi"));
+        await Ekle(rapor, servis, KullaniciRolKontrolu, Tr("Kullanıcı / Rol İlişkileri"));
+        await Ekle(rapor, servis, LisansKontrolu, Tr("Lisans Durumu"));
         Ekle(rapor, UygulamaKontrolu());
         Ekle(rapor, GunlukKontrolu());
 
@@ -108,7 +116,7 @@ public class SistemKontrolService
         catch (Exception ex)
         {
             rapor.Sonuclar.Add(KontrolSonucu.Hata(baslik, kategori,
-                "Kontrol çalıştırılamadı: " + ex.Message, ex.ToString()));
+                DilService.Cevir("Kontrol çalıştırılamadı: {0}", ex.Message), ex.ToString()));
         }
     }
 
@@ -126,9 +134,10 @@ public class SistemKontrolService
             : "appsettings.json → ConnectionStrings:IsTakipDb";
 
         return Task.FromResult(KontrolSonucu.Bilgi(
-            "Sağlayıcı Yapılandırması", "Veritabanı",
-            $"Aktif sağlayıcı: {ad}",
-            $"Sağlayıcı: {ad}\nHedef: {hedef}\nAyar anahtarı: {VeritabaniAyarlari.SaglayiciAnahtari}"));
+            Tr("Sağlayıcı Yapılandırması"), Tr("Veritabanı"),
+            DilService.Cevir("Aktif sağlayıcı: {0}", ad),
+            DilService.Cevir("Sağlayıcı: {0}\nHedef: {1}\nAyar anahtarı: {2}",
+                ad, hedef, VeritabaniAyarlari.SaglayiciAnahtari)));
     }
 
     private static async Task<KontrolSonucu> BaglantiKontrolu()
@@ -146,12 +155,14 @@ public class SistemKontrolService
               context.Database.GetDbConnection().Database;
 
         return baglandi
-            ? KontrolSonucu.Basarili("Veritabanı Bağlantısı", "Veritabanı",
-                $"Bağlantı kuruldu ({sw.ElapsedMilliseconds} ms)",
-                $"Hedef: {hedef}\nSağlayıcı: {VeritabaniAyarlari.Saglayici}\nSüre: {sw.ElapsedMilliseconds} ms")
-            : KontrolSonucu.Hata("Veritabanı Bağlantısı", "Veritabanı",
-                "Veritabanına bağlanılamadı.",
-                $"Hedef: {hedef}\nSağlayıcı: {VeritabaniAyarlari.Saglayici}");
+            ? KontrolSonucu.Basarili(Tr("Veritabanı Bağlantısı"), Tr("Veritabanı"),
+                DilService.Cevir("Bağlantı kuruldu ({0} ms)", sw.ElapsedMilliseconds),
+                DilService.Cevir("Hedef: {0}\nSağlayıcı: {1}\nSüre: {2} ms",
+                    hedef, VeritabaniAyarlari.Saglayici, sw.ElapsedMilliseconds))
+            : KontrolSonucu.Hata(Tr("Veritabanı Bağlantısı"), Tr("Veritabanı"),
+                Tr("Veritabanına bağlanılamadı."),
+                DilService.Cevir("Hedef: {0}\nSağlayıcı: {1}",
+                    hedef, VeritabaniAyarlari.Saglayici));
     }
 
     private static Task<KontrolSonucu> SqliteDosyaKontrolu()
@@ -159,9 +170,9 @@ public class SistemKontrolService
         if (!VeritabaniAyarlari.SqliteMi)
         {
             return Task.FromResult(KontrolSonucu.Bilgi(
-                "SQLite Dosyası", "Veritabanı",
-                "SQLite kullanılmıyor.",
-                $"Aktif sağlayıcı: {VeritabaniAyarlari.Saglayici}"));
+                Tr("SQLite Dosyası"), Tr("Veritabanı"),
+                Tr("SQLite kullanılmıyor."),
+                DilService.Cevir("Aktif sağlayıcı: {0}", VeritabaniAyarlari.Saglayici)));
         }
 
         string yol = VeritabaniAyarlari.DosyaYolu;
@@ -171,9 +182,9 @@ public class SistemKontrolService
         if (!File.Exists(yol))
         {
             return Task.FromResult(KontrolSonucu.Hata(
-                "SQLite Dosyası", "Veritabanı",
-                "Veritabanı dosyası bulunamadı.",
-                $"Beklenen yol: {yol}"));
+                Tr("SQLite Dosyası"), Tr("Veritabanı"),
+                Tr("Veritabanı dosyası bulunamadı."),
+                DilService.Cevir("Beklenen yol: {0}", yol)));
         }
 
         var bilgi = new FileInfo(yol);
@@ -185,12 +196,12 @@ public class SistemKontrolService
         try
         {
             using var stream = new FileStream(yol, FileMode.Open, FileAccess.ReadWrite, FileShare.ReadWrite);
-            erisim = "Dosya okuma/yazma erişimi doğrulandı.";
+            erisim = Tr("Dosya okuma/yazma erişimi doğrulandı.");
             durum = KontrolDurumu.Basarili;
         }
         catch (Exception ex)
         {
-            erisim = "Dosya erişimi başarısız: " + ex.Message;
+            erisim = DilService.Cevir("Dosya erişimi başarısız: {0}", ex.Message);
             durum = KontrolDurumu.Hata;
         }
 
@@ -198,25 +209,26 @@ public class SistemKontrolService
         if (durum == KontrolDurumu.Basarili && walBoyut > bilgi.Length)
         {
             durum = KontrolDurumu.Uyari;
-            erisim += "\nWAL dosyası ana dosyadan büyük; yedek alırken .db-wal ve .db-shm dosyalarını da kopyalayın.";
+            erisim += "\n" + Tr("WAL dosyası ana dosyadan büyük; yedek alırken .db-wal ve .db-shm dosyalarını da kopyalayın.");
         }
 
-        string detay =
-            $"Dosya: {yol}\n" +
-            $"Boyut: {bilgi.Length / 1024.0:0.0} KB\n" +
-            $"Son değişiklik: {bilgi.LastWriteTime:dd.MM.yyyy HH:mm:ss}\n" +
-            $"WAL boyutu: {walBoyut / 1024.0:0.0} KB\n" +
-            $"SHM: {(File.Exists(shm) ? "var" : "yok")}\n" +
-            erisim;
+        string detay = DilService.Cevir(
+            "Dosya: {0}\nBoyut: {1} KB\nSon değişiklik: {2}\nWAL boyutu: {3} KB\nSHM: {4}\n{5}",
+            yol,
+            (bilgi.Length / 1024.0).ToString("0.0"),
+            bilgi.LastWriteTime.ToString("dd.MM.yyyy HH:mm:ss"),
+            (walBoyut / 1024.0).ToString("0.0"),
+            Tr(File.Exists(shm) ? "var" : "yok"),
+            erisim);
 
         string mesaj = durum == KontrolDurumu.Basarili
-            ? $"Dosya erişilebilir ({bilgi.Length / 1024.0:0.0} KB)"
-            : "Dosya erişilebilir ancak dikkat edilmesi gereken durum var.";
+            ? DilService.Cevir("Dosya erişilebilir ({0} KB)", (bilgi.Length / 1024.0).ToString("0.0"))
+            : Tr("Dosya erişilebilir ancak dikkat edilmesi gereken durum var.");
 
         return Task.FromResult(new KontrolSonucu
         {
-            Baslik = "SQLite Dosyası",
-            Kategori = "Veritabanı",
+            Baslik = Tr("SQLite Dosyası"),
+            Kategori = Tr("Veritabanı"),
             Durum = durum,
             Mesaj = mesaj,
             Detay = detay
@@ -242,22 +254,23 @@ public class SistemKontrolService
             .Where(ad => !ad.StartsWith("sqlite_", StringComparison.OrdinalIgnoreCase))
             .ToList();
 
-        string detay =
-            $"Beklenen tablo: {beklenen.Count}\n" +
-            $"Mevcut tablo: {mevcut.Count}\n" +
-            $"Eksik: {(eksik.Count == 0 ? "yok" : string.Join(", ", eksik))}\n" +
-            $"Model dışı: {(fazla.Count == 0 ? "yok" : string.Join(", ", fazla))}";
+        string detay = DilService.Cevir(
+            "Beklenen tablo: {0}\nMevcut tablo: {1}\nEksik: {2}\nModel dışı: {3}",
+            beklenen.Count,
+            mevcut.Count,
+            eksik.Count == 0 ? Tr("yok") : string.Join(", ", eksik),
+            fazla.Count == 0 ? Tr("yok") : string.Join(", ", fazla));
 
         if (eksik.Count > 0)
-            return KontrolSonucu.Hata("Tablolar", "Veritabanı",
-                $"{eksik.Count} tablo eksik: {string.Join(", ", eksik)}", detay);
+            return KontrolSonucu.Hata(Tr("Tablolar"), Tr("Veritabanı"),
+                DilService.Cevir("{0} tablo eksik: {1}", eksik.Count, string.Join(", ", eksik)), detay);
 
         if (fazla.Count > 0)
-            return KontrolSonucu.Uyari("Tablolar", "Veritabanı",
-                $"{fazla.Count} model dışı tablo var: {string.Join(", ", fazla)}", detay);
+            return KontrolSonucu.Uyari(Tr("Tablolar"), Tr("Veritabanı"),
+                DilService.Cevir("{0} model dışı tablo var: {1}", fazla.Count, string.Join(", ", fazla)), detay);
 
-        return KontrolSonucu.Basarili("Tablolar", "Veritabanı",
-            $"Tüm tablolar mevcut ({mevcut.Count})", detay);
+        return KontrolSonucu.Basarili(Tr("Tablolar"), Tr("Veritabanı"),
+            DilService.Cevir("Tüm tablolar mevcut ({0})", mevcut.Count), detay);
     }
 
     private static async Task<List<string>> MevcutTablolarAsync(IsTakipDbContext context)
@@ -293,24 +306,24 @@ public class SistemKontrolService
         var bekleyen = context.Database.GetPendingMigrations().ToList();
 
         string detay =
-            $"Uygulanmış migration tanımı: {migrationlar.Count}\n" +
-            $"Bekleyen migration: {bekleyen.Count}" +
+            DilService.Cevir("Uygulanmış migration tanımı: {0}\nBekleyen migration: {1}",
+                migrationlar.Count, bekleyen.Count) +
             (bekleyen.Count > 0 ? "\n" + string.Join("\n", bekleyen) : string.Empty);
 
         if (migrationlar.Count == 0)
         {
-            return KontrolSonucu.Uyari("Migration Durumu", "Veritabanı",
-                "Migration tanımı yok; şema EnsureCreated ile oluşturuluyor.", detay);
+            return KontrolSonucu.Uyari(Tr("Migration Durumu"), Tr("Veritabanı"),
+                Tr("Migration tanımı yok; şema EnsureCreated ile oluşturuluyor."), detay);
         }
 
         if (bekleyen.Count > 0)
         {
-            return KontrolSonucu.Hata("Migration Durumu", "Veritabanı",
-                $"{bekleyen.Count} migration uygulanmamış.", detay);
+            return KontrolSonucu.Hata(Tr("Migration Durumu"), Tr("Veritabanı"),
+                DilService.Cevir("{0} migration uygulanmamış.", bekleyen.Count), detay);
         }
 
-        return KontrolSonucu.Basarili("Migration Durumu", "Veritabanı",
-            "Tüm migration'lar uygulanmış.", detay);
+        return KontrolSonucu.Basarili(Tr("Migration Durumu"), Tr("Veritabanı"),
+            Tr("Tüm migration'lar uygulanmış."), detay);
     }
 
     private static async Task<KontrolSonucu> VarsayilanKayitKontrolu()
@@ -326,29 +339,26 @@ public class SistemKontrolService
         var eksikRoller = BeklenenRoller.Except(roller).ToList();
         var uyarilar = new List<string>();
 
-        if (eksikRoller.Count > 0) uyarilar.Add("Eksik rol: " + string.Join(", ", eksikRoller));
-        if (odemeTipi == 0) uyarilar.Add("Ödeme tipi tanımlı değil.");
-        if (kullanici == 0) uyarilar.Add("Kullanıcı yok.");
-        if (gelirTuru == 0) uyarilar.Add("Gelir türü tanımlı değil.");
-        if (giderKategori == 0) uyarilar.Add("Gider kategorisi tanımlı değil.");
+        if (eksikRoller.Count > 0) uyarilar.Add(DilService.Cevir("Eksik rol: {0}", string.Join(", ", eksikRoller)));
+        if (odemeTipi == 0) uyarilar.Add(Tr("Ödeme tipi tanımlı değil."));
+        if (kullanici == 0) uyarilar.Add(Tr("Kullanıcı yok."));
+        if (gelirTuru == 0) uyarilar.Add(Tr("Gelir türü tanımlı değil."));
+        if (giderKategori == 0) uyarilar.Add(Tr("Gider kategorisi tanımlı değil."));
 
-        string detay =
-            $"Roller: {string.Join(", ", roller)}\n" +
-            $"Kullanıcı: {kullanici}\n" +
-            $"Ödeme tipi: {odemeTipi}\n" +
-            $"Gelir türü: {gelirTuru}\n" +
-            $"Gider kategorisi: {giderKategori}";
+        string detay = DilService.Cevir(
+            "Roller: {0}\nKullanıcı: {1}\nÖdeme tipi: {2}\nGelir türü: {3}\nGider kategorisi: {4}",
+            string.Join(", ", roller), kullanici, odemeTipi, gelirTuru, giderKategori);
 
         if (eksikRoller.Count > 0 || kullanici == 0)
-            return KontrolSonucu.Hata("Varsayılan Kayıtlar", "Veritabanı",
+            return KontrolSonucu.Hata(Tr("Varsayılan Kayıtlar"), Tr("Veritabanı"),
                 string.Join(" · ", uyarilar), detay);
 
         if (uyarilar.Count > 0)
-            return KontrolSonucu.Uyari("Varsayılan Kayıtlar", "Veritabanı",
+            return KontrolSonucu.Uyari(Tr("Varsayılan Kayıtlar"), Tr("Veritabanı"),
                 string.Join(" · ", uyarilar), detay);
 
-        return KontrolSonucu.Basarili("Varsayılan Kayıtlar", "Veritabanı",
-            "Roller ve temel tanımlar tam.", detay);
+        return KontrolSonucu.Basarili(Tr("Varsayılan Kayıtlar"), Tr("Veritabanı"),
+            Tr("Roller ve temel tanımlar tam."), detay);
     }
 
     // =========================================================
@@ -362,9 +372,9 @@ public class SistemKontrolService
         int adet = await context.Gelirler.CountAsync();
         decimal toplam = await new GelirService().TumGelir();
 
-        return KontrolSonucu.Basarili("Gelir Servisi", "Servis",
-            $"Çalışıyor · {adet} kayıt",
-            $"Gelir kaydı: {adet}\nToplam tutar: {toplam:N2} ₺");
+        return KontrolSonucu.Basarili(Tr("Gelir Servisi"), Tr("Servis"),
+            DilService.Cevir("Çalışıyor · {0} kayıt", adet),
+            DilService.Cevir("Gelir kaydı: {0}\nToplam tutar: {1} ₺", adet, toplam.ToString("N2")));
     }
 
     private static async Task<KontrolSonucu> GiderServisiKontrolu()
@@ -374,9 +384,9 @@ public class SistemKontrolService
         int adet = await context.Giderler.CountAsync();
         decimal toplam = await new GiderService().GetTotalGider();
 
-        return KontrolSonucu.Basarili("Gider Servisi", "Servis",
-            $"Çalışıyor · {adet} kayıt",
-            $"Gider kaydı: {adet}\nToplam tutar: {toplam:N2} ₺");
+        return KontrolSonucu.Basarili(Tr("Gider Servisi"), Tr("Servis"),
+            DilService.Cevir("Çalışıyor · {0} kayıt", adet),
+            DilService.Cevir("Gider kaydı: {0}\nToplam tutar: {1} ₺", adet, toplam.ToString("N2")));
     }
 
     private static async Task<KontrolSonucu> KullaniciRolKontrolu()
@@ -398,23 +408,25 @@ public class SistemKontrolService
             .Select(r => r.RoleName)
             .ToListAsync();
 
-        string detay =
-            $"Kullanıcı: {kullanici} (aktif {aktif})\n" +
-            $"Rol: {rol}\n" +
-            $"Rol ataması: {atama}\n" +
-            $"Rolsüz kullanıcı: {(rolsuz.Count == 0 ? "yok" : string.Join(", ", rolsuz))}\n" +
-            $"Kullanılmayan rol: {(kullanilmayan.Count == 0 ? "yok" : string.Join(", ", kullanilmayan))}";
+        string detay = DilService.Cevir(
+            "Kullanıcı: {0} (aktif {1})\nRol: {2}\nRol ataması: {3}\nRolsüz kullanıcı: {4}\nKullanılmayan rol: {5}",
+            kullanici,
+            aktif,
+            rol,
+            atama,
+            rolsuz.Count == 0 ? Tr("yok") : string.Join(", ", rolsuz),
+            kullanilmayan.Count == 0 ? Tr("yok") : string.Join(", ", kullanilmayan));
 
         if (rolsuz.Count > 0)
-            return KontrolSonucu.Hata("Kullanıcı / Rol İlişkileri", "Servis",
-                $"{rolsuz.Count} kullanıcının rolü yok.", detay);
+            return KontrolSonucu.Hata(Tr("Kullanıcı / Rol İlişkileri"), Tr("Servis"),
+                DilService.Cevir("{0} kullanıcının rolü yok.", rolsuz.Count), detay);
 
         if (kullanilmayan.Count > 0)
-            return KontrolSonucu.Uyari("Kullanıcı / Rol İlişkileri", "Servis",
-                $"{kullanilmayan.Count} rol hiçbir kullanıcıya atanmamış.", detay);
+            return KontrolSonucu.Uyari(Tr("Kullanıcı / Rol İlişkileri"), Tr("Servis"),
+                DilService.Cevir("{0} rol hiçbir kullanıcıya atanmamış.", kullanilmayan.Count), detay);
 
-        return KontrolSonucu.Basarili("Kullanıcı / Rol İlişkileri", "Servis",
-            $"{kullanici} kullanıcı, {rol} rol tutarlı.", detay);
+        return KontrolSonucu.Basarili(Tr("Kullanıcı / Rol İlişkileri"), Tr("Servis"),
+            DilService.Cevir("{0} kullanıcı, {1} rol tutarlı.", kullanici, rol), detay);
     }
 
     private static async Task<KontrolSonucu> LisansKontrolu()
@@ -424,28 +436,31 @@ public class SistemKontrolService
         var lisans = await context.Lisanslar.FirstOrDefaultAsync();
 
         if (lisans == null)
-            return KontrolSonucu.Hata("Lisans Durumu", "Servis",
-                "Lisans kaydı bulunamadı.", "Lisanslar tablosu boş.");
+            return KontrolSonucu.Hata(Tr("Lisans Durumu"), Tr("Servis"),
+                Tr("Lisans kaydı bulunamadı."), Tr("Lisanslar tablosu boş."));
 
         int kalanGun = (lisans.ExpirationDate.Date - DateTime.Today).Days;
 
-        string detay =
-            $"Lisans anahtarı: {lisans.LisansKey}\n" +
-            $"Aktif: {(lisans.IsActive ? "evet" : "hayır")}\n" +
-            $"Bitiş: {lisans.ExpirationDate:dd.MM.yyyy HH:mm}\n" +
-            $"Kalan gün: {kalanGun}\n" +
-            $"Oluşturma: {lisans.CreatedDate:dd.MM.yyyy HH:mm}";
+        string detay = DilService.Cevir(
+            "Lisans anahtarı: {0}\nAktif: {1}\nBitiş: {2}\nKalan gün: {3}\nOluşturma: {4}",
+            lisans.LisansKey,
+            Tr(lisans.IsActive ? "evet" : "hayır"),
+            lisans.ExpirationDate.ToString("dd.MM.yyyy HH:mm"),
+            kalanGun,
+            lisans.CreatedDate.ToString("dd.MM.yyyy HH:mm"));
 
         if (!lisans.IsActive)
-            return KontrolSonucu.Hata("Lisans Durumu", "Servis", "Lisans pasif.", detay);
+            return KontrolSonucu.Hata(Tr("Lisans Durumu"), Tr("Servis"), Tr("Lisans pasif."), detay);
 
         if (kalanGun < 0)
-            return KontrolSonucu.Hata("Lisans Durumu", "Servis", "Lisans süresi dolmuş.", detay);
+            return KontrolSonucu.Hata(Tr("Lisans Durumu"), Tr("Servis"), Tr("Lisans süresi dolmuş."), detay);
 
         if (kalanGun <= 30)
-            return KontrolSonucu.Uyari("Lisans Durumu", "Servis", $"Lisansın bitmesine {kalanGun} gün kaldı.", detay);
+            return KontrolSonucu.Uyari(Tr("Lisans Durumu"), Tr("Servis"),
+                DilService.Cevir("Lisansın bitmesine {0} gün kaldı.", kalanGun), detay);
 
-        return KontrolSonucu.Basarili("Lisans Durumu", "Servis", $"Lisans geçerli ({kalanGun} gün).", detay);
+        return KontrolSonucu.Basarili(Tr("Lisans Durumu"), Tr("Servis"),
+            DilService.Cevir("Lisans geçerli ({0} gün).", kalanGun), detay);
     }
 
     // =========================================================
@@ -468,7 +483,7 @@ public class SistemKontrolService
         var uyarilar = new List<string>();
 
         if (dosya == null || !dosya.Exists)
-            uyarilar.Add("Assembly dosyası diskte bulunamadı (tek dosya yayını olabilir).");
+            uyarilar.Add(Tr("Assembly dosyası diskte bulunamadı (tek dosya yayını olabilir)."));
 
         bool appDataYazilabilir;
         try
@@ -482,30 +497,36 @@ public class SistemKontrolService
         catch (Exception ex)
         {
             appDataYazilabilir = false;
-            sorunlar.Add("Veri klasörüne yazılamıyor: " + ex.Message);
+            sorunlar.Add(DilService.Cevir("Veri klasörüne yazılamıyor: {0}", ex.Message));
         }
 
-        string detay =
-            $"Sürüm: {assembly.GetName().Version}\n" +
-            $"Yapılandırma: {yapilandirma}\n" +
-            $"Hedef çerçeve: {AppContext.TargetFrameworkName}\n" +
-            $"Çalışma ortamı: {RuntimeInformation.FrameworkDescription}\n" +
-            $"Mimari: {RuntimeInformation.ProcessArchitecture}\n" +
-            $"Başlangıç klasörü: {AppContext.BaseDirectory}\n" +
-            $"Executive: {Environment.ProcessPath}\n" +
-            $"Veri klasörü: {VeritabaniAyarlari.Klasor} (yazılabilir: {(appDataYazilabilir ? "evet" : "hayır")})" +
+        string detay = DilService.Cevir(
+            "Sürüm: {0}\nYapılandırma: {1}\nHedef çerçeve: {2}\nÇalışma ortamı: {3}\nMimari: {4}\nBaşlangıç klasörü: {5}\nExecutive: {6}\nVeri klasörü: {7} (yazılabilir: {8})",
+            assembly.GetName().Version,
+            yapilandirma,
+            AppContext.TargetFrameworkName,
+            RuntimeInformation.FrameworkDescription,
+            RuntimeInformation.ProcessArchitecture,
+            AppContext.BaseDirectory,
+            Environment.ProcessPath,
+            VeritabaniAyarlari.Klasor,
+            Tr(appDataYazilabilir ? "evet" : "hayır")) +
             (dosya != null && dosya.Exists
-                ? $"\nDerleme zamanı: {dosya.LastWriteTime:dd.MM.yyyy HH:mm}\nAssembly boyutu: {dosya.Length / 1024:N0} KB"
+                ? DilService.Cevir("\nDerleme zamanı: {0}\nAssembly boyutu: {1} KB",
+                    dosya.LastWriteTime.ToString("dd.MM.yyyy HH:mm"),
+                    (dosya.Length / 1024).ToString("N0"))
                 : string.Empty);
 
         if (sorunlar.Count > 0)
-            return KontrolSonucu.Hata("Uygulama / Derleme", "Uygulama", string.Join(" · ", sorunlar), detay);
+            return KontrolSonucu.Hata(Tr("Uygulama / Derleme"), Tr("Uygulama"),
+                string.Join(" · ", sorunlar), detay);
 
         if (uyarilar.Count > 0)
-            return KontrolSonucu.Uyari("Uygulama / Derleme", "Uygulama", string.Join(" · ", uyarilar), detay);
+            return KontrolSonucu.Uyari(Tr("Uygulama / Derleme"), Tr("Uygulama"),
+                string.Join(" · ", uyarilar), detay);
 
-        return KontrolSonucu.Basarili("Uygulama / Derleme", "Uygulama",
-            $"Sürüm {assembly.GetName().Version} · {yapilandirma}", detay);
+        return KontrolSonucu.Basarili(Tr("Uygulama / Derleme"), Tr("Uygulama"),
+            DilService.Cevir("Sürüm {0} · {1}", assembly.GetName().Version, yapilandirma), detay);
     }
 
     private static KontrolSonucu GunlukKontrolu()
@@ -513,8 +534,8 @@ public class SistemKontrolService
         string klasor = Loglama.LogKlasoru;
 
         if (!Directory.Exists(klasor))
-            return KontrolSonucu.Bilgi("Son Hata Kayıtları", "Günlükler",
-                "Henüz günlük dosyası oluşmamış.", $"Klasör: {klasor}");
+            return KontrolSonucu.Bilgi(Tr("Son Hata Kayıtları"), Tr("Günlükler"),
+                Tr("Henüz günlük dosyası oluşmamış."), DilService.Cevir("Klasör: {0}", klasor));
 
         var dosya = new DirectoryInfo(klasor)
             .GetFiles("istakip-*.log")
@@ -522,8 +543,8 @@ public class SistemKontrolService
             .FirstOrDefault();
 
         if (dosya == null)
-            return KontrolSonucu.Bilgi("Son Hata Kayıtları", "Günlükler",
-                "Henüz günlük dosyası oluşmamış.", $"Klasör: {klasor}");
+            return KontrolSonucu.Bilgi(Tr("Son Hata Kayıtları"), Tr("Günlükler"),
+                Tr("Henüz günlük dosyası oluşmamış."), DilService.Cevir("Klasör: {0}", klasor));
 
         // Dosyanın son 200 satırını oku (dosya büyük olabilir).
         var satirlar = new Queue<string>();
@@ -541,18 +562,19 @@ public class SistemKontrolService
             .Where(s => s.Contains("[ERR]") || s.Contains("[FTL]"))
             .ToList();
 
-        string detay =
-            $"Dosya: {dosya.Name}\n" +
-            $"Boyut: {dosya.Length / 1024.0:0.0} KB\n" +
-            $"Son yazma: {dosya.LastWriteTime:dd.MM.yyyy HH:mm:ss}\n" +
-            $"Son 200 satırdaki hata: {hatalar.Count}" +
+        string detay = DilService.Cevir(
+            "Dosya: {0}\nBoyut: {1} KB\nSon yazma: {2}\nSon 200 satırdaki hata: {3}",
+            dosya.Name,
+            (dosya.Length / 1024.0).ToString("0.0"),
+            dosya.LastWriteTime.ToString("dd.MM.yyyy HH:mm:ss"),
+            hatalar.Count) +
             (hatalar.Count > 0 ? "\n\n" + string.Join("\n", hatalar.TakeLast(10)) : string.Empty);
 
         if (hatalar.Count > 0)
-            return KontrolSonucu.Uyari("Son Hata Kayıtları", "Günlükler",
-                $"Son kayıtlarda {hatalar.Count} hata satırı var.", detay);
+            return KontrolSonucu.Uyari(Tr("Son Hata Kayıtları"), Tr("Günlükler"),
+                DilService.Cevir("Son kayıtlarda {0} hata satırı var.", hatalar.Count), detay);
 
-        return KontrolSonucu.Basarili("Son Hata Kayıtları", "Günlükler",
-            "Son kayıtlarda hata yok.", detay);
+        return KontrolSonucu.Basarili(Tr("Son Hata Kayıtları"), Tr("Günlükler"),
+            Tr("Son kayıtlarda hata yok."), detay);
     }
 }

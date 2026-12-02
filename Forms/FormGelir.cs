@@ -34,7 +34,11 @@ public partial class FormGelİr : Form
     {
         btnOncekiSayfa.Enabled = AktifSayfa > 1;
         btnSonrakiSayfa.Enabled = AktifSayfa < toplamSayfa;
-        lblToplamKayit.Text = $"Sayfa {AktifSayfa} / {toplamSayfa}   (Toplam {toplamKayit} kayıt)";
+        string sayfa = Services.DilService.Cevir("Sayfa");
+        string toplam = Services.DilService.Cevir("Toplam");
+        string kayit = Services.DilService.Cevir("kayıt");
+
+        lblToplamKayit.Text = $"{sayfa} {AktifSayfa} / {toplamSayfa}   ({toplam} {toplamKayit} {kayit})";
     }
     private async Task GetGelirOzetleri()
     {
@@ -74,7 +78,7 @@ public partial class FormGelİr : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            SupportService.HataGoster(DilService.Cevir("Kayıt işlemi sırasında bir hata oluştu."), ex);
 
         }
         finally
@@ -97,7 +101,7 @@ public partial class FormGelİr : Form
         kryptonDataGridView1.Columns.Add(new DataGridViewTextBoxColumn
         {
             Name = "colCount",
-            HeaderText = "ID",
+            HeaderText = DilService.Cevir("ID"),
             DataPropertyName = "ToplamKayitSayisi",
             Visible = false
         });
@@ -105,8 +109,8 @@ public partial class FormGelİr : Form
         kryptonDataGridView1.Columns.Add(new DataGridViewButtonColumn
         {
             Name = "colSil",
-            HeaderText = "Sil",
-            Text = "Sil",
+            HeaderText = IsTakip.Services.DilService.Cevir("Kaldır"),
+            Text = IsTakip.Services.DilService.Cevir("Kaldır"),
             UseColumnTextForButtonValue = true,
             FillWeight = 20,
             MinimumWidth = 55
@@ -114,7 +118,7 @@ public partial class FormGelİr : Form
         kryptonDataGridView1.Columns.Add(new DataGridViewTextBoxColumn
         {
             Name = "colId",
-            HeaderText = "ID",
+            HeaderText = DilService.Cevir("ID"),
             DataPropertyName = "Id",
             Visible = false
         });
@@ -122,7 +126,7 @@ public partial class FormGelİr : Form
         kryptonDataGridView1.Columns.Add(new DataGridViewTextBoxColumn
         {
             Name = "colTarih",
-            HeaderText = "Tarih",
+            HeaderText = DilService.Cevir("Tarih"),
             DataPropertyName = "Tarih",
             DefaultCellStyle = { Format = "dd.MM.yyyy HH:mm" }
         });
@@ -130,49 +134,49 @@ public partial class FormGelİr : Form
         kryptonDataGridView1.Columns.Add(new DataGridViewTextBoxColumn
         {
             Name = "colMusteri",
-            HeaderText = "Müşteri Adı",
+            HeaderText = DilService.Cevir("Müşteri Adı"),
             DataPropertyName = "MusteriAdi"
         });
 
         kryptonDataGridView1.Columns.Add(new DataGridViewTextBoxColumn
         {
             Name = "colMusteriTelefon",
-            HeaderText = "Müşteri Telefon",
+            HeaderText = DilService.Cevir("Müşteri Telefon"),
             DataPropertyName = "MusteriTelefon"
         });
 
         kryptonDataGridView1.Columns.Add(new DataGridViewTextBoxColumn
         {
             Name = "colGelirTuru",
-            HeaderText = "Gelir Türü",
+            HeaderText = DilService.Cevir("Gelir Türü"),
             DataPropertyName = "GelirTuru"
         });
 
         kryptonDataGridView1.Columns.Add(new DataGridViewTextBoxColumn
         {
             Name = "colIslem",
-            HeaderText = "Yapılan İşlem",
+            HeaderText = DilService.Cevir("Yapılan İşlem"),
             DataPropertyName = "YapilanIslem"
         });
 
         kryptonDataGridView1.Columns.Add(new DataGridViewTextBoxColumn
         {
             Name = "colOdeme",
-            HeaderText = "Ödeme Yöntemi",
+            HeaderText = DilService.Cevir("Ödeme Yöntemi"),
             DataPropertyName = "OdemeYontemi"
         });
 
         kryptonDataGridView1.Columns.Add(new DataGridViewTextBoxColumn
         {
             Name = "colPlaka",
-            HeaderText = "Plaka",
+            HeaderText = DilService.Cevir("Plaka"),
             DataPropertyName = "Plaka"
         });
 
         kryptonDataGridView1.Columns.Add(new DataGridViewTextBoxColumn
         {
             Name = "colTutar",
-            HeaderText = "Tutar",
+            HeaderText = DilService.Cevir("Tutar"),
             DataPropertyName = "Tutar",
             DefaultCellStyle = { Format = "N2" },
             FillWeight = 50
@@ -181,8 +185,8 @@ public partial class FormGelİr : Form
         kryptonDataGridView1.Columns.Add(new DataGridViewButtonColumn
         {
             Name = "colDuzenle",
-            HeaderText = "İşlem",
-            Text = "Düzenle",
+            HeaderText = IsTakip.Services.DilService.Cevir("İşlem"),
+            Text = IsTakip.Services.DilService.Cevir("Düzenle"),
             UseColumnTextForButtonValue = true,
             FillWeight = 40,
             MinimumWidth = 85
@@ -203,14 +207,10 @@ public partial class FormGelİr : Form
 
         if (sutunAdi == "colSil")
         {
-            var cevap = MessageBox.Show(
-                "Bu gelir kaydını silmek istediğinize emin misiniz?",
-                "Kayıt Silme",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Warning);
-
-            if (cevap != DialogResult.Yes)
+            if (!SupportService.SilmeOnayiVer(DilService.Cevir("Bu gelir kaydını silmek istediğinize emin misiniz?")))
+            {
                 return;
+            }
 
             _islemSuruyor = true;
 
@@ -220,11 +220,14 @@ public partial class FormGelİr : Form
 
                 await GetGelirOzetleri();
 
-                MessageBox.Show("Kayıt silindi.");
+                SupportService.BilgiGoster(
+                    IsTakip.Services.DilService.Cevir("Kayıt silindi.")
+                );
+
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                SupportService.HataGoster(DilService.Cevir("Kayıt işlemi sırasında bir hata oluştu."), ex);
             }
             finally
             {
@@ -245,7 +248,7 @@ public partial class FormGelİr : Form
 
                 if (kayit == null)
                 {
-                    MessageBox.Show("Kayıt bulunamadı.");
+                    SupportService.HataGoster(DilService.Cevir("Kayıt bulunamadı."));
                     return;
                 }
 
@@ -256,7 +259,7 @@ public partial class FormGelİr : Form
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                SupportService.HataGoster(DilService.Cevir("Kayıt işlemi sırasında bir hata oluştu."), ex);
             }
             finally
             {

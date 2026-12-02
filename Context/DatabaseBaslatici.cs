@@ -49,8 +49,7 @@ public static class DatabaseBaslatici
             else
             {
                 context.Database.EnsureCreated();
-            }
-             
+            } 
         }
         catch (Exception)
         {
@@ -65,7 +64,8 @@ public static class DatabaseBaslatici
             YoneticiOlustur(context);
         }
     }
-    
+       
+
     private static void YoneticiOlustur(IsTakipDbContext context)
     {
         if (context.Users.Any())

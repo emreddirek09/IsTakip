@@ -29,13 +29,88 @@ public partial class FormAyarlar : Form
         InitializeComponent();
     }
 
+    /// <summary>
+    /// Kullanıcı ve kategori ekleme alanlarında yazılmış ama kaydedilmemiş
+    /// metin var mı? Dil değişiminde form yeniden oluşturulmadan önce sorulur.
+    /// </summary>
+    public bool KaydedilmemisVeriVarMi()
+    {
+        return !string.IsNullOrWhiteSpace(txtKullaniciAdi.Text)
+            || !string.IsNullOrWhiteSpace(txtKullaniciSifre.Text)
+            || !string.IsNullOrWhiteSpace(txtGelirTuruAdi.Text)
+            || !string.IsNullOrWhiteSpace(txtGiderKategoriAdi.Text);
+    }
+
     private async void FormAyarlar_Load(object sender, EventArgs e)
     {
+        SekmeleriHazirla();
+
         comboKullaniciRole.DropDownStyle = ComboBoxStyle.DropDownList;
 
         GridListeleriniAyarla();
         await RolleriYukleAsync();
         await TumListeleriYenileAsync();
+    }
+
+    // =========================================================
+    // SEKMELER (Kullanıcı / Dil / Çeviri)
+    // =========================================================
+
+    private FormDilYonetimi? _dilYonetimi;
+    private FormCeviriYonetimi? _ceviriYonetimi;
+
+    private void SekmeleriHazirla()
+    {
+        tabsAyarlar.SelectedIndexChanged += SekmeDegisti;
+
+        // Başlık kartları yalnızca ilk sekmeye (kullanıcı/kategori) aittir.
+        dashPanelHeader.Visible = tabsAyarlar.SelectedIndex == 0;
+    }
+
+    private void SekmeDegisti(object? sender, EventArgs e)
+    {
+        dashPanelHeader.Visible = tabsAyarlar.SelectedIndex == 0;
+
+        if (tabsAyarlar.SelectedTab == tabDil)
+        {
+            DilSekmesiniHazirla();
+        }
+        else if (tabsAyarlar.SelectedTab == tabCeviri)
+        {
+            CeviriSekmesiniHazirla();
+        }
+    }
+
+    private void DilSekmesiniHazirla()
+    {
+        _dilYonetimi ??= Gom(new FormDilYonetimi(), tabDil);
+    }
+
+    private void CeviriSekmesiniHazirla()
+    {
+        _ceviriYonetimi ??= Gom(new FormCeviriYonetimi(), tabCeviri);
+    }
+
+    /// <summary>Formu sekme sayfasına gömülebilir hâle getirir.</summary>
+    private static T Gom<T>(T form, TabPage sayfa) where T : Form
+    {
+        form.TopLevel = false;
+        form.FormBorderStyle = FormBorderStyle.None;
+        form.Dock = DockStyle.Fill;
+        sayfa.Controls.Add(form);
+        form.Show();
+
+        // Gömülü form kendi koyu başlığını gösterirse Ayarlar başlığıyla
+        // çakışır; sekme zaten başlığı taşıdığı için form başlığı gizlenir.
+        var baslikPaneli = form.Controls.Find("pnlHeader", true).FirstOrDefault();
+
+        if (baslikPaneli is not null)
+        {
+            baslikPaneli.Visible = false;
+        }
+
+        DilService.FormuCevir(form);
+        return form;
     }
 
     // =========================================================
@@ -45,9 +120,9 @@ public partial class FormAyarlar : Form
     private void GridListeleriniAyarla()
     {
         KullaniciGridiAyarla();
-        GridiAyarla(DataGridViewGelirTuruList, "Gelir Türleri",
+        GridiAyarla(DataGridViewGelirTuruList, DilService.Cevir("Gelir Türleri"),
             nameof(GelirTuruDto.GelirTuruName));
-        GridiAyarla(DataGridViewGiderKategriList, "Gider Kategorisi",
+        GridiAyarla(DataGridViewGiderKategriList, DilService.Cevir("Gider Kategorisi"),
             nameof(GiderKategoriDto.GiderKategoriName));
     }
 
@@ -82,7 +157,7 @@ public partial class FormAyarlar : Form
         grid.Columns.Add(new DataGridViewTextBoxColumn
         {
             Name = "colKullaniciAdi",
-            HeaderText = "Kullanıcı Adı",
+            HeaderText = DilService.Cevir("Kullanıcı Adı"),
             DataPropertyName = nameof(UserListeDto.UserName),
             FillWeight = 90
         });
@@ -90,7 +165,7 @@ public partial class FormAyarlar : Form
         grid.Columns.Add(new DataGridViewTextBoxColumn
         {
             Name = "colRol",
-            HeaderText = "Rol",
+            HeaderText = DilService.Cevir("Rol"),
             DataPropertyName = nameof(UserListeDto.RoleName),
             FillWeight = 70
         });
@@ -98,7 +173,7 @@ public partial class FormAyarlar : Form
         grid.Columns.Add(new DataGridViewTextBoxColumn
         {
             Name = "colDurum",
-            HeaderText = "Durum",
+            HeaderText = DilService.Cevir("Durum"),
             DataPropertyName = nameof(UserListeDto.DurumMetni),
             FillWeight = 45
         });
@@ -106,8 +181,8 @@ public partial class FormAyarlar : Form
         grid.Columns.Add(new DataGridViewButtonColumn
         {
             Name = ColDurumDegistir,
-            HeaderText = "Durum Değiştir",
-            Text = "Değiştir",
+            HeaderText = DilService.Cevir("Durum Değiştir"),
+            Text = DilService.Cevir("Değiştir"),
             UseColumnTextForButtonValue = true,
             FillWeight = 60
         });
@@ -115,8 +190,8 @@ public partial class FormAyarlar : Form
         grid.Columns.Add(new DataGridViewButtonColumn
         {
             Name = ColSil,
-            HeaderText = "Sil",
-            Text = "Sil",
+            HeaderText = DilService.Cevir("Kaldır"),
+            Text = DilService.Cevir("Kaldır"),
             UseColumnTextForButtonValue = true,
             FillWeight = 40
         });
@@ -139,7 +214,7 @@ public partial class FormAyarlar : Form
         grid.Columns.Add(new DataGridViewTextBoxColumn
         {
             Name = "colAd",
-            HeaderText = baslik,
+            HeaderText = DilService.Cevir(baslik),
             DataPropertyName = adOzelligi,
             FillWeight = 170
         });
@@ -149,7 +224,7 @@ public partial class FormAyarlar : Form
             grid.Columns.Add(new DataGridViewTextBoxColumn
             {
                 Name = "colDurum",
-                HeaderText = "Durum",
+                HeaderText = DilService.Cevir("Durum"),
                 DataPropertyName = nameof(GelirKategoriDto.DurumMetni),
                 FillWeight = 50
             });
@@ -157,8 +232,8 @@ public partial class FormAyarlar : Form
             grid.Columns.Add(new DataGridViewButtonColumn
             {
                 Name = ColDurumDegistir,
-                HeaderText = "Durum Değiştir",
-                Text = "Değiştir",
+                HeaderText = DilService.Cevir("Durum Değiştir"),
+                Text = DilService.Cevir("Değiştir"),
                 UseColumnTextForButtonValue = true,
                 FillWeight = 60
             });
@@ -168,8 +243,8 @@ public partial class FormAyarlar : Form
         grid.Columns.Add(new DataGridViewButtonColumn
         {
             Name = ColSil,
-            HeaderText = "Sil",
-            Text = "Sil",
+            HeaderText = DilService.Cevir("Kaldır"),
+            Text = DilService.Cevir("Kaldır"),
             UseColumnTextForButtonValue = true,
             FillWeight = 40
         });
@@ -203,7 +278,7 @@ public partial class FormAyarlar : Form
             {
                 comboKullaniciRole.SelectedIndex = -1;
                 btnKullaniciEkle.Enabled = false;
-                SupportService.HataGoster("Kayıtlı rol bulunamadı. Kullanıcı ekleyebilmek için önce rol tanımlanmalıdır.");
+                SupportService.HataGoster(DilService.Cevir("Kayıtlı rol bulunamadı. Kullanıcı ekleyebilmek için önce rol tanımlanmalıdır."));
             }
             else
             {
@@ -212,7 +287,7 @@ public partial class FormAyarlar : Form
         }
         catch (Exception ex)
         {
-            SupportService.HataGoster("Roller yüklenirken hata oluştu:\n" + ex.Message);
+            SupportService.HataGoster(DilService.Cevir("Roller yüklenirken hata oluştu."), ex);
         }
     }
 
@@ -231,7 +306,7 @@ public partial class FormAyarlar : Form
         }
         catch (Exception ex)
         {
-            SupportService.HataGoster("Kullanıcılar yüklenirken hata oluştu:\n" + ex.Message);
+            SupportService.HataGoster(DilService.Cevir("Kullanıcılar yüklenirken hata oluştu."), ex);
         }
     }
 
@@ -243,7 +318,7 @@ public partial class FormAyarlar : Form
         }
         catch (Exception ex)
         {
-            SupportService.HataGoster("Gelir türleri yüklenirken hata oluştu:\n" + ex.Message);
+            SupportService.HataGoster(DilService.Cevir("Gelir türleri yüklenirken hata oluştu."), ex);
         }
     }
 
@@ -255,7 +330,7 @@ public partial class FormAyarlar : Form
         }
         catch (Exception ex)
         {
-            SupportService.HataGoster("Gider kategorileri yüklenirken hata oluştu:\n" + ex.Message);
+            SupportService.HataGoster(DilService.Cevir("Gider kategorileri yüklenirken hata oluştu."), ex);
         }
     }
 
@@ -280,14 +355,14 @@ public partial class FormAyarlar : Form
 
             if (comboKullaniciRole.SelectedValue is not int roleId)
             {
-                SupportService.HataGoster("Lütfen bir rol seçin.");
+                SupportService.HataGoster(DilService.Cevir("Lütfen bir rol seçin."));
                 comboKullaniciRole.Focus();
                 return;
             }
 
             if (txtKullaniciSifre.Text.Length < MinSifreUzunlugu || txtKullaniciSifre.Text.Length > MinSifreUzunlugu)
             {
-                SupportService.HataGoster($"Şifre en az {MinSifreUzunlugu} karakter olmalıdır.");
+                SupportService.HataGoster(DilService.Cevir("Şifre en az {0} karakter olmalıdır.", MinSifreUzunlugu));
                 txtKullaniciSifre.Focus();
                 return;
             }
@@ -309,7 +384,7 @@ public partial class FormAyarlar : Form
         }
         catch (Exception ex)
         {
-            SupportService.HataGoster("Kullanıcı eklenirken hata oluştu:\n" + ex.Message);
+            SupportService.HataGoster( DilService.Cevir("Kullanıcı eklenirken hata oluştu."), ex);
         }
         finally
         {
@@ -340,7 +415,7 @@ public partial class FormAyarlar : Form
         // oturum açıkken yetkisini kaybedip bir daha giriş yapamaz.
         if (SupportService.KendiHesabiMi(kullaniciAdi))
         {
-            SupportService.HataGoster("Açık oturumdaki hesabınız üzerinde bu işlemi yapamazsınız.");
+            SupportService.HataGoster(DilService.Cevir("Açık oturumdaki hesabınız üzerinde bu işlemi yapamazsınız."));
             return;
         }
 
@@ -351,7 +426,7 @@ public partial class FormAyarlar : Form
         {
             if (kolon == ColSil)
             {
-                if (!SupportService.SilmeOnayiVer($"'{kullaniciAdi}' kullanıcısı silinsin mi?"))
+                if (!SupportService.SilmeOnayiVer(DilService.Cevir("'{0}' kullanıcısı silinsin mi?", kullaniciAdi)))
                     return;
 
                 var sonuc = await _userService.KullaniciSilAsync(id);
@@ -367,7 +442,7 @@ public partial class FormAyarlar : Form
         }
         catch (Exception ex)
         {
-            SupportService.HataGoster("İşlem sırasında hata oluştu:\n" + ex.Message);
+            SupportService.HataGoster(DilService.Cevir("İşlem sırasında hata oluştu."), ex);
         }
         finally
         {
@@ -405,7 +480,7 @@ public partial class FormAyarlar : Form
         }
         catch (Exception ex)
         {
-            SupportService.HataGoster("Gelir kategorisi eklenirken hata oluştu:\n" + ex.Message);
+            SupportService.HataGoster(DilService.Cevir("Gelir türleri yüklenirken hata oluştu."), ex);
         }
         finally
         {
@@ -438,7 +513,7 @@ public partial class FormAyarlar : Form
         {
             if (kolon == ColSil)
             {
-                if (!SupportService.SilmeOnayiVer($"'{gelirTuruAdi}' gelir türü silinsin mi?"))
+                if (!SupportService.SilmeOnayiVer(DilService.Cevir("'{0}' gelir türü silinsin mi?", gelirTuruAdi)))
                     return;
 
                 var sonuc = await _parametreService.GelirTuruSilAsync(id);
@@ -448,7 +523,7 @@ public partial class FormAyarlar : Form
         }
         catch (Exception ex)
         {
-            SupportService.HataGoster("İşlem sırasında hata oluştu:\n" + ex.Message);
+            SupportService.HataGoster(DilService.Cevir("İşlem sırasında hata oluştu."), ex);
         }
         finally
         {
@@ -487,7 +562,7 @@ public partial class FormAyarlar : Form
         }
         catch (Exception ex)
         {
-            SupportService.HataGoster("Gider kategorisi eklenirken hata oluştu:\n" + ex.Message);
+            SupportService.HataGoster(DilService.Cevir("Gider kategorileri yüklenirken hata oluştu."), ex);
         }
         finally
         {
@@ -520,7 +595,7 @@ public partial class FormAyarlar : Form
         {
             if (kolon == ColSil)
             {
-                if (!SupportService.SilmeOnayiVer($"'{kategoriAdi}' gider kategorisi silinsin mi?"))
+                if (!SupportService.SilmeOnayiVer(DilService.Cevir($"'{kategoriAdi}' gider kategorisi silinsin mi?")))
                     return;
 
                 var sonuc = await _parametreService.GiderKategoriSilAsync(id);
@@ -536,7 +611,7 @@ public partial class FormAyarlar : Form
         }
         catch (Exception ex)
         {
-            SupportService.HataGoster("İşlem sırasında hata oluştu:\n" + ex.Message);
+            SupportService.HataGoster(DilService.Cevir("İşlem sırasında hata oluştu."), ex);
         }
         finally
         {

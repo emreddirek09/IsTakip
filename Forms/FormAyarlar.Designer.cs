@@ -30,6 +30,10 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormAyarlar));
             kryptonPanel1 = new Krypton.Toolkit.KryptonPanel();
+            tabsAyarlar = new TabControl();
+            tabGenel = new TabPage();
+            tabDil = new TabPage();
+            tabCeviri = new TabPage();
             tblAyarlar = new TableLayoutPanel();
             kullaniciPanel = new Krypton.Toolkit.KryptonPanel();
             DataGridViewKullaniciList = new Krypton.Toolkit.KryptonDataGridView();
@@ -60,6 +64,10 @@
             kryptonButton3 = new Krypton.Toolkit.KryptonButton();
             ((System.ComponentModel.ISupportInitialize)kryptonPanel1).BeginInit();
             kryptonPanel1.SuspendLayout();
+            tabsAyarlar.SuspendLayout();
+            tabGenel.SuspendLayout();
+            tabDil.SuspendLayout();
+            tabCeviri.SuspendLayout();
             tblAyarlar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)kullaniciPanel).BeginInit();
             kullaniciPanel.SuspendLayout();
@@ -84,7 +92,7 @@
             // 
             // kryptonPanel1
             // 
-            kryptonPanel1.Controls.Add(tblAyarlar);
+            kryptonPanel1.Controls.Add(tabsAyarlar);
             kryptonPanel1.Controls.Add(dashPanelHeader);
             kryptonPanel1.Dock = DockStyle.Fill;
             kryptonPanel1.Location = new Point(0, 0);
@@ -92,6 +100,47 @@
             kryptonPanel1.Name = "kryptonPanel1";
             kryptonPanel1.Size = new Size(1584, 971);
             kryptonPanel1.TabIndex = 1;
+            //
+            // tabsAyarlar
+            //
+            tabsAyarlar.Controls.Add(tabGenel);
+            tabsAyarlar.Controls.Add(tabDil);
+            tabsAyarlar.Controls.Add(tabCeviri);
+            tabsAyarlar.Dock = DockStyle.Fill;
+            tabsAyarlar.Font = new Font("Segoe UI", 9.5F);
+            tabsAyarlar.Location = new Point(0, 128);
+            tabsAyarlar.Name = "tabsAyarlar";
+            tabsAyarlar.SelectedIndex = 0;
+            tabsAyarlar.Size = new Size(1584, 843);
+            tabsAyarlar.TabIndex = 3;
+            //
+            // tabGenel
+            //
+            tabGenel.Controls.Add(tblAyarlar);
+            tabGenel.Location = new Point(4, 26);
+            tabGenel.Name = "tabGenel";
+            tabGenel.Padding = new Padding(3);
+            tabGenel.Size = new Size(1576, 813);
+            tabGenel.TabIndex = 0;
+            tabGenel.Text = "Kullanıcı ve Kategoriler";
+            //
+            // tabDil
+            //
+            tabDil.Location = new Point(4, 26);
+            tabDil.Name = "tabDil";
+            tabDil.Padding = new Padding(3);
+            tabDil.Size = new Size(1576, 813);
+            tabDil.TabIndex = 1;
+            tabDil.Text = "Dil Yönetimi";
+            //
+            // tabCeviri
+            //
+            tabCeviri.Location = new Point(4, 26);
+            tabCeviri.Name = "tabCeviri";
+            tabCeviri.Padding = new Padding(3);
+            tabCeviri.Size = new Size(1576, 813);
+            tabCeviri.TabIndex = 2;
+            tabCeviri.Text = "Çeviri Yönetimi";
             // 
             // tblAyarlar
             // 
@@ -407,6 +456,10 @@
             Load += FormAyarlar_Load;
             ((System.ComponentModel.ISupportInitialize)kryptonPanel1).EndInit();
             kryptonPanel1.ResumeLayout(false);
+            tabsAyarlar.ResumeLayout(false);
+            tabGenel.ResumeLayout(false);
+            tabDil.ResumeLayout(false);
+            tabCeviri.ResumeLayout(false);
             tblAyarlar.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)kullaniciPanel).EndInit();
             kullaniciPanel.ResumeLayout(false);
@@ -436,6 +489,10 @@
         #endregion
 
         private Krypton.Toolkit.KryptonPanel kryptonPanel1;
+        private TabControl tabsAyarlar;
+        private TabPage tabGenel;
+        private TabPage tabDil;
+        private TabPage tabCeviri;
         private TableLayoutPanel tblAyarlar;
         private TableLayoutPanel tblAyarlarHeader;
         private Krypton.Toolkit.KryptonPanel dashPanelHeader;

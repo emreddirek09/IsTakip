@@ -68,7 +68,7 @@ public class GiderService
                     OdemeYöntemiId = x.Gider.OdemeTipiId,
                     GiderKategoriName = x.Kategori != null ? x.Kategori.GiderTuru : "Kategori bulunamadı",
                     Aciklama = x.Gider.GiderAciklama,
-                    OdemeYöntemiName = odeme != null ? odeme.OdemeTipiName : "Ödeme tipi bulunamadı",
+                    OdemeYöntemiName = odeme != null ? DilService.Cevir(odeme.OdemeTipiName) : "Ödeme tipi bulunamadı",
                     Tutar = x.Gider.Miktar,
                     UserId = x.Gider.UserId
                 });

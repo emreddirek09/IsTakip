@@ -83,14 +83,14 @@ public partial class Form1 : BaseForm
 
             if (string.IsNullOrEmpty(secilenKullanici))
             {
-                UyariGoster("Lütfen kullanıcı adını seçiniz.");
+                UyariGoster(DilService.Cevir("Lütfen kullanıcı adını seçiniz."));
                 txtKullaniciAdi.Focus();
                 return;
             }
 
             if (txtNum.Text.Length == 0)
             {
-                UyariGoster("Lütfen Şifre giriniz.");
+                UyariGoster(DilService.Cevir("Lütfen Şifre giriniz."));
                 txtNum.Focus();
                 return;
             }
@@ -101,7 +101,7 @@ public partial class Form1 : BaseForm
             var (kullanici, basarili) = await _userService.KullaniciGirisKontrolAsync(secilenKullanici, txtNum.Text);
             if (kullanici is null)
             {
-                UyariGoster("Kullanıcı bulunamadı. Yönetici ile iletişime geçiniz.");
+                UyariGoster(DilService.Cevir("Kullanıcı bulunamadı. Yönetici ile iletişime geçiniz."));
                 SifreTemizle();
                 txtKullaniciAdi.Clear();
                 return;
@@ -165,18 +165,21 @@ public partial class Form1 : BaseForm
 
             if (kalan > 0)
             {
-                UyariGoster($"Kullanıcı adı veya Şifre yanlış. Kalan deneme: {kalan}");
+                string hatali = DilService.Cevir("Kullanıcı adı veya Şifre yanlış.");
+                string kalanMetin = DilService.Cevir("Kalan deneme");
+                UyariGoster($"{hatali} {kalanMetin}: {kalan}");
             }
             else
             {
-                UyariGoster("Çok fazla hatalı deneme. Terminal kilitlendi.");
+                UyariGoster(DilService.Cevir("Çok fazla hatalı deneme. Terminal kilitlendi."));
             }
 
             SifreTemizle();
         }
         catch (Exception ex)
         {
-            UyariGoster("Giriş sırasında beklenmeyen bir hata oluştu: " + ex.Message);
+            SupportService.HataKaydet("Giriş sırasında beklenmeyen bir hata oluştu.", ex);
+            UyariGoster(DilService.Cevir("Giriş sırasında beklenmeyen bir hata oluştu."));
             SifreTemizle();
         }
         finally
@@ -222,14 +225,12 @@ public partial class Form1 : BaseForm
 
         _anaForm = null;
         Oturum.Bitir();
-        // Günlükleyici, kullanıcı yeniden giriş yapabileceği için açık bırakılır.
-        if (IsDisposed)
+         if (IsDisposed)
         {
             return;
         }
 
-        // Yeni giriş için temiz bir ekran.
-        txtNum.Clear();
+         txtNum.Clear();
         txtKullaniciAdi.Clear();
         denemeSayisi = 0;
         UyariGizle();
@@ -294,7 +295,7 @@ public partial class Form1 : BaseForm
 
     private void btnLogout_Click(object sender, EventArgs e)
     {
-        Log.Information("Çıkış yapan kullanıcı: {KullaniciAdi} | Rol: {RolAdi}", Oturum.KullaniciAdi, Oturum.RolAdi);
+        Log.Information(DilService.Cevir("Çıkış yapan kullanıcı: {KullaniciAdi} | Rol: {RolAdi}"), Oturum.KullaniciAdi, Oturum.RolAdi);
         Oturum.Bitir();
         Application.Exit();
         Loglama.Kapat();
@@ -313,7 +314,7 @@ public partial class Form1 : BaseForm
         int uzunluk = txtNum.Text.Length;
 
         lblPinHint.Values.Text = uzunluk == 0
-            ? $"{MaxPinLength} haneli"
+            ? Services.DilService.Cevir("4 haneli")
             : $"{uzunluk} / {MaxPinLength}";
 
         btnGirisYap.Enabled = denemeSayisi < MaxDeneme;
@@ -349,8 +350,7 @@ public partial class Form1 : BaseForm
         UyariGizle();
     }
 
-    /// <summary>Kullanıcı adı alanında Enter'a basınca imleci şifre alanına taşır.</summary>
-    private void txtKullaniciAdi_KeyDown(object sender, KeyEventArgs e)
+     private void txtKullaniciAdi_KeyDown(object sender, KeyEventArgs e)
     {
         if (e.KeyCode != Keys.Enter)
         {

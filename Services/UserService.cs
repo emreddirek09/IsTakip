@@ -35,14 +35,14 @@ public class UserService
             return (false, "Şifre boş olamaz.");
 
         if (sifre.Length < MinSifreUzunlugu && sifre.Length > MinSifreUzunlugu)
-            return (false, $"Şifre en az {MinSifreUzunlugu} karakter olmalıdır.");
+            return (false, DilService.Cevir("Şifre en az {0} karakter olmalıdır.", MinSifreUzunlugu));
 
         if (roleId <= 0)
             return (false, "Lütfen bir rol seçin.");
 
         bool kullaniciVar = await _users.AnyAsync(u => u.UserName == kullaniciAdi);
         if (kullaniciVar)
-            return (false, $"'{kullaniciAdi}' adlı kullanıcı zaten kayıtlı.");
+            return (false, DilService.Cevir("'{0}' adlı kullanıcı zaten kayıtlı.", kullaniciAdi));
 
         bool rolVar = await _context.Roles.AnyAsync(r => r.RoleId == roleId);
         if (!rolVar)
