@@ -83,14 +83,13 @@ namespace IsTakip
 
             try
             {
+                // using: pencere kapandığında Dispose edilir (ikinci kez çağırmaya gerek yok).
                 using (GiderKaydi popup = new GiderKaydi())
-
                 {
                     popup.StartPosition = FormStartPosition.CenterParent;
                     popup.MaximizeBox = false;
                     popup.MinimizeBox = false;
                     popup.ShowDialog(this);
-                    popup.Dispose();
 
                     await GetGiderOzetleri();
                 }

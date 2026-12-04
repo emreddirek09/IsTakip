@@ -31,7 +31,6 @@ public static class Loglama
         {
             Log.Logger = new LoggerConfiguration()
                 .MinimumLevel.Is(SeviyeOku())
-                // EF Core'un Information seviyesindeki SQL gürültüsünü kıs.
                 .MinimumLevel.Override("Microsoft.EntityFrameworkCore", LogEventLevel.Warning)
                 .Enrich.WithProperty("Uygulama", "IsTakip")
                 .WriteTo.File(

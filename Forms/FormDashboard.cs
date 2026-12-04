@@ -10,7 +10,6 @@ public partial class FormDashboard : Form
     public FormDashboard()
     {
         InitializeComponent();
-
     }
     private async void FormDashboard_Load(object sender, EventArgs e)
     {

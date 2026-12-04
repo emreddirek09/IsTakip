@@ -1250,19 +1250,19 @@ EventArgs e)
         }
 
         _cikisSuruyor = true;
-        logClose();
+        CikisLogla();
         Oturum.Bitir();
         CloseActiveChildForm();
         Close();
     }
-     
+
 
     protected override void OnFormClosed(
         FormClosedEventArgs e)
     {
-        CloseActiveChildForm(); 
+        CloseActiveChildForm();
         base.OnFormClosed(e);
-        logClose();
+        CikisLogla();
     }
     private void UpdateSidebarButtonWidths()
     {
@@ -1286,12 +1286,26 @@ EventArgs e)
     }
     private void AnaForm_FormClosing(object sender, FormClosingEventArgs e)
     {
+        // Oturum temizlenmeden ÖNCE loglanmalı; aksi hâlde kullanıcı adı null yazılır.
+        CikisLogla();
         Oturum.Bitir();
-        logClose();
     }
 
-    private void logClose()
+    // Çıkışta üç farklı yerden (buton, FormClosing, FormClosed) çağrılabilir.
+    // Bayrak sayesinde yalnızca ilk çağrı log yazar; mükerrer satır oluşmaz.
+    private bool _cikisLoglandi;
+
+    private void CikisLogla()
     {
-        Log.Information(DilService.Cevir("Çıkış yapan kullanıcı: {KullaniciAdi} | Rol: {RolAdi}"), Oturum.KullaniciAdi, Oturum.RolAdi);         
+        if (_cikisLoglandi || !Oturum.GirisYapildi)
+        {
+            return;
+        }
+
+        _cikisLoglandi = true;
+
+        // Şablon çevrilmez: çeviri süslü parantezleri bozarsa alan adları kaybolur.
+        Log.Information("Çıkış yapan kullanıcı: {KullaniciAdi} | Rol: {RolAdi}",
+            Oturum.KullaniciAdi, Oturum.RolAdi);
     }
 }

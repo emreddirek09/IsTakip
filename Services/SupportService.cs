@@ -71,9 +71,29 @@ public class SupportService
 
     public static void BilgiGoster(string mesaj)
     {
+        // Bilgi mesajı hata değildir; uyarı seviyesinde yazılırsa gerçek
+        // uyarılar log içinde kaybolur.
+        Log.Information("Kullanıcıya bilgi gösterildi: {Mesaj}", mesaj);
+
         MessageBox.Show(
             DilService.Cevir(mesaj),
             DilService.Cevir("Bilgi"),
+            MessageBoxButtons.OK,
+            MessageBoxIcon.Information);
+    }
+
+    /// <summary>
+    /// Hata olmayan ama kullanıcının dikkatini gerektiren mesajlar
+    /// (örn. "lisansın bitmesine 29 gün kaldı"). Info simgesiyle gösterilir,
+    /// log'a Information seviyesinde yazılır.
+    /// </summary>
+    public static void UyariGoster(string mesaj)
+    {
+        Log.Information("Kullanıcıya uyarı gösterildi: {Mesaj}", mesaj);
+
+        MessageBox.Show(
+            DilService.Cevir(mesaj),
+            DilService.Cevir("Uyarı"),
             MessageBoxButtons.OK,
             MessageBoxIcon.Information);
     }

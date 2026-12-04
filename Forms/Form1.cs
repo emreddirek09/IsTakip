@@ -153,7 +153,8 @@ public partial class Form1 : BaseForm
 
                 Oturum.Baslat(secilenKullanici, _UserRoles);
                 Oturum.KullaniciId = kullanici.UserId;
-                Log.Information("Giriş yapan kullanıcı: {KullaniciAdi} | Rol: {RolAdi}", Oturum.KullaniciAdi, Oturum.RolAdi);
+                Log.Information("Giriş yapan kullanıcı: {KullaniciAdi} | Rol: {RolAdi}",
+                    Oturum.KullaniciAdi, Oturum.RolAdi);
                 AnaFormAc();
 
                 return;
@@ -295,7 +296,13 @@ public partial class Form1 : BaseForm
 
     private void btnLogout_Click(object sender, EventArgs e)
     {
-        Log.Information(DilService.Cevir("Çıkış yapan kullanıcı: {KullaniciAdi} | Rol: {RolAdi}"), Oturum.KullaniciAdi, Oturum.RolAdi);
+        // Ana form kapanırken zaten loglandıysa mükerrer satır yazılmayı.
+        if (Oturum.GirisYapildi)
+        {
+            Log.Information("Çıkış yapan kullanıcı: {KullaniciAdi} | Rol: {RolAdi}",
+                Oturum.KullaniciAdi, Oturum.RolAdi);
+        }
+
         Oturum.Bitir();
         Application.Exit();
         Loglama.Kapat();

@@ -21,8 +21,10 @@ namespace IsTakip
             InitializeComponent();
             _duzenlenecekKayit = kayit;
         }
-        GelirService _gelir = new GelirService();
-        ParametreService _parametre = new ParametreService();
+
+        // Servisler işlem başına kendi DbContext'ini açar; dispose gerekmez.
+        private readonly GelirService _gelir = new GelirService();
+        private readonly ParametreService _parametre = new ParametreService();
 
         MusteriBilgileri _musteriBilgileri = new MusteriBilgileri();
 

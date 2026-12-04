@@ -13,9 +13,9 @@ public partial class FormGelİr : Form
     {
         InitializeComponent();
     }
-    private GelirService GelirRepository = new GelirService();
+
+    // Servisler kendi DbContext'lerini işlem başına açar; dispose gerekmez.
     private readonly GelirService _gelirService = new GelirService();
-    private readonly DbSet<Gelir> _gelirler;
     private int AktifSayfa = 1;
     private int _SayfaBasinaGosterim = 15;
     private int toplamSayfa = 1;
@@ -216,13 +216,10 @@ public partial class FormGelİr : Form
 
             try
             {
-                await GelirRepository.Delete(gelirId);
+                await _gelirService.Delete(gelirId);
 
                 await GetGelirOzetleri();
-
-                SupportService.BilgiGoster(
-                    IsTakip.Services.DilService.Cevir("Kayıt silindi.")
-                );
+                 
 
             }
             catch (Exception ex)

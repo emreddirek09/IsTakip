@@ -90,6 +90,7 @@ public class SistemKontrolService
         await Ekle(rapor, servis, LisansKontrolu, Tr("Lisans Durumu"));
         Ekle(rapor, UygulamaKontrolu());
         Ekle(rapor, GunlukKontrolu());
+        Ekle(rapor, YedekKontrolu());
 
         return rapor;
     }
@@ -129,9 +130,25 @@ public class SistemKontrolService
         DbConfiguration.Baslat();
 
         string ad = VeritabaniAyarlari.Saglayici.ToString();
-        string hedef = VeritabaniAyarlari.SqliteMi
-            ? VeritabaniAyarlari.DosyaYolu
-            : "appsettings.json → ConnectionStrings:IsTakipDb";
+
+        // Hedefin nereden geldiğini göster: .env parçalı tanımı mı, yoksa
+        // ortam değişkenindeki tam bağlantı dizesi mi? Parola hiçbir zaman yazılmaz.
+        string hedef;
+
+        if (VeritabaniAyarlari.SqliteMi)
+        {
+            hedef = VeritabaniAyarlari.DosyaYolu;
+        }
+        else if (!string.IsNullOrWhiteSpace(DbConfiguration.GetDeger("ISTAKIP_DB_SERVER")))
+        {
+            hedef = DilService.Cevir("{0} (sunucu) / {1} (veritabanı) — .env",
+                DbConfiguration.GetDeger("ISTAKIP_DB_SERVER"),
+                DbConfiguration.GetDeger("ISTAKIP_DB_NAME") ?? "-");
+        }
+        else
+        {
+            hedef = "ConnectionStrings__IsTakipDb (ortam değişkeni)";
+        }
 
         return Task.FromResult(KontrolSonucu.Bilgi(
             Tr("Sağlayıcı Yapılandırması"), Tr("Veritabanı"),
@@ -370,6 +387,8 @@ public class SistemKontrolService
         using var context = DbContextFactory.Olustur();
 
         int adet = await context.Gelirler.CountAsync();
+
+        // Servisler artık kendi context'lerini yönetir; dispose gerekmez.
         decimal toplam = await new GelirService().TumGelir();
 
         return KontrolSonucu.Basarili(Tr("Gelir Servisi"), Tr("Servis"),
@@ -382,6 +401,7 @@ public class SistemKontrolService
         using var context = DbContextFactory.Olustur();
 
         int adet = await context.Giderler.CountAsync();
+
         decimal toplam = await new GiderService().GetTotalGider();
 
         return KontrolSonucu.Basarili(Tr("Gider Servisi"), Tr("Servis"),
@@ -461,6 +481,73 @@ public class SistemKontrolService
 
         return KontrolSonucu.Basarili(Tr("Lisans Durumu"), Tr("Servis"),
             DilService.Cevir("Lisans geçerli ({0} gün).", kalanGun), detay);
+    }
+
+    // =========================================================
+    // YEDEKLER
+    // =========================================================
+
+    /// <summary>
+    /// Haftalık otomatik yedeklerin durumu: klasör, son yedek, sıklık ve boyut.
+    /// Yedek almaz, yalnızca mevcut dosyaları okur.
+    /// </summary>
+    private static KontrolSonucu YedekKontrolu()
+    {
+        string baslik = Tr("Haftalık Yedekler");
+        string kategori = Tr("Yedekler");
+
+        if (!Yedekleme.Etkin)
+        {
+            return KontrolSonucu.Bilgi(baslik, kategori,
+                Tr("Otomatik yedekleme kapalı."),
+                DilService.Cevir("Ayar: {0} = false\nKlasör: {1}",
+                    DbConfiguration.EnvYedekEtkin, Yedekleme.Klasor));
+        }
+
+        string klasor = Yedekleme.Klasor;
+        var yedekler = Yedekleme.MevcutYedekler();
+        long toplamBoyut = yedekler.Sum(y => y.Boyut);
+
+        string detay = DilService.Cevir(
+            "Klasör: {0}\nYedek sayısı: {1}\nToplam boyut: {2} MB\nSaklanan üst sınır: {3}\nAralık: {4} gün",
+            klasor,
+            yedekler.Count,
+            (toplamBoyut / (1024.0 * 1024.0)).ToString("0.00"),
+            Yedekleme.SaklananYedekSayisi,
+            (int)Yedekleme.Aralik.TotalDays);
+
+        if (yedekler.Count == 0)
+        {
+            if (!Directory.Exists(klasor))
+            {
+                return KontrolSonucu.Uyari(baslik, kategori,
+                    Tr("Yedek klasörü henüz oluşmamış."), detay);
+            }
+
+            return KontrolSonucu.Uyari(baslik, kategori,
+                Tr("Henüz yedek alınmamış."), detay);
+        }
+
+        YedekDosyasi son = yedekler[0];
+        int gecenGun = (int)(DateTime.Now - son.Zaman).TotalDays;
+
+        detay += DilService.Cevir(
+            "\n\nEn yeni yedek: {0}\nBoyut: {1} KB\nAlındığı zaman: {2}\nGeçen gün: {3}\nSonraki yedek: {4}",
+            son.Ad,
+            (son.Boyut / 1024.0).ToString("0.0"),
+            son.Zaman.ToString("dd.MM.yyyy HH:mm:ss"),
+            gecenGun,
+            Yedekleme.SonrakiYedekZamani()?.ToString("dd.MM.yyyy HH:mm") ?? "-");
+
+        if (gecenGun >= (int)Yedekleme.Aralik.TotalDays)
+        {
+            return KontrolSonucu.Uyari(baslik, kategori,
+                DilService.Cevir("Son yedek {0} gün önce alınmış; bu açılışta yenisi alınmalı.", gecenGun),
+                detay);
+        }
+
+        return KontrolSonucu.Basarili(baslik, kategori,
+            DilService.Cevir("Yedek güncel ({0} gün önce).", gecenGun), detay);
     }
 
     // =========================================================

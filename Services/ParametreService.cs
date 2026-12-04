@@ -5,38 +5,40 @@ using Microsoft.EntityFrameworkCore;
 
 namespace IsTakip.Services;
 
+/// <summary>
+/// Tanım tabloları (gelir türü, ödeme tipi, gider kategorisi, rol) üzerinde işlemler.
+/// Her metot kendi <see cref="IsTakipDbContext"/>'ini açar ve kapatır.
+/// </summary>
 public class ParametreService
 {
-    private readonly IsTakipDbContext _context;
-    private readonly DbSet<GelirTuru> _gelirTurleri;
-    private readonly DbSet<OdemeTipi> _odemeTipleri;
-    private readonly DbSet<GiderKategori> _giderKategorileri;
-
-    public ParametreService()
-    {
-        _context = DbContextFactory.Olustur();
-
-        _gelirTurleri = _context.GelirTurleri;
-        _odemeTipleri = _context.OdemeTipleri;
-        _giderKategorileri = _context.GiderKategorileri;
-    }
+    private static IsTakipDbContext Yeni() => DbContextFactory.Olustur();
 
     public async Task<List<GelirTuruDto>> GetAllGelirTurleri()
     {
-        return await _gelirTurleri.Select(at => new GelirTuruDto
-        {
-            Id = at.GelirTuruId,
-            GelirTuruName = at.GelirTuruName
-        }).ToListAsync();
+        using var context = Yeni();
+
+        return await context.GelirTurleri
+            .AsNoTracking()
+            .Select(at => new GelirTuruDto
+            {
+                Id = at.GelirTuruId,
+                GelirTuruName = at.GelirTuruName
+            })
+            .ToListAsync();
     }
 
     public async Task<List<OdemeTipiDto>> GetAllOdemeTipleri()
     {
-        var liste = await _odemeTipleri.Select(ot => new OdemeTipiDto
-        {
-            Id = ot.OdemeTipiId,
-            OdemeTipiName = ot.OdemeTipiName
-        }).ToListAsync();
+        using var context = Yeni();
+
+        var liste = await context.OdemeTipleri
+            .AsNoTracking()
+            .Select(ot => new OdemeTipiDto
+            {
+                Id = ot.OdemeTipiId,
+                OdemeTipiName = ot.OdemeTipiName
+            })
+            .ToListAsync();
 
         // "Seçiniz" gibi yer tutucu metinler veritabanında Türkçe tutulur;
         // yalnızca gösterim sırasında aktif dile çevrilir (kayıt değişmez).
@@ -50,26 +52,32 @@ public class ParametreService
 
     public async Task<List<RoleDto>> GetAllRoles()
     {
-        return await _context.Roles
+        using var context = Yeni();
+
+        return await context.Roles
             .AsNoTracking()
             .OrderBy(r => r.RoleName)
             .Select(r => new RoleDto
             {
                 Id = r.RoleId,
                 RoleName = r.RoleName
-            }).ToListAsync();
+            })
+            .ToListAsync();
     }
 
     public async Task<List<GelirKategoriDto>> GetAllGelirTuru()
     {
-        return await _gelirTurleri
+        using var context = Yeni();
+
+        return await context.GelirTurleri
             .AsNoTracking()
             .OrderBy(k => k.GelirTuruId)
             .Select(k => new GelirKategoriDto
             {
                 Id = k.GelirTuruId,
                 GelirKategoriName = k.GelirTuruName
-            }).ToListAsync();
+            })
+            .ToListAsync();
     }
 
     public async Task<(bool Basarili, string Mesaj)> GelirTuruEkleAsync(string ad)
@@ -82,14 +90,16 @@ public class ParametreService
         if (string.IsNullOrWhiteSpace(ad))
             return (false, "Gelir türü boş olamaz.");
 
-        bool varMi = await _gelirTurleri
+        using var context = Yeni();
+
+        bool varMi = await context.GelirTurleri
             .AnyAsync(k => k.GelirTuruName.ToLower() == ad.ToLower());
 
         if (varMi)
             return (false, DilService.Cevir("'{0}' türü zaten kayıtlı.", ad));
 
-        _gelirTurleri.Add(new GelirTuru { GelirTuruName = ad });
-        await _context.SaveChangesAsync();
+        context.GelirTurleri.Add(new GelirTuru { GelirTuruName = ad });
+        await context.SaveChangesAsync();
 
         return (true, "Gelir türü eklendi.");
     }
@@ -99,20 +109,31 @@ public class ParametreService
         if (LisansKontrol.LisansStatus == false)
             return (false, "Lisansınız bulunamadı. Lütfen lisansınızı kontrol ediniz.");
 
-        var kategori = await _gelirTurleri.FirstOrDefaultAsync(k => k.GelirTuruId == id);
+        using var context = Yeni();
+
+        GelirTuru? kategori = await context.GelirTurleri.FirstOrDefaultAsync(k => k.GelirTuruId == id);
 
         if (kategori is null)
             return (false, "Gelir türü bulunamadı.");
 
-        _gelirTurleri.Remove(kategori);
-        await _context.SaveChangesAsync();
+        // Kullanımdaysa silme yerine engelle: aksi hâlde mevcut gelir kayıtları
+        // "Gelir türü bulunamadı" durumuna düşer.
+        bool kullaniliyor = await context.Gelirler.AnyAsync(g => g.GelirTuruId == id);
+
+        if (kullaniliyor)
+            return (false, "Bu gelir türü gelir kayıtlarında kullanıldığı için silinemez.");
+
+        context.GelirTurleri.Remove(kategori);
+        await context.SaveChangesAsync();
 
         return (true, "Gelir türü silindi.");
     }
 
     public async Task<List<GiderKategoriDto>> GetGiderKategorileriAsync()
     {
-        return await _giderKategorileri
+        using var context = Yeni();
+
+        return await context.GiderKategorileri
             .AsNoTracking()
             .OrderBy(k => k.GiderTuru)
             .Select(k => new GiderKategoriDto
@@ -120,7 +141,8 @@ public class ParametreService
                 Id = k.GiderKategoriId,
                 GiderKategoriName = k.GiderTuru,
                 IsActive = k.IsActive
-            }).ToListAsync();
+            })
+            .ToListAsync();
     }
 
     public async Task<(bool Basarili, string Mesaj)> GiderKategoriEkleAsync(string ad)
@@ -133,14 +155,16 @@ public class ParametreService
         if (string.IsNullOrWhiteSpace(ad))
             return (false, "Kategori adı boş olamaz.");
 
-        bool varMi = await _giderKategorileri
+        using var context = Yeni();
+
+        bool varMi = await context.GiderKategorileri
             .AnyAsync(k => k.GiderTuru.ToLower() == ad.ToLower());
 
         if (varMi)
             return (false, DilService.Cevir("'{0}' kategorisi zaten kayıtlı.", ad));
 
-        _giderKategorileri.Add(new GiderKategori { GiderTuru = ad, IsActive = true });
-        await _context.SaveChangesAsync();
+        context.GiderKategorileri.Add(new GiderKategori { GiderTuru = ad, IsActive = true });
+        await context.SaveChangesAsync();
 
         return (true, "Gider kategorisi eklendi.");
     }
@@ -150,18 +174,20 @@ public class ParametreService
         if (LisansKontrol.LisansStatus == false)
             return (false, "Lisansınız bulunamadı. Lütfen lisansınızı kontrol ediniz.");
 
-        var kategori = await _giderKategorileri.FirstOrDefaultAsync(k => k.GiderKategoriId == id);
+        using var context = Yeni();
+
+        GiderKategori? kategori = await context.GiderKategorileri.FirstOrDefaultAsync(k => k.GiderKategoriId == id);
 
         if (kategori is null)
             return (false, "Kategori bulunamadı.");
 
-        bool kullaniliyor = await _context.Giderler.AnyAsync(g => g.GiderKategoriId == id);
+        bool kullaniliyor = await context.Giderler.AnyAsync(g => g.GiderKategoriId == id);
 
         if (kullaniliyor)
             return (false, "Bu kategori gider kayıtlarında kullanıldığı için silinemez. Bunun yerine pasifleştirin.");
 
-        _giderKategorileri.Remove(kategori);
-        await _context.SaveChangesAsync();
+        context.GiderKategorileri.Remove(kategori);
+        await context.SaveChangesAsync();
 
         return (true, "Gider kategorisi silindi.");
     }
@@ -171,13 +197,15 @@ public class ParametreService
         if (LisansKontrol.LisansStatus == false)
             return (false, "Lisansınız bulunamadı. Lütfen lisansınızı kontrol ediniz.");
 
-        var kategori = await _giderKategorileri.FirstOrDefaultAsync(k => k.GiderKategoriId == id);
+        using var context = Yeni();
+
+        GiderKategori? kategori = await context.GiderKategorileri.FirstOrDefaultAsync(k => k.GiderKategoriId == id);
 
         if (kategori is null)
             return (false, "Kategori bulunamadı.");
 
         kategori.IsActive = !kategori.IsActive;
-        await _context.SaveChangesAsync();
+        await context.SaveChangesAsync();
 
         return (true, kategori.IsActive
             ? "Kategori aktifleştirildi."

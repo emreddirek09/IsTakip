@@ -50,6 +50,10 @@ namespace IsTakip
                 // İlk kurulumda tablolar yeni oluştuysa dili yeniden yükle.
                 DilService.Baslat();
 
+                // Haftalık otomatik yedek: son yedek 7 günden eskiyse (veya hiç yoksa)
+                // alınır. Arayüzü bloklamaması için arka planda çalışır.
+                _ = Task.Run(Yedekleme.HaftalikCalistirAsync);
+
                 Application.Run(new Form1());
 
                 Log.Information("Uygulama normal şekilde kapatıldı.");

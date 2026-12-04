@@ -1,37 +1,34 @@
-﻿using Betalgo.Ranul.OpenAI.ObjectModels.RealtimeModels;
-using IsTakip.Context;
+﻿using IsTakip.Context;
 using IsTakip.DTO;
 using IsTakip.Entities;
 using IsTakip.Enum;
 using IsTakip.Services;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Graph.Drives.Item.Items.Item.Workbook.Functions.IsNumber;
+using Serilog;
 
 namespace IsTakip.Repositories;
 
+/// <summary>
+/// Gelir işlemleri.
+///
+/// <b>Yaşam döngüsü kuralı:</b> her genel metot kendi <see cref="IsTakipDbContext"/>'ini
+/// açar ve <c>using</c> ile kapatır. Servis örneği HIÇBİR yerde dispose edilmez ve
+/// uzun ömürlü tutulabilir. Böylece "Cannot access a disposed context" ve
+/// "The connection is closed" hataları oluşamaz.
+/// </summary>
 public class GelirService
 {
-    private readonly IsTakipDbContext _context;
-    private readonly DbSet<MusteriBilgileri> _musteriler;
-    private readonly DbSet<MusteriHakkinda> _musteriHakkindas;
-    private readonly DbSet<Gelir> _gelirler;
-
-    public GelirService()
-    {
-        _context = DbContextFactory.Olustur();
-
-        _musteriler = _context.MusteriBilgileri;
-        _gelirler = _context.Gelirler;
-        _musteriHakkindas = _context.MusteriHakkindalar;
-    }
+    private static IsTakipDbContext Yeni() => DbContextFactory.Olustur();
 
     public async Task<(List<GelirListeDto> Kayitlar, int ToplamKayitSayisi)> GetSayfaliGelirler(GelirFiltreDto filtreDto)
     {
-        var query = _gelirler
+        using var context = Yeni();
+
+        var query = context.Gelirler
             .AsNoTracking()
             // Müşteri LEFT JOIN
             .GroupJoin(
-                _musteriler.AsNoTracking(),
+                context.MusteriBilgileri.AsNoTracking(),
                 gelir => gelir.MusteriId,
                 musteri => musteri.MusteriBilgileriId,
                 (gelir, musteriler) => new { Gelir = gelir, Musteriler = musteriler })
@@ -41,7 +38,7 @@ public class GelirService
 
             // Gelir türü ID üzerinden LEFT JOIN
             .GroupJoin(
-                _context.GelirTurleri.AsNoTracking(),
+                context.GelirTurleri.AsNoTracking(),
                 x => x.Gelir.GelirTuruId,
                 gelirTuru => gelirTuru.GelirTuruId,
                 (x, gelirTurleri) => new { x.Gelir, x.Musteri, GelirTurleri = gelirTurleri })
@@ -51,7 +48,7 @@ public class GelirService
 
             // Ödeme yöntemi ID üzerinden LEFT JOIN
             .GroupJoin(
-                _context.OdemeTipleri.AsNoTracking(),
+                context.OdemeTipleri.AsNoTracking(),
                 x => x.Gelir.OdemeYöntemiId,
                 odeme => odeme.OdemeTipiId,
                 (x, odemeler) => new { x.Gelir, x.Musteri, x.GelirTuru, Odemeler = odemeler })
@@ -73,7 +70,6 @@ public class GelirService
                     Plaka = x.Gelir.Plaka,
                     Tutar = x.Gelir.Tutar,
                     UserId = x.Gelir.UserId
-
                 });
 
         if (!string.IsNullOrEmpty(filtreDto.MusteriAdi))
@@ -100,12 +96,13 @@ public class GelirService
         {
             query = query.Where(x => x.Plaka.Contains(filtreDto.Plaka));
         }
-        if (Oturum.RolAdi == Enum.RoleEnum.Employe.ToString())
+
+        if (Oturum.RolAdi == RoleEnum.Employe.ToString())
         {
             query = query.Where(x => x.UserId == Oturum.KullaniciId);
         }
 
-        var toplamKayitSayisi = await query.CountAsync();
+        int toplamKayitSayisi = await query.CountAsync();
         int skipMiktari = (filtreDto.sayfaNumarasi - 1) * filtreDto.sayfaBasinaKayit;
 
         var kayitlar = await query
@@ -123,7 +120,9 @@ public class GelirService
     /// </summary>
     public async Task<(decimal Toplam, decimal Nakit, decimal Kart)> GetGelirOzetAsync(GelirFiltreDto filtreDto)
     {
-        var query = _gelirler.AsNoTracking();
+        using var context = Yeni();
+
+        var query = context.Gelirler.AsNoTracking();
 
         if (!string.IsNullOrEmpty(filtreDto.MusteriAdi))
         {
@@ -150,19 +149,17 @@ public class GelirService
             query = query.Where(g => g.Plaka.Contains(filtreDto.Plaka));
         }
 
-        if (Oturum.RolAdi == Enum.RoleEnum.Employe.ToString())
+        if (Oturum.RolAdi == RoleEnum.Employe.ToString())
         {
             query = query.Where(g => g.UserId == Oturum.KullaniciId);
         }
 
         decimal toplam = await query.SumAsync(g => (decimal?)g.Tutar) ?? 0m;
-        decimal nakit = await query.Where(g => g.OdemeYöntemiId == 2).SumAsync(g => (decimal?)g.Tutar) ?? 0m;
-        decimal kart = await query.Where(g => g.OdemeYöntemiId == 3).SumAsync(g => (decimal?)g.Tutar) ?? 0m;
+        decimal nakit = await query.Where(g => g.OdemeYöntemiId == OdemeTipiSabiti.Nakit).SumAsync(g => (decimal?)g.Tutar) ?? 0m;
+        decimal kart = await query.Where(g => g.OdemeYöntemiId == OdemeTipiSabiti.KrediKarti).SumAsync(g => (decimal?)g.Tutar) ?? 0m;
 
         return (toplam, nakit, kart);
     }
-
-
 
     public async Task Delete(int id)
     {
@@ -171,37 +168,44 @@ public class GelirService
             SupportService.HataGoster("Lisans geçerli değil. Gelir silme işlemi gerçekleştirilemez.");
             return;
         }
-        if (Oturum.RolAdi == Enum.RoleEnum.Employe.ToString())
+
+        if (Oturum.RolAdi == RoleEnum.Employe.ToString())
         {
             SupportService.HataGoster("Gelir silme işlemi gerçekleştiremez.");
             return;
         }
 
-        var gelir = _gelirler.AsNoTracking().FirstOrDefault(g => g.GelirId == id);
+        using var context = Yeni();
+
+        // İzlemeli sorgu: Remove takip edilen kaydı ister.
+        Gelir? gelir = await context.Gelirler.FirstOrDefaultAsync(g => g.GelirId == id);
 
         if (gelir == null)
+        {
             return;
+        }
 
-        _gelirler.Remove(gelir);
-        await _context.SaveChangesAsync();
+        context.Gelirler.Remove(gelir);
+        await context.SaveChangesAsync();
+
+        Log.Warning(
+            "Gelir silindi. GelirId: {GelirId} | Tutar: {Tutar} | Tarih: {Tarih} | Kullanici: {Kullanici}",
+            gelir.GelirId, gelir.Tutar, gelir.Tarih, Oturum.KullaniciAdi);
+
+        SupportService.BilgiGoster(
+            IsTakip.Services.DilService.Cevir("Kayıt silindi.")
+        );
     }
+
     public async Task<MusteriBilgileri?> GetByMusteri(string musteriadi, string musteriTelefon)
     {
-        try
-        {
-            return await
-                _musteriler
-                .AsNoTracking()
-                .FirstOrDefaultAsync(m =>
+        using var context = Yeni();
+
+        return await context.MusteriBilgileri
+            .AsNoTracking()
+            .FirstOrDefaultAsync(m =>
                 m.MusteriAdı == musteriadi &&
                 m.MusteriTelefon == musteriTelefon);
-
-        }
-        catch (Exception)
-        {
-
-            throw;
-        }
     }
 
     public async Task<bool> Add(GelirDto dto)
@@ -212,9 +216,13 @@ public class GelirService
             return false;
         }
 
+        using var context = Yeni();
 
-        var musteri = await GetByMusteri(dto.MusteriAdı, dto.MusteriTelefon); //burada sorgulama sırasında musteri bilgileri yoksa yeni müşteri ekleniyor.
-                                                                              //Eğer müşteri bilgileri varsa mevcut müşteri kullanılıyor. AsNoTracking yapıyoruz
+        // Müşteri ad + telefonla aranır; yoksa yeni müşteri oluşturulur.
+        MusteriBilgileri? musteri = await context.MusteriBilgileri
+            .FirstOrDefaultAsync(m =>
+                m.MusteriAdı == dto.MusteriAdı &&
+                m.MusteriTelefon == dto.MusteriTelefon);
 
         if (musteri == null)
         {
@@ -225,9 +233,9 @@ public class GelirService
                 MusteriAdres = dto.MusteriAdres
             };
 
-            var res = await _musteriler.AddAsync(musteri);
+            context.MusteriBilgileri.Add(musteri);
 
-            await _context.SaveChangesAsync(); // Müşteri Id yi almak için yapılması zorunlu
+            await context.SaveChangesAsync(); // Müşteri Id'yi almak için zorunlu
         }
 
         var gelir = new Gelir
@@ -242,21 +250,28 @@ public class GelirService
             UserId = dto.UserId
         };
 
-        await _gelirler.AddAsync(gelir);
+        context.Gelirler.Add(gelir);
 
         if (!string.IsNullOrEmpty(dto.MusteriHakkinda))
         {
-            await _musteriHakkindas.AddAsync(new MusteriHakkinda
+            context.MusteriHakkindalar.Add(new MusteriHakkinda
             {
                 MusteriId = musteri.MusteriBilgileriId,
                 MusteriHakkindaBilgi = dto.MusteriHakkinda
             });
         }
 
-        var sonuc = await _context.SaveChangesAsync();
+        int sonuc = await context.SaveChangesAsync();
+
+        if (sonuc > 0)
+        {
+            Log.Information(
+                "Gelir eklendi. GelirId: {GelirId} | Tutar: {Tutar} | MusteriId: {MusteriId} | Kullanici: {Kullanici}",
+                gelir.GelirId, gelir.Tutar, gelir.MusteriId, Oturum.KullaniciAdi);
+        }
+
         return sonuc > 0;
     }
-
 
     public async Task<bool> Update(GelirDto dto)
     {
@@ -265,20 +280,27 @@ public class GelirService
             SupportService.HataGoster("Lisans geçerli değil. Gelir güncelleme işlemi gerçekleştirilemez.");
             return false;
         }
-        else if (Oturum.RolAdi == Enum.RoleEnum.Employe.ToString())
+
+        if (Oturum.RolAdi == RoleEnum.Employe.ToString())
         {
             SupportService.HataGoster("Gelir güncelleme işlemi gerçekleştiremez.");
             return false;
         }
 
-        var mevcutMusteri = await _musteriler.FirstOrDefaultAsync(m => m.MusteriBilgileriId == dto.MusteriId);
+        using var context = Yeni();
+
+        MusteriBilgileri? mevcutMusteri =
+            await context.MusteriBilgileri.FirstOrDefaultAsync(m => m.MusteriBilgileriId == dto.MusteriId);
+
         if (mevcutMusteri == null)
         {
             SupportService.HataGoster("Güncellenecek müşteri kaydı bulunamadı.");
             return false;
         }
 
-        var mevcutGelir = await _gelirler.FirstOrDefaultAsync(g => g.GelirId == dto.Id);
+        Gelir? mevcutGelir =
+            await context.Gelirler.FirstOrDefaultAsync(g => g.GelirId == dto.Id);
+
         if (mevcutGelir == null)
         {
             SupportService.HataGoster("Güncellenecek gelir kaydı bulunamadı.");
@@ -296,31 +318,45 @@ public class GelirService
         mevcutGelir.YapılanIslem = dto.YapılanIslem;
         mevcutGelir.Tarih = dto.OlusturmaTarihi;
         mevcutGelir.MusteriId = dto.MusteriId;
-        // mevcutGelir.UserId korunur
+        // mevcutGelir.UserId korunur — kaydı kimin girdiği değişmez.
 
-        var sonuc = await _context.SaveChangesAsync();
+        int sonuc = await context.SaveChangesAsync();
+
+        if (sonuc > 0)
+        {
+            Log.Information(
+                "Gelir güncellendi. GelirId: {GelirId} | Tutar: {Tutar} | Kullanici: {Kullanici}",
+                mevcutGelir.GelirId, mevcutGelir.Tutar, Oturum.KullaniciAdi);
+        }
 
         return sonuc > 0;
     }
 
-
     public async Task<decimal> TumGelir()
     {
-        return await _gelirler
+        using var context = Yeni();
+
+        return await context.Gelirler
             .Select(g => g.Tutar)
             .ToplamAsync();
     }
+
     public async Task<decimal> NakitGelir()
     {
-        return await _gelirler
-            .Where(g => g.OdemeYöntemiId == 2)
+        using var context = Yeni();
+
+        return await context.Gelirler
+            .Where(g => g.OdemeYöntemiId == OdemeTipiSabiti.Nakit)
             .Select(g => g.Tutar)
             .ToplamAsync();
     }
+
     public async Task<decimal> KartGelir()
     {
-        return await _gelirler
-            .Where(g => g.OdemeYöntemiId == 3)
+        using var context = Yeni();
+
+        return await context.Gelirler
+            .Where(g => g.OdemeYöntemiId == OdemeTipiSabiti.KrediKarti)
             .Select(g => g.Tutar)
             .ToplamAsync();
     }

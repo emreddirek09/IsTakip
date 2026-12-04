@@ -25,8 +25,10 @@ namespace IsTakip.Forms
             InitializeComponent();
             _duzenlenecekKayit = kayit;
         }
-        ParametreService _parametre = new ParametreService();
-        GiderService _giderService = new GiderService();
+
+        // Servisler işlem başına kendi DbContext'ini açar; dispose gerekmez.
+        private readonly ParametreService _parametre = new ParametreService();
+        private readonly GiderService _giderService = new GiderService();
         private readonly GiderDto? _duzenlenecekKayit;
         private bool _islemSuruyor;
 

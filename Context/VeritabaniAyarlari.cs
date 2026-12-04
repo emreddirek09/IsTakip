@@ -7,7 +7,7 @@ public enum VeritabaniSaglayici
 } 
 public static class VeritabaniAyarlari
 {
-     public const string SaglayiciAnahtari = "Database:Provider";
+     public const string SaglayiciAnahtari = "ISTAKIP_DB_PROVIDER";
 
     /// <summary>Kullanıcıya ait veri klasörü: %LOCALAPPDATA%\IsTakip</summary>
     public static string Klasor { get; } = Path.Combine(

@@ -67,7 +67,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="appsettings.json">
+    <!-- Tek yapılandırma kaynağı: bağlantı, sağlayıcı, şifre ve yedek ayarları.
+         Depoya girmez (.gitignore). -->
+    <None Update=".env" Condition="Exists('.env')">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>

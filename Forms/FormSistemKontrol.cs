@@ -13,10 +13,96 @@ public partial class FormSistemKontrol : Form
     private SistemKontrolRaporu? _rapor;
     private bool _calisiyor;
 
+    private KryptonButton? _btnYedekAl;
+
     public FormSistemKontrol()
     {
         InitializeComponent();
         GridiAyarla();
+        YedekButonuEkle();
+    }
+
+    /// <summary>
+    /// Toolbar'a "Yedek Al" butonu ekler. Haftalık yedeği beklemek zorunda kalmadan
+    /// elle yedek almayı ve ayarları (ör. SQL Server servis hesabı yetkisi)
+    /// hemen denemeyi sağlar.
+    /// </summary>
+    private void YedekButonuEkle()
+    {
+        _btnYedekAl = new KryptonButton
+        {
+            Name = "btnYedekAl",
+            Location = new Point(382, 16),
+            Size = new Size(130, 34),
+            TabIndex = 2,
+            Values = { Text = "💾  Yedek Al" }
+        };
+
+        _btnYedekAl.StateCommon.Back.Color1 = Color.White;
+        _btnYedekAl.StateCommon.Back.Color2 = Color.White;
+        _btnYedekAl.StateCommon.Border.Color1 = Color.FromArgb(209, 213, 219);
+        _btnYedekAl.StateCommon.Border.DrawBorders = PaletteDrawBorders.All;
+        _btnYedekAl.StateCommon.Content.ShortText.Color1 = Color.FromArgb(31, 41, 55);
+        _btnYedekAl.StateCommon.Content.ShortText.Font = new Font("Segoe UI", 9.5F);
+        _btnYedekAl.StateTracking.Back.Color1 = Color.FromArgb(243, 244, 246);
+        _btnYedekAl.StateTracking.Back.Color2 = Color.FromArgb(243, 244, 246);
+
+        _btnYedekAl.Click += BtnYedekAl_Click;
+        pnlToolbar.Controls.Add(_btnYedekAl);
+        _btnYedekAl.BringToFront();
+    }
+
+    private async void BtnYedekAl_Click(object? sender, EventArgs e)
+    {
+        if (_calisiyor)
+        {
+            return;
+        }
+
+        _calisiyor = true;
+
+        if (_btnYedekAl is not null)
+        {
+            _btnYedekAl.Enabled = false;
+        }
+
+        string oncekiOzet = lblOzet.Text;
+        lblOzet.Text = DilService.Cevir("Yedek alınıyor...");
+
+        YedekSonucu? sonuc = null;
+
+        try
+        {
+            sonuc = await Yedekleme.YedekAlAsync();
+        }
+        catch (Exception ex)
+        {
+            SupportService.HataGoster(DilService.Cevir("Yedek alınırken beklenmeyen bir hata oluştu."), ex);
+        }
+        finally
+        {
+            _calisiyor = false;
+
+            if (_btnYedekAl is not null && !_btnYedekAl.IsDisposed)
+            {
+                _btnYedekAl.Enabled = true;
+            }
+
+            if (sonuc is null)
+            {
+                lblOzet.Text = oncekiOzet;
+            }
+        }
+
+        if (sonuc is null)
+        {
+            return;
+        }
+
+        SupportService.MesajGoster((sonuc.Basarili, sonuc.Mesaj));
+
+        // Yedek satırını hemen güncelle.
+        await KontrolleriCalistirAsync();
     }
 
     private async void FormSistemKontrol_Load(object sender, EventArgs e)
@@ -161,6 +247,12 @@ public partial class FormSistemKontrol : Form
         _calisiyor = true;
         btnKontrolleriBaslat.Enabled = false;
         btnRaporuYenile.Enabled = false;
+
+        if (_btnYedekAl is not null)
+        {
+            _btnYedekAl.Enabled = false;
+        }
+
         lblOzet.Text = DilService.Cevir("Kontroller çalışıyor...");
         lblOzet.ForeColor = Color.FromArgb(75, 85, 99);
         lblDurum.Text = DilService.Cevir("KONTROL EDİLİYOR");
@@ -184,6 +276,12 @@ public partial class FormSistemKontrol : Form
         {
             btnKontrolleriBaslat.Enabled = true;
             btnRaporuYenile.Enabled = true;
+
+            if (_btnYedekAl is not null)
+            {
+                _btnYedekAl.Enabled = true;
+            }
+
             _calisiyor = false;
         }
     }
