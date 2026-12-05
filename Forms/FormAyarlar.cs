@@ -207,7 +207,7 @@ public partial class FormAyarlar : Form
         grid.Columns.Add(new DataGridViewTextBoxColumn
         {
             Name = ColId,
-            DataPropertyName = nameof(GelirKategoriDto.Id),
+            DataPropertyName = nameof(GelirTuruDto.Id),
             Visible = false
         });
 
@@ -221,14 +221,6 @@ public partial class FormAyarlar : Form
 
         if (baslik== "Gider Kategorisi")
         {
-            grid.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                Name = "colDurum",
-                HeaderText = DilService.Cevir("Durum"),
-                DataPropertyName = nameof(GelirKategoriDto.DurumMetni),
-                FillWeight = 50
-            });
-
             grid.Columns.Add(new DataGridViewButtonColumn
             {
                 Name = ColDurumDegistir,

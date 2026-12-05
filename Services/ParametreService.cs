@@ -64,21 +64,7 @@ public class ParametreService
             })
             .ToListAsync();
     }
-
-    public async Task<List<GelirKategoriDto>> GetAllGelirTuru()
-    {
-        using var context = Yeni();
-
-        return await context.GelirTurleri
-            .AsNoTracking()
-            .OrderBy(k => k.GelirTuruId)
-            .Select(k => new GelirKategoriDto
-            {
-                Id = k.GelirTuruId,
-                GelirKategoriName = k.GelirTuruName
-            })
-            .ToListAsync();
-    }
+     
 
     public async Task<(bool Basarili, string Mesaj)> GelirTuruEkleAsync(string ad)
     {
